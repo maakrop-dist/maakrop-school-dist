@@ -30,5 +30,5 @@ Disallow: /community/drafts
 Disallow: /community/me
 Disallow: /community/search
 
-Host: http://localhost:3000
-Sitemap: http://localhost:3000/sitemap.xml
+Host: https://maakrop.com
+Sitemap: https://maakrop.com/sitemap.xml

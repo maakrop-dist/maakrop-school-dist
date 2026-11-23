@@ -1342,7 +1342,7 @@ ORDER BY rolname;</code></pre>
 
                 <div class="env-subhead">3) รหัสผ่านฐานข้อมูลและกุญแจลับทั้งหมด (สุ่มอัตโนมัติ — ซิงก์กับคำสั่ง SQL ขั้นที่ 4 และไฟล์ <code>.env</code> ด้านล่างทันที)</div>
                 <div class="gen-row">
-                  <div class="gen-label"><code>MAAKROP_MASTER_KEY</code><small>64 hex chars (พิมพ์แก้/วางค่าเดิมได้)</small></div>
+                  <div class="gen-label"><code>MAAKROP_MASTER_KEY</code><small>64 hex chars (จำเป็น · ห้ามทำหาย)</small></div>
                   <input class="gen-val" id="gen-master-key" type="text" value="กำลังสุ่ม..." aria-label="MAAKROP_MASTER_KEY" />
                   <div class="gen-actions">
                     <button class="gen-btn" type="button" data-regen-hex="gen-master-key" data-bytes="32">สุ่มใหม่</button>
@@ -1350,7 +1350,15 @@ ORDER BY rolname;</code></pre>
                   </div>
                 </div>
                 <div class="gen-row">
-                  <div class="gen-label"><code>MAAKROP_SETUP_TOKEN</code><small>32 hex chars (พิมพ์แก้/วางค่าเดิมได้)</small></div>
+                  <div class="gen-label"><code>BETTER_AUTH_SECRET</code><small>64 hex chars (จำเป็น · เซสชันล็อกอิน)</small></div>
+                  <input class="gen-val" id="gen-auth-secret" type="text" value="กำลังสุ่ม..." aria-label="BETTER_AUTH_SECRET" />
+                  <div class="gen-actions">
+                    <button class="gen-btn" type="button" data-regen-hex="gen-auth-secret" data-bytes="32">สุ่มใหม่</button>
+                    <button class="gen-btn" type="button" data-copy-input="gen-auth-secret">คัดลอก</button>
+                  </div>
+                </div>
+                <div class="gen-row">
+                  <div class="gen-label"><code>MAAKROP_SETUP_TOKEN</code><small>32 hex chars (แนะนำ · ล็อกหน้า /setup)</small></div>
                   <input class="gen-val" id="gen-setup-token" type="text" value="กำลังสุ่ม..." aria-label="MAAKROP_SETUP_TOKEN" />
                   <div class="gen-actions">
                     <button class="gen-btn" type="button" data-regen-hex="gen-setup-token" data-bytes="16">สุ่มใหม่</button>
@@ -1358,7 +1366,7 @@ ORDER BY rolname;</code></pre>
                   </div>
                 </div>
                 <div class="gen-row">
-                  <div class="gen-label"><code>CRON_SECRET</code><small>48 hex chars (พิมพ์แก้/วางค่าเดิมได้)</small></div>
+                  <div class="gen-label"><code>CRON_SECRET</code><small>48 hex chars (เสริม · งานตั้งเวลา)</small></div>
                   <input class="gen-val" id="gen-cron-secret" type="text" value="กำลังสุ่ม..." aria-label="CRON_SECRET" />
                   <div class="gen-actions">
                     <button class="gen-btn" type="button" data-regen-hex="gen-cron-secret" data-bytes="24">สุ่มใหม่</button>
@@ -1664,19 +1672,39 @@ pm2 save</code></pre>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
-                        <td><code>NEXT_PUBLIC_APP_URL</code></td>
-                        <td>URL เว็บจริงของโรงเรียน เช่น <code>https://maakrop.school.ac.th</code> หรือ URL ที่ได้จาก Vercel เช่น <code>https://my-school.vercel.app</code> (ไม่มี <code>/</code> ท้าย · <strong>ใส่ทีหลังได้หลัง Deploy ครั้งแรก แต่ต้องใส่ให้ตรงแล้วกด Redeploy ก่อนจึงจะล็อกอินได้</strong>)</td>
+                        <td><code>NEXT_PUBLIC_APP_URL</code><br/><code>BETTER_AUTH_URL</code></td>
+                        <td>URL เว็บจริงของโรงเรียน เช่น <code>https://maakrop.school.ac.th</code> หรือ URL ที่ได้จาก Vercel เช่น <code>https://my-school.vercel.app</code> (ใส่ค่าเดียวกันทั้ง 2 ตัว ไม่มี <code>/</code> ท้าย · บน Vercel หากยังไม่ใส่ ระบบจะใช้โดเมน <code>.vercel.app</code> อัตโนมัติ แต่เมื่อผูกโดเมนโรงเรียนจริงต้องอัปเดตทั้ง 2 ตัวให้ตรงกันแล้วกด Redeploy)</td>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
                         <td><code>MAAKROP_MASTER_KEY</code></td>
-                        <td>กุญแจเข้ารหัสหลัก 64 ตัวอักษร hex (กดคัดลอกจากเครื่องมือสุ่มด้านล่างนี้ แล้วจดสำรองเก็บไว้ให้ดี)</td>
+                        <td>กุญแจเข้ารหัสหลัก 64 ตัวอักษร hex สำหรับเข้ารหัสคีย์บริการในฐานข้อมูล (จดสำรองไว้ห้ามทำหาย)</td>
+                        <td><span class="badge ok">จำเป็น</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>BETTER_AUTH_SECRET</code></td>
+                        <td>กุญแจลับ 64 ตัวอักษร hex สำหรับเซ็นคุกกี้และเซสชันการเข้าสู่ระบบ (รวมอยู่ในเครื่องมือสุ่มแล้ว)</td>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
                         <td><code>MAAKROP_SETUP_TOKEN</code></td>
-                        <td>รหัสผ่านล็อกหน้า <code>/setup</code> ก่อนตั้งค่าเสร็จ (กดคัดลอกจากเครื่องมือสุ่มด้านล่าง)</td>
+                        <td>รหัสผ่านล็อกหน้า <code>/setup</code> ก่อนตั้งค่าเสร็จ</td>
                         <td><span class="badge info">แนะนำ</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>CRON_SECRET</code></td>
+                        <td>รหัสยืนยันตัวตนสำหรับงานตั้งเวลาอัตโนมัติ (Cron Jobs)</td>
+                        <td><span class="badge info">แนะนำ</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>UPSTASH_REDIS_REST_URL</code><br/><code>UPSTASH_REDIS_REST_TOKEN</code></td>
+                        <td>Redis บนคลาวด์สำหรับ Rate Limit / Cache (ไม่บังคับ — ใส่ทีหลังได้เมื่อโรงเรียนมีผู้ใช้พร้อมกันจำนวนมาก)</td>
+                        <td><span class="badge warn">เสริม · ใส่ทีหลังได้</span></td>
+                      </tr>
+                      <tr>
+                        <td>Storage / Email / AI / Google / Ably / Mapbox</td>
+                        <td><strong>ไม่ต้องใส่ใน Vercel .env</strong> — ตั้งค่าและเปิด–ปิดทีหลังได้ง่าย ๆ จากหน้าเว็บ <code>/setup</code> → <em>คีย์และการเชื่อมต่อ</em> (ระบบเก็บแบบเข้ารหัสในฐานข้อมูลให้เอง)</td>
+                        <td><span class="badge warn">ตั้งใน /setup ทีหลังได้</span></td>
                       </tr>
                     </tbody>
                   </table>
@@ -3231,6 +3259,7 @@ pm2 reload maakrop</code></pre>
       const rlsPw = document.getElementById("gen-db-rls")?.value || "CHANGE_ME_APP_RLS_PASSWORD";
       const svcPw = document.getElementById("gen-db-svc")?.value || "CHANGE_ME_SERVICE_PASSWORD";
       const masterKey = document.getElementById("gen-master-key")?.value || "";
+      const authSecret = document.getElementById("gen-auth-secret")?.value || "";
       const setupToken = document.getElementById("gen-setup-token")?.value || "";
       const cronSecret = document.getElementById("gen-cron-secret")?.value || "";
       const appUrl = (appUrlInput?.value || "").trim().replace(/\/+$/, "");
@@ -3268,10 +3297,17 @@ pm2 reload maakrop</code></pre>
         `DATABASE_URL_UNPOOLED=${dbUnpooled}`,
         appUrl
           ? `NEXT_PUBLIC_APP_URL=${appUrl}`
-          : "# NEXT_PUBLIC_APP_URL=https://ใส่-URL-จริงหลัง-Deploy-ครั้งแรก-แล้วกด-Redeploy",
+          : "# NEXT_PUBLIC_APP_URL=https://ใส่-URL-จริงหลังผูกโดเมนโรงเรียน-แล้วกด-Redeploy",
+        appUrl
+          ? `BETTER_AUTH_URL=${appUrl}`
+          : "# BETTER_AUTH_URL=https://ใส่-URL-จริงหลังผูกโดเมนโรงเรียน-แล้วกด-Redeploy",
         `MAAKROP_MASTER_KEY=${masterKey}`,
+        `BETTER_AUTH_SECRET=${authSecret}`,
         `MAAKROP_SETUP_TOKEN=${setupToken}`,
         `CRON_SECRET=${cronSecret}`,
+        "# --- เสริม (ใส่ทีหลังได้เมื่อต้องการ · คีย์ Storage/Email/AI/Google/Ably/Mapbox ตั้งค่าได้ในหน้า /setup) ---",
+        "# UPSTASH_REDIS_REST_URL=",
+        "# UPSTASH_REDIS_REST_TOKEN=",
       ];
       if (envBundleEl) envBundleEl.textContent = lines.join("\n");
     }
@@ -3351,6 +3387,7 @@ pm2 reload maakrop</code></pre>
     document.getElementById("gen-db-rls")?.addEventListener("input", syncSqlFromInputs);
     document.getElementById("gen-db-svc")?.addEventListener("input", syncSqlFromInputs);
     document.getElementById("gen-master-key")?.addEventListener("input", updateEnvBundle);
+    document.getElementById("gen-auth-secret")?.addEventListener("input", updateEnvBundle);
     document.getElementById("gen-setup-token")?.addEventListener("input", updateEnvBundle);
     document.getElementById("gen-cron-secret")?.addEventListener("input", updateEnvBundle);
 

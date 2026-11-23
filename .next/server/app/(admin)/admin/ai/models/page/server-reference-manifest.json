@@ -1,6 +1,6 @@
 {
   "node": {
-    "40666b216dfae2291a544f16096f8a51fc66ca8c50": {
+    "40a81f1cb1ea3fd101741d98f4d3d357b279e0448c": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "400fb226df621af81737f75f22f44fe66f92928649": {
+    "401ff063fbd888fdea02b1c1ce1bd7eadbb268f984": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "00f0c73dad45236cb29dcb7ba56740c7884c12cd55": {
+    "00c2362494aa52b37649af98aa6faab623e3febaea": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -33,7 +33,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "00662fb66b5eac73c2a3efd8ebb50df4dc4957bccb": {
+    "009bf3d5f5186100923421ca013d164e37b0cbd0a8": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -44,7 +44,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40f0c35b23eab7144e9ead2dae2feabd7cbf323807": {
+    "402f8bb5002dfcb41fe80c00486120d9fa1326a924": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -55,7 +55,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "400f5b41439801d74092cbb50b556d5ed90efa3b36": {
+    "40650bee791fb5e54638cc15d3f43c7af4516d5539": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -66,7 +66,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40b67659851e3ed929984b555922eb3d13719ebd70": {
+    "40d62496367f5f15708d54cae84016563c650ec08d": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -77,7 +77,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "406ad9b58b58db204b9ba978b62b82f021310cacde": {
+    "40d2e6f4accf12d8a646e886c699713dd4a45e850d": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40cb09735c7dc65fd5ce4af0183b87c527cd1e20dc": {
+    "4077aefe12717fd27c7f30d3f2e9affc1325dcde0a": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -99,7 +99,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4087cda8c27a879a21e140deaa0b19f7619e1d8074": {
+    "402c052ccf1877f3bae0f1f5f447f74d236d61266c": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -110,7 +110,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "401698024eb4af1edc64f046172d0ca4be8a583243": {
+    "40ce25cfc3deaf3f799051558576f49c329cc4e290": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -121,7 +121,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40e45f7d1c3f403eb8d6a1e4702fe05c230f807a8b": {
+    "40f1027a2652b1f56b550fe21dd972b227c458fa9a": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -132,7 +132,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "407f98e91e3017c327109cf2916cd257c8b3cae4d4": {
+    "4026316ad0c383ae7590efd546458b71114f4e7158": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -143,7 +143,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "609337bb15d1d75459739f26700afacaea40370fcd": {
+    "6024a853a02493ea443c26950bf9612d7f336276e2": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -154,7 +154,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "403bcd6ca805246be91fffc6618d31468e038a6d52": {
+    "40d3f7a65b9512669215cebe02f755db6f520e26bb": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -165,7 +165,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40660744bcced1d3f6a721e943ffbee2a3111ee5a6": {
+    "40165d0c4216788359ad479c40be6b063d72f01b56": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -176,7 +176,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4079d1a32986804c41bc0660e66b654c0acb723555": {
+    "4090b38ea6398ecc9a061df93ed76c43190d70e49b": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -187,7 +187,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40c1614f83c1bc2180874a602f034d8c9c03803f9d": {
+    "4040371ed4badc32999ef0b746d31b3ee803fa472c": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -198,7 +198,7 @@
       "exportedName": "addAiTierModel",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40763570e7469e14a7d364c2c98ef34bb5c37cb349": {
+    "40348eaa85df35e3f36162ffa930a71e9324c60a41": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -209,7 +209,7 @@
       "exportedName": "resetAiModelCapabilities",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "404c7ac6992f63ad7ae814309ac4df9f6ead5d3597": {
+    "40d0ec9bca93174407206ec96764db6cd18282a3b7": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -220,7 +220,7 @@
       "exportedName": "saveAiModelPrice",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40c1c4de501e73e19434aa1e9c24b18b73c845ea1b": {
+    "40c49172ff95290177b286c6a65d909ae4d36311df": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -231,7 +231,7 @@
       "exportedName": "setAiModelCapability",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "4020b8667f83b8b9cc478a2c10cb9abcce774dd849": {
+    "406be566754fb2525989441e1de1f8d07ca690c46a": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -242,7 +242,7 @@
       "exportedName": "setAiModelStatus",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "005a6431090bbefba466319a590297b6c1eabd2b80": {
+    "00d78d7571d014f9c99c11dd02d46e7d0af9a84287": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -253,7 +253,7 @@
       "exportedName": "syncAiPricingNow",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40401ef86b56cf45f14025feb69128324ae38f9bc6": {
+    "40e402b72c48e23d7bdaf04fbd5d410d5f4242f65c": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -264,7 +264,7 @@
       "exportedName": "createAiModel",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "409826e53ddbdab9891868be8205ca824f972eb899": {
+    "40dd37262f897859d4bf0dcef3d6f08b271deafad8": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -275,7 +275,7 @@
       "exportedName": "lookupAiModel",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "4081b1df54c0d4164396171189be2ff2f43f08aa24": {
+    "40d6a1eb97837b5e689a0326afdd05aa8608354e02": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -286,7 +286,7 @@
       "exportedName": "saveAiRouterEngine",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "404eef333106e918046655c9599eaaadf8f2742e31": {
+    "40a376440f77e0549d8f8739dad39d1beda92b7210": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -297,7 +297,7 @@
       "exportedName": "addAiTaskModel",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "4089d396286a5160e1cecd6a72d0277ea51c34f90e": {
+    "406611146fb599c9228ce3f82a463a59e85dff18fd": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -308,7 +308,7 @@
       "exportedName": "removeAiTaskModel",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "407f9eacf552019b1e9a5c725ef599b8c321a5f315": {
+    "4043647be48e626bd2e8d3777674a734ef60a62c01": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -319,7 +319,7 @@
       "exportedName": "setAiTaskModelEnabled",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40dc47f95c5b071648e80a6824d8b20c034e7fe2fb": {
+    "40055c588c8db57408fabcbfb95e5aed85f0e86096": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -330,7 +330,7 @@
       "exportedName": "reorderAiTaskModelsAction",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "40947cab0901855436ef7f4086b8081e905bc5581f": {
+    "40a76d138485242016ddc06fc1659f2dd0cd9c06d0": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -341,7 +341,7 @@
       "exportedName": "saveAiRoutingEffort",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "4097a03044e8bff8b8233dcbdffaf0f1b0edce5d6f": {
+    "40a3f232ded5f8ba469bf4288aee61ba200bc73767": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -352,7 +352,7 @@
       "exportedName": "removeAiTierModel",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40b1910fb8ed03bfb2d686fa8ea0192a7ed52e004b": {
+    "40aec64905384df5f9fda573623256c3a56c928f9c": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -363,7 +363,7 @@
       "exportedName": "setAiTierModelEnabled",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40737eee2fe111414c7eb55992b773424229270ee2": {
+    "408e4cd70cbfeef84df4af67b76befe518c424a894": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -374,7 +374,7 @@
       "exportedName": "reorderAiTierModelsAction",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "407b39e78bdac5a2e3fb20a1fdca7c5b4d8ef9cece": {
+    "40749326636ae4b903f8f4fd5799b0418e0c41a9c6": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -385,7 +385,7 @@
       "exportedName": "saveAiTierDefinitionAction",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "404d874bf219c2d2377131a837140dd8c71f84f3a5": {
+    "40db19690bb23d51609578a45e1ec5bf00e4edbbe9": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -396,7 +396,7 @@
       "exportedName": "addAiUserModelOptionAction",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "401e0ca5f7965a45af922385e3d32fc65208f66799": {
+    "40ad05dafcd1c04b48daf32d6d058b2dd993b8a37e": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -407,7 +407,7 @@
       "exportedName": "removeAiUserModelOptionAction",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "40bbd600c0d330f24267d260efd907d2b955804b9c": {
+    "4077de57a44cb5cd2ade9c53f1452d1a0a30e53bdb": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,
@@ -418,7 +418,7 @@
       "exportedName": "reorderAiUserModelOptionsAction",
       "filename": "app/(admin)/admin/ai/tier-actions.ts"
     },
-    "40e4fa40b78410637f713601fe011a3659c5f07d15": {
+    "40d419c8e980551d629143d7f81dcd3733fffc0dac": {
       "workers": {
         "app/(admin)/admin/ai/models/page": {
           "moduleId": 763324,

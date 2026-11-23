@@ -1,6 +1,6 @@
 {
   "node": {
-    "40666b216dfae2291a544f16096f8a51fc66ca8c50": {
+    "40a81f1cb1ea3fd101741d98f4d3d357b279e0448c": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "400fb226df621af81737f75f22f44fe66f92928649": {
+    "401ff063fbd888fdea02b1c1ce1bd7eadbb268f984": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "40c2e10ca5e8ad60cefa4dde972db894472e6ebb08": {
+    "40de6bead3da36c96980ba02c4301c304e450217c0": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "00f0c73dad45236cb29dcb7ba56740c7884c12cd55": {
+    "00c2362494aa52b37649af98aa6faab623e3febaea": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "00662fb66b5eac73c2a3efd8ebb50df4dc4957bccb": {
+    "009bf3d5f5186100923421ca013d164e37b0cbd0a8": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40f0c35b23eab7144e9ead2dae2feabd7cbf323807": {
+    "402f8bb5002dfcb41fe80c00486120d9fa1326a924": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "400f5b41439801d74092cbb50b556d5ed90efa3b36": {
+    "40650bee791fb5e54638cc15d3f43c7af4516d5539": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40b67659851e3ed929984b555922eb3d13719ebd70": {
+    "40d62496367f5f15708d54cae84016563c650ec08d": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "406ad9b58b58db204b9ba978b62b82f021310cacde": {
+    "40d2e6f4accf12d8a646e886c699713dd4a45e850d": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40cb09735c7dc65fd5ce4af0183b87c527cd1e20dc": {
+    "4077aefe12717fd27c7f30d3f2e9affc1325dcde0a": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4087cda8c27a879a21e140deaa0b19f7619e1d8074": {
+    "402c052ccf1877f3bae0f1f5f447f74d236d61266c": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "401698024eb4af1edc64f046172d0ca4be8a583243": {
+    "40ce25cfc3deaf3f799051558576f49c329cc4e290": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40e45f7d1c3f403eb8d6a1e4702fe05c230f807a8b": {
+    "40f1027a2652b1f56b550fe21dd972b227c458fa9a": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "407f98e91e3017c327109cf2916cd257c8b3cae4d4": {
+    "4026316ad0c383ae7590efd546458b71114f4e7158": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "609337bb15d1d75459739f26700afacaea40370fcd": {
+    "6024a853a02493ea443c26950bf9612d7f336276e2": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "403bcd6ca805246be91fffc6618d31468e038a6d52": {
+    "40d3f7a65b9512669215cebe02f755db6f520e26bb": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40660744bcced1d3f6a721e943ffbee2a3111ee5a6": {
+    "40165d0c4216788359ad479c40be6b063d72f01b56": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4079d1a32986804c41bc0660e66b654c0acb723555": {
+    "4090b38ea6398ecc9a061df93ed76c43190d70e49b": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "406358373b948c2984c3118672f48c574c44546373": {
+    "407d3ab49571ac2be23f74e0db3f33d86c410f05be": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "40e1e7ae92f48e7300e14c60d1bbd764065bdce461": {
+    "404e1782cb4f63f380114b722c3a9ba5a2cce891e3": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "60fec3e0043666ba784a35a2d376883a74b38a544c": {
+    "60ccbefbbe74ab6c354a7e66f0f5cc393749525c89": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -231,7 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "40d3ade2eed06886987e8e7aebf9d8bd80395ce4b3": {
+    "40cea8277a11027c447e67b62b7a5c76baf37c3913": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -242,7 +242,7 @@
       "exportedName": "createClassFundCollection",
       "filename": "app/(app)/cohorts/[id]/class-fund/actions.ts"
     },
-    "40031f7c8b1f104664fa96396f0085ed75d9a4122c": {
+    "40b17905b7cd058b0c1fca7585b025919209674a58": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -253,7 +253,7 @@
       "exportedName": "recordClassFundBulkPayments",
       "filename": "app/(app)/cohorts/[id]/class-fund/actions.ts"
     },
-    "40e1d5f4b2b86b340c7d6d577ca6cb78ba8c102763": {
+    "4036f1de14d125492c56c18b309ded7872326a0af0": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -264,7 +264,7 @@
       "exportedName": "recordClassFundPayment",
       "filename": "app/(app)/cohorts/[id]/class-fund/actions.ts"
     },
-    "4068f9486da932d0adc90d7734abaaae6cd59248be": {
+    "40f8fe576a6069bf2de16431b929e3e7dd0ef14950": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -275,7 +275,7 @@
       "exportedName": "setClassFundCollectionStatus",
       "filename": "app/(app)/cohorts/[id]/class-fund/actions.ts"
     },
-    "40da62c636affc27a157ab686074e071171dc03c51": {
+    "4082ec66947bc0bf31afb6c190c4b1df4e3948e037": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -286,7 +286,7 @@
       "exportedName": "updateClassFundCollection",
       "filename": "app/(app)/cohorts/[id]/class-fund/actions.ts"
     },
-    "7fa4c0026d2b2f33d37c9051efa6b4a44bf4c240c9": {
+    "7f8a8ad201d16d6d07a9b628c56cf67933df93c664": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -297,7 +297,7 @@
       "exportedName": "managerCreateCollection",
       "filename": "app/(portal)/portal/class-fund/actions.ts"
     },
-    "7f84b2c2fd34881caecc954406f087eb3553e38be1": {
+    "7fd465eecca98abda17632ffa42f8c4b9df4315554": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -308,7 +308,7 @@
       "exportedName": "managerRecordBulkPayments",
       "filename": "app/(portal)/portal/class-fund/actions.ts"
     },
-    "7f7fbdd3929c306124b45dbe2a82614171fee485c4": {
+    "7fe0334c349bfcf4e8f33bd2d108922744195c8656": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -319,7 +319,7 @@
       "exportedName": "managerRecordPayment",
       "filename": "app/(portal)/portal/class-fund/actions.ts"
     },
-    "7fd69ce41abaeb3e4436997e5a740baab8673f0c87": {
+    "7f922504609f51c6f8774607e14a7e35959c00635c": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,
@@ -330,7 +330,7 @@
       "exportedName": "managerSetCollectionStatus",
       "filename": "app/(portal)/portal/class-fund/actions.ts"
     },
-    "7f72976dd09eb9e1991b268800e6a23719faaa1494": {
+    "7f95cbed80d4953ef606301baedeec79eafca4669d": {
       "workers": {
         "app/(app)/cohorts/[id]/class-fund/collections/[collectionId]/page": {
           "moduleId": 50376,

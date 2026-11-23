@@ -1,6 +1,6 @@
 {
   "node": {
-    "40666b216dfae2291a544f16096f8a51fc66ca8c50": {
+    "40a81f1cb1ea3fd101741d98f4d3d357b279e0448c": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "400fb226df621af81737f75f22f44fe66f92928649": {
+    "401ff063fbd888fdea02b1c1ce1bd7eadbb268f984": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "40c2e10ca5e8ad60cefa4dde972db894472e6ebb08": {
+    "40de6bead3da36c96980ba02c4301c304e450217c0": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "00f0c73dad45236cb29dcb7ba56740c7884c12cd55": {
+    "00c2362494aa52b37649af98aa6faab623e3febaea": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "00662fb66b5eac73c2a3efd8ebb50df4dc4957bccb": {
+    "009bf3d5f5186100923421ca013d164e37b0cbd0a8": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40f0c35b23eab7144e9ead2dae2feabd7cbf323807": {
+    "402f8bb5002dfcb41fe80c00486120d9fa1326a924": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "400f5b41439801d74092cbb50b556d5ed90efa3b36": {
+    "40650bee791fb5e54638cc15d3f43c7af4516d5539": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40b67659851e3ed929984b555922eb3d13719ebd70": {
+    "40d62496367f5f15708d54cae84016563c650ec08d": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "406ad9b58b58db204b9ba978b62b82f021310cacde": {
+    "40d2e6f4accf12d8a646e886c699713dd4a45e850d": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40cb09735c7dc65fd5ce4af0183b87c527cd1e20dc": {
+    "4077aefe12717fd27c7f30d3f2e9affc1325dcde0a": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4087cda8c27a879a21e140deaa0b19f7619e1d8074": {
+    "402c052ccf1877f3bae0f1f5f447f74d236d61266c": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "401698024eb4af1edc64f046172d0ca4be8a583243": {
+    "40ce25cfc3deaf3f799051558576f49c329cc4e290": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40e45f7d1c3f403eb8d6a1e4702fe05c230f807a8b": {
+    "40f1027a2652b1f56b550fe21dd972b227c458fa9a": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "407f98e91e3017c327109cf2916cd257c8b3cae4d4": {
+    "4026316ad0c383ae7590efd546458b71114f4e7158": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "609337bb15d1d75459739f26700afacaea40370fcd": {
+    "6024a853a02493ea443c26950bf9612d7f336276e2": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "403bcd6ca805246be91fffc6618d31468e038a6d52": {
+    "40d3f7a65b9512669215cebe02f755db6f520e26bb": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40660744bcced1d3f6a721e943ffbee2a3111ee5a6": {
+    "40165d0c4216788359ad479c40be6b063d72f01b56": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4079d1a32986804c41bc0660e66b654c0acb723555": {
+    "4090b38ea6398ecc9a061df93ed76c43190d70e49b": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "406358373b948c2984c3118672f48c574c44546373": {
+    "407d3ab49571ac2be23f74e0db3f33d86c410f05be": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "40e1e7ae92f48e7300e14c60d1bbd764065bdce461": {
+    "404e1782cb4f63f380114b722c3a9ba5a2cce891e3": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "60fec3e0043666ba784a35a2d376883a74b38a544c": {
+    "60ccbefbbe74ab6c354a7e66f0f5cc393749525c89": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -231,73 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "400df2c62505e50d541f79d7280c6d6f22ad2c759b": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "fillOfferingSessionAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4013523fcdb0ed792690752b0117016d582eb747fb": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "teacherCommentProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4024e0690df1230eef00dc28a60307f10e0f53f549": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "respondTeacherInvite",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4027e8b1f1daad9ccecdc617c23bd7358addae0358": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "markOfferingRecordAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "403bc60def446643b86456859fe0dc28ed41cd7c54": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "submitOfferingAttendanceAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4042120573e656d72174e7e71502cee550c2d11d29": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "finalizeAttachmentAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "404a19ae56d62b95ed16866ee33c916af6605469c4": {
+    "4026a00467c4af601b3cd0d6a90f83e5704e319b4e": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -308,7 +242,7 @@
       "exportedName": "teacherStartReview",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "406ed97d6cb1eca643fa044de505b4605061ffba5e": {
+    "402ed9f30db2d1ec675d1c57ce1cf3db48265dc8ac": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -316,10 +250,21 @@
           "codeHash": null
         }
       },
-      "exportedName": "recallTeacherProposal",
+      "exportedName": "markOfferingRecordAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40a20cb75c3c094b80a2f1b9653950027b0dd1e608": {
+    "4045525fadc55a299d52bdec3be1e4f4a2625f5c20": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "respondTeacherInvite",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "4050b34ee4ac91a53399167de69ca0c5f9fb1d7dd3": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -330,7 +275,7 @@
       "exportedName": "setOfferingSessionStatusAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40a3fdabf67f6d07c3709b27d92098f672f24198cb": {
+    "405a3984eea0a4750e8c42384446c622eff3c6416f": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -341,7 +286,7 @@
       "exportedName": "submitTeacherProposal",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40a8037dc7f5241becbedf445bcb6f11b1514dbbff": {
+    "405e3a8e4e371f33b929f42353dcfa77400eeb2d68": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -349,43 +294,10 @@
           "codeHash": null
         }
       },
-      "exportedName": "removeAttachmentAction",
+      "exportedName": "recallTeacherProposal",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40a98ed143cbe42100000d3ecb2200bdbd43e61c58": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "createAttachmentUploadAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40b801e8a0e5b52421d6c2c8cef2700360cf276c9b": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "startTeacherProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40cc91fd62c3df54e2935d5d6c758d91643f8a4e9f": {
-      "workers": {
-        "app/(app)/offerings/[id]/page": {
-          "moduleId": 824138,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "saveTeacherProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40d194307bd9f7234b8865880271454197898d8014": {
+    "4076df5cc89d9bd0f1e4dbbdfbb0101159dc0b3ac6": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -396,7 +308,7 @@
       "exportedName": "teacherDecideProposal",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40deea224152433449524b7488559f6d4c128b1968": {
+    "407e0373697099363cd75fa7b9800ebef3f514acdb": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -404,10 +316,10 @@
           "codeHash": null
         }
       },
-      "exportedName": "teacherApproveProposal",
+      "exportedName": "finalizeAttachmentAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40dff3cb1a7df4c2a1f4e8a6daedbf4b47462f77ff": {
+    "4080996f413fc0fad46002dcda625241a677ff8c35": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -418,7 +330,7 @@
       "exportedName": "openOfferingSessionAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40e6287b062a6b9c3a4ab797ab5371a51e736e7561": {
+    "40811c2b2059b36ef4e703d3f5b57f727099520cd7": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -426,10 +338,10 @@
           "codeHash": null
         }
       },
-      "exportedName": "attachmentDownloadAction",
+      "exportedName": "createAttachmentUploadAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40ffd347328beb1bf317106a4eaa68ab487cbc6686": {
+    "408e6df4eb9d2a7438682b55294646a04e3b2e3ab5": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
@@ -440,7 +352,95 @@
       "exportedName": "startRenewalAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "60514b1e083909d9931a31372b8a1c258d5f6563f3": {
+    "40996c80e6f64464a2d34bc392fbc5f6fe8cbf969e": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveTeacherProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40ac0809f79ce32d3e4a5d34fb080320e53461eaa6": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitOfferingAttendanceAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40b83053bd04ff3696e9182500518bcda0b9ab8af1": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "teacherCommentProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40c26445e41d1bd3a75664ff3b477683cb37377972": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "startTeacherProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40c87846b3291d55514584ba509f2617b1d9addc49": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "fillOfferingSessionAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40d16952898eab3112dfdc7dfb7547160c267dce6c": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "removeAttachmentAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40e01fc760668e411d0bb0094187e3f0d79d509b0e": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "teacherApproveProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40fff6a54f3d104e0d02d52613aaddeca390565914": {
+      "workers": {
+        "app/(app)/offerings/[id]/page": {
+          "moduleId": 824138,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "attachmentDownloadAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "60feb1fcba7e448743dc587a4a957a6800a62c8157": {
       "workers": {
         "app/(app)/offerings/[id]/page": {
           "moduleId": 824138,
