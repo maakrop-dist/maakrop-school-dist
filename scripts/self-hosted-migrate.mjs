@@ -150,6 +150,43 @@ try {
     await client.query(readFileSync(legacyFksPath, "utf8"));
   }
 
+  // Always reconcile runtime grants for maakrop_service & app_rls (functions, tables, sequences)
+  console.log("[migrate] Reconciling runtime grants for maakrop_service and app_rls...");
+  await client.query(`
+    DO $$
+    DECLARE r record;
+    BEGIN
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'maakrop_service') THEN
+        GRANT USAGE ON SCHEMA public TO maakrop_service;
+        GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON ALL TABLES IN SCHEMA public TO maakrop_service;
+        GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO maakrop_service;
+        FOR r IN
+          SELECT p.oid::regprocedure::text AS fn
+          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname = 'public' AND pg_get_userbyid(p.proowner) = current_user
+        LOOP
+          EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO maakrop_service', r.fn);
+        END LOOP;
+        ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO maakrop_service;
+        ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO maakrop_service;
+        ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO maakrop_service;
+      END IF;
+
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_rls') THEN
+        GRANT USAGE ON SCHEMA public TO app_rls;
+        GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_rls;
+        GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_rls;
+        FOR r IN
+          SELECT p.oid::regprocedure::text AS fn
+          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname = 'public' AND p.proname LIKE 'app\\_%' AND pg_get_userbyid(p.proowner) = current_user
+        LOOP
+          EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO app_rls', r.fn);
+        END LOOP;
+      END IF;
+    END $$;
+  `);
+
   console.log(`[migrate] Complete — ${appliedCount} new migration(s) applied (${appliedHashes.size} total).`);
 } finally {
   await client.query(`SELECT pg_advisory_unlock($1)`, [MIGRATION_ADVISORY_LOCK_KEY]).catch(() => {});
