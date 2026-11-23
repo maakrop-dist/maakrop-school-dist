@@ -62,39 +62,92 @@ try {
   const appliedRes = await client.query(`SELECT hash FROM "drizzle"."__drizzle_migrations"`);
   const appliedHashes = new Set(appliedRes.rows.map((r) => String(r.hash)));
 
-  let appliedCount = 0;
-  for (const entry of entries) {
+  const pendingEntries = entries.filter((entry) => {
     const sqlPath = join(drizzleDir, `${entry.tag}.sql`);
-    if (!existsSync(sqlPath)) continue;
+    if (!existsSync(sqlPath)) return false;
     const sqlText = readFileSync(sqlPath, "utf8");
     const contentHash = createHash("sha256").update(sqlText).digest("hex");
     const tagHash = createHash("sha256").update(`tag:${entry.tag}`).digest("hex");
-    if (appliedHashes.has(contentHash) || appliedHashes.has(tagHash)) continue;
+    return !appliedHashes.has(contentHash) && !appliedHashes.has(tagHash);
+  });
+
+  // 1. Ensure pre-journal legacy enums exist idempotently before 0000..0263
+  const legacyEnumsPath = join(drizzleDir, "self-hosted-legacy-enums.sql");
+  if (pendingEntries.length > 0 && existsSync(legacyEnumsPath)) {
+    console.log("[migrate] Applying idempotent legacy enums...");
+    await client.query(readFileSync(legacyEnumsPath, "utf8"));
+  }
+
+  const legacyTablesPath = join(drizzleDir, "self-hosted-legacy-tables.sql");
+  const rlsPoliciesPath = join(drizzleDir, "self-hosted-rls-policies.sql");
+  let legacyTablesApplied = false;
+  let rlsPoliciesApplied = false;
+
+  let appliedCount = 0;
+  for (const entry of pendingEntries) {
+    // 2. Ensure pre-journal legacy tables exist once base enums (0000..0023) are present
+    if (!legacyTablesApplied && entry.tag >= "0024" && existsSync(legacyTablesPath)) {
+      console.log("[migrate] Applying idempotent legacy tables...");
+      await client.query(readFileSync(legacyTablesPath, "utf8"));
+      legacyTablesApplied = true;
+    }
+    // 3. Ensure base RLS policies (from db/rls/policies.sql) exist before 0212 ALTER POLICY
+    if (!rlsPoliciesApplied && entry.tag >= "0212" && existsSync(rlsPoliciesPath)) {
+      console.log("[migrate] Applying base RLS policies...");
+      await client.query(readFileSync(rlsPoliciesPath, "utf8"));
+      rlsPoliciesApplied = true;
+    }
+
+    const sqlPath = join(drizzleDir, `${entry.tag}.sql`);
+    const sqlText = readFileSync(sqlPath, "utf8");
+    const contentHash = createHash("sha256").update(sqlText).digest("hex");
+    const tagHash = createHash("sha256").update(`tag:${entry.tag}`).digest("hex");
 
     console.log(`[migrate] Applying ${entry.tag}...`);
-    const statements = sqlText
-      .split("--> statement-breakpoint")
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const cleanSql = sqlText.replaceAll("--> statement-breakpoint", "\n");
+    const needsNoTx = /\bCONCURRENTLY\b/i.test(cleanSql);
 
-    await client.query("BEGIN");
     try {
-      for (const stmt of statements) {
-        await client.query(stmt);
+      if (needsNoTx) {
+        const statements = sqlText
+          .split("--> statement-breakpoint")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        for (const stmt of statements) {
+          await client.query(stmt);
+        }
+        await client.query(`INSERT INTO "drizzle"."__drizzle_migrations" (hash, created_at) VALUES ($1, $2)`, [
+          tagHash,
+          Number(entry.when) || Date.now(),
+        ]);
+      } else {
+        await client.query("BEGIN");
+        try {
+          await client.query(cleanSql);
+          await client.query(`INSERT INTO "drizzle"."__drizzle_migrations" (hash, created_at) VALUES ($1, $2)`, [
+            tagHash,
+            Number(entry.when) || Date.now(),
+          ]);
+          await client.query("COMMIT");
+        } catch (innerErr) {
+          await client.query("ROLLBACK").catch(() => {});
+          throw innerErr;
+        }
       }
-      await client.query(`INSERT INTO "drizzle"."__drizzle_migrations" (hash, created_at) VALUES ($1, $2)`, [
-        tagHash,
-        Number(entry.when) || Date.now(),
-      ]);
-      await client.query("COMMIT");
       appliedHashes.add(tagHash);
       appliedHashes.add(contentHash);
       appliedCount++;
     } catch (err) {
-      await client.query("ROLLBACK");
       console.error(`[migrate] Failed on ${entry.tag}:`, err instanceof Error ? err.message : String(err));
       process.exit(1);
     }
+  }
+
+  // Apply idempotent legacy foreign keys & indexes after all tables exist
+  const legacyFksPath = join(drizzleDir, "self-hosted-legacy-fks.sql");
+  if (appliedCount > 0 && existsSync(legacyFksPath)) {
+    console.log("[migrate] Applying idempotent legacy foreign keys & indexes...");
+    await client.query(readFileSync(legacyFksPath, "utf8"));
   }
 
   console.log(`[migrate] Complete — ${appliedCount} new migration(s) applied (${appliedHashes.size} total).`);
