@@ -1239,6 +1239,26 @@ pm2 save</code></pre>
             <div class="step">
               <div class="step-num">2</div>
               <div>
+                <h4>กรอกชื่อโรงเรียนใน <code>README.md</code> และกด Commit 1 ครั้ง (สำคัญมากสำหรับ Vercel)</h4>
+                <p>หลังกด Fork เสร็จ อย่าเพิ่งข้ามไป Vercel ทันที — ให้ทำขั้นตอนนี้บนหน้า GitHub ของโรงเรียนก่อน (ใช้เวลาเพียง 10 วินาที):</p>
+                <ol>
+                  <li>เปิดไฟล์ <strong><code>README.md</code></strong> ใน Private Fork ของโรงเรียน</li>
+                  <li>คลิกปุ่มรูปดินสอ (<strong>Edit this file</strong>) ที่มุมขวาบนของไฟล์</li>
+                  <li>กรอก <strong>ชื่อสถานศึกษา</strong> (และโดเมน/วันที่ติดตั้ง) ลงในช่องแบบฟอร์มที่เตรียมไว้ด้านบนสุดของไฟล์ <code>README.md</code></li>
+                  <li>กดปุ่ม <strong>Commit changes...</strong> → <strong>Commit changes</strong></li>
+                </ol>
+                <div class="callout warn" style="margin:10px 0 0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <div>
+                    <strong>ทำไมต้องทำขั้นตอนนี้?</strong> ระบบรักษาความปลอดภัยของ Vercel จะ <strong>ไม่ยอม Deploy หาก Commit ล่าสุดไม่ได้มาจากเจ้าของบัญชี GitHub ของคุณ</strong> (ซึ่งหลัง Fork ใหม่ ๆ Commit ล่าสุดจะยังเป็นชื่อผู้พัฒนาต้นทาง) การกรอกชื่อโรงเรียนใน <code>README.md</code> จะสร้าง Commit แรกในชื่อบัญชีโรงเรียนให้เรียบร้อย และหลังจากนี้เมื่อมีอัปเดตใหม่คุณแค่กดปุ่ม <strong>Sync fork</strong> บน GitHub ได้ทันที
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
                 <h4>เชื่อมต่อ GitHub และ Import โปรเจกต์จาก Repo ที่ Fork ไว้เข้า Vercel</h4>
                 <p>เปิดหน้าสร้างโปรเจกต์ใหม่ของ Vercel → เลือกบัญชี GitHub ของโรงเรียน → ค้นหาชื่อ Private Repo ที่เพิ่ง <strong>Fork</strong> ไว้แล้วกด <strong>Import</strong>:</p>
                 <p>
@@ -1251,7 +1271,7 @@ pm2 save</code></pre>
             </div>
 
             <div class="step">
-              <div class="step-num">3</div>
+              <div class="step-num">4</div>
               <div>
                 <h4>กรอก Environment Variables (เพียง 4 ค่าหลัก + 1 ค่าเสริม)</h4>
                 <p>ก่อนกด Deploy ให้คลิกเปิดหัวข้อ <strong>Environment Variables</strong> บนหน้า Vercel แล้วเพิ่มตัวแปรต่อไปนี้ทีละแถว:</p>
@@ -1296,7 +1316,7 @@ pm2 save</code></pre>
             </div>
 
             <div class="step">
-              <div class="step-num">4</div>
+              <div class="step-num">5</div>
               <div>
                 <h4>รัน Migration สร้างตารางฐานข้อมูล และกด Deploy</h4>
                 <p>รันคำสั่งสร้างตารางลงฐานข้อมูล Neon ของคุณ 1 ครั้ง (รันจากเครื่องของคุณเองโดยชี้ไปที่ <code>DATABASE_URL</code> ของ Neon ได้เลย):</p>
@@ -2537,7 +2557,18 @@ pm2 reload maakrop</code></pre>
           <div class="diagram-caption">แผนภาพที่ 12: แนวทางการไล่ตรวจสอบปัญหาเบื้องต้น 4 จุดสำคัญ</div>
         </div>
 
-        <h3 id="ch6-faq"><span class="dot"></span>วิธีแก้ปัญหาที่พบบ่อย 10 อาการ</h3>
+        <h3 id="ch6-faq"><span class="dot"></span>วิธีแก้ปัญหาที่พบบ่อย 11 อาการ</h3>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            0. Deploy บน Vercel ไม่ผ่าน แจ้งว่า "Git author must have access to the team on Vercel"
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> หลังกด Fork มาใหม่ Commit ล่าสุดยังเป็นชื่อบัญชีผู้พัฒนาต้นทาง ทำให้ Vercel ปฏิเสธการ Deploy จนกว่าจะมี Commit ที่มาจากบัญชี GitHub ของโรงเรียนเอง</p>
+            <p><strong>วิธีแก้:</strong> เปิดไฟล์ <code>README.md</code> ใน Private Fork ของโรงเรียนบน GitHub → กดรูปดินสอ (<strong>Edit this file</strong>) → กรอกชื่อโรงเรียนในแบบฟอร์มด้านบนสุดของไฟล์ → กด <strong>Commit changes</strong> 1 ครั้ง แล้วสั่ง Deploy บน Vercel ใหม่จะผ่านทันที</p>
+          </div>
+        </div>
 
         <div class="trouble-item">
           <div class="trouble-q">

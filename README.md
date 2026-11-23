@@ -1,6 +1,18 @@
-# คู่มือการติดตั้งและอัปเดต Maakrop Self-Hosted School Edition (ไม่ต้องใช้ Docker)
+# Maakrop Self-Hosted School Edition
 
-คู่มือนี้อธิบายวิธีติดตั้ง **Maakrop Self-Hosted School Edition** ทั้งบน **Vercel** และบน **เซิร์ฟเวอร์โรงเรียน (Windows / Linux)** โดยไม่ต้องใช้ Docker พร้อมวิธีตั้งค่าผ่านหน้าเว็บ `/setup` และวิธีอัปเดตเวอร์ชันใหม่โดยไม่ต้องโฮสต์ใหม่
+## ข้อมูลสถานศึกษาผู้ติดตั้ง (กรอกหลัง Fork ก่อน Deploy บน Vercel)
+
+> **สำคัญมากสำหรับผู้โฮสต์บน Vercel:** หลังกด **Fork** เข้าบัญชี GitHub ของโรงเรียนแล้ว ให้กดปุ่มรูปดินสอ (**Edit this file**) ที่มุมขวาบนของไฟล์ `README.md` นี้ กรอกชื่อโรงเรียนลงในช่องด้านล่าง แล้วกด **Commit changes** 1 ครั้ง เพื่อให้มีประวัติ Commit แรกเป็นชื่อบัญชี GitHub ของโรงเรียนเอง *(Vercel จะไม่อนุญาตให้ Deploy หาก Commit ล่าสุดยังเป็นชื่อผู้พัฒนาต้นทาง และหลังจากนั้นเวลาอัปเดตใหม่คุณแค่กด **Sync fork** บน GitHub ได้เลย)*
+
+- **ชื่อสถานศึกษา:** `(กรอกชื่อโรงเรียนที่นี่)`
+- **โดเมนเว็บไซต์:** `(เช่น https://maakrop.school.ac.th)`
+- **วันที่เริ่มติดตั้ง:** `(เช่น 23 พ.ย. 2569)`
+
+---
+
+## คู่มือการติดตั้งและอัปเดต Maakrop Self-Hosted School Edition (ไม่ต้องใช้ Docker)
+
+คู่มือนี้อธิบายวิธีติดตั้ง **Maakrop Self-Hosted School Edition** ทั้งบน **Vercel** และบน **เซิร์ฟเวอร์โรงเรียน (Windows / Linux)** โดยไม่ต้องใช้ Docker พร้อมวิธีตั้งค่าเริ่มต้นอัตโนมัติและวิธีอัปเดตเวอร์ชันใหม่โดยไม่ต้องโฮสต์ใหม่
 
 ---
 
@@ -43,11 +55,13 @@
 
 ## 3. วิธีติดตั้งแบบที่ 2 — โฮสต์บน Vercel (แนะนำสำหรับโรงเรียนที่ไม่มีเครื่องเซิร์ฟเวอร์)
 
-1. กด **Fork** Private Repository ชุดติดตั้ง (`maakrop-school-dist`) เข้าสู่บัญชี GitHub ของโรงเรียน (คงสถานะเป็น **Private** เสมอ) แล้ว Import โปรเจกต์ที่ Fork ไว้เข้า Vercel *(ข้อดีของ Fork: เมื่อมีอัปเดตใหม่ แค่กดปุ่ม **Sync fork** บน GitHub → Vercel จะ Deploy อัปเดตให้อัตโนมัติ)*
-2. เชื่อมฐานข้อมูล PostgreSQL (เช่น Neon หรือ Supabase)
-3. ตั้งค่า Environment Variables 4 ค่าหลักใน Vercel (`DATABASE_URL`, `DATABASE_URL_SERVICE`, `NEXT_PUBLIC_APP_URL`, `MAAKROP_MASTER_KEY`) *(ชุด Release ล็อกโหมด `self_hosted` ในตัวแล้ว ไม่ต้องใส่ `MAAKROP_EDITION`)*
-4. รันสร้างตารางฐานข้อมูล 1 ครั้งด้วย `node scripts/self-hosted-migrate.mjs` แล้วกด Deploy
-5. หลัง Deploy เสร็จ แค่เปิดหน้าเว็บโรงเรียน (`https://your-school-domain`) — **ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติ** (แนะนำตั้ง **Cloudflare R2** ฟรี 10 GB หรือ **AWS S3** ซึ่งเป็นระบบเดียวกับ Maakrop Cloud สำหรับเก็บรูปนักเรียนและไฟล์)
+1. กด **Fork** Private Repository ชุดติดตั้ง (`maakrop-school-dist`) เข้าสู่บัญชี GitHub ของโรงเรียน (คงสถานะเป็น **Private** เสมอ)
+2. **สร้าง Commit แรกในชื่อบัญชีโรงเรียน (สำคัญมาก):** เปิดไฟล์ `README.md` ใน Repo ที่เพิ่ง Fork → กดปุ่มรูปดินสอ (**Edit this file**) → กรอก **ชื่อสถานศึกษา** ลงในแบบฟอร์มด้านบนสุดของไฟล์ → กด **Commit changes** *(ป้องกัน Vercel บล็อกการ Deploy เนื่องจาก Commit ล่าสุดไม่ใช่ชื่อเจ้าของบัญชี GitHub)*
+3. Import โปรเจกต์ที่ Fork ไว้เข้า Vercel *(ข้อดีของ Fork: เมื่อมีอัปเดตใหม่ แค่กดปุ่ม **Sync fork** บน GitHub → Vercel จะ Deploy อัปเดตให้อัตโนมัติ)*
+4. เชื่อมฐานข้อมูล PostgreSQL (เช่น Neon หรือ Supabase)
+5. ตั้งค่า Environment Variables 4 ค่าหลักใน Vercel (`DATABASE_URL`, `DATABASE_URL_SERVICE`, `NEXT_PUBLIC_APP_URL`, `MAAKROP_MASTER_KEY`) *(ชุด Release ล็อกโหมด `self_hosted` ในตัวแล้ว ไม่ต้องใส่ `MAAKROP_EDITION`)*
+6. รันสร้างตารางฐานข้อมูล 1 ครั้งด้วย `node scripts/self-hosted-migrate.mjs` แล้วกด Deploy
+7. หลัง Deploy เสร็จ แค่เปิดหน้าเว็บโรงเรียน (`https://your-school-domain`) — **ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติ** (แนะนำตั้ง **Cloudflare R2** ฟรี 10 GB หรือ **AWS S3** ซึ่งเป็นระบบเดียวกับ Maakrop Cloud สำหรับเก็บรูปนักเรียนและไฟล์)
 
 ---
 
