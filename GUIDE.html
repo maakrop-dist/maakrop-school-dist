@@ -1001,50 +1001,17 @@
           </div>
         </div>
 
-        <h3 id="ch2-db"><span class="dot"></span>ขั้นเตรียมฐานข้อมูล: วิธีสร้างฐานข้อมูล PostgreSQL ฟรีบน Neon (แนะนำสำหรับมือใหม่)</h3>
-        <p>
-          หากโรงเรียนยังไม่มีเซิร์ฟเวอร์ PostgreSQL แนะนำให้ใช้ <strong>Neon</strong> (ฐานข้อมูล PostgreSQL บนคลาวด์ที่ใช้งานง่ายและมีแผนฟรีเพียงพอสำหรับโรงเรียนขนาดเล็ก–กลาง) ทำตาม 4 ขั้นตอนนี้ใช้เวลาไม่ถึง 3 นาทีครับ:
-        </p>
-
-        <!-- SVG 2: Neon Connection String Skeleton -->
-        <div class="diagram">
-          <svg viewBox="0 0 860 156" role="img" aria-label="แผนภาพขั้นตอนการสร้างฐานข้อมูลบน Neon และคัดลอก Connection String">
-            <rect x="12" y="16" width="194" height="122" rx="10" fill="#faf9f6" stroke="#e6e3dc" stroke-width="1.4"/>
-            <text x="26" y="42" font-size="11.5" font-weight="700" fill="#3b4fd8">1. สมัครและสร้าง Project</text>
-            <text x="26" y="64" font-size="11.5" fill="#20222a">ไปที่ console.neon.tech</text>
-            <text x="26" y="84" font-size="11" fill="#525563">ตั้งชื่อ: maakrop-school</text>
-            <text x="26" y="102" font-size="11" fill="#525563">เลือก Region: Singapore</text>
-            <text x="26" y="120" font-size="10.5" fill="#2e8b57">(ใกล้ไทย ทำงานเร็วสุด)</text>
-
-            <line x1="206" y1="77" x2="226" y2="77" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-            <rect x="230" y="16" width="194" height="122" rx="10" fill="#faf9f6" stroke="#e6e3dc" stroke-width="1.4"/>
-            <text x="244" y="42" font-size="11.5" font-weight="700" fill="#3b4fd8">2. กดปุ่ม Connect</text>
-            <text x="244" y="64" font-size="11.5" fill="#20222a">ในหน้า Dashboard ของโปรเจกต์</text>
-            <text x="244" y="84" font-size="11" fill="#525563">เลือก Connection string</text>
-            <rect x="244" y="96" width="164" height="28" rx="6" fill="#ffffff" stroke="#c7cff5"/>
-            <text x="326" y="114" text-anchor="middle" font-family="monospace" font-size="10" fill="#332db2">postgresql://user:pass@...</text>
-
-            <line x1="424" y1="77" x2="444" y2="77" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-            <rect x="448" y="16" width="194" height="122" rx="10" fill="#faf9f6" stroke="#e6e3dc" stroke-width="1.4"/>
-            <text x="462" y="42" font-size="11.5" font-weight="700" fill="#3b4fd8">3. (แนะนำ) สร้าง Role RLS</text>
-            <text x="462" y="64" font-size="11.5" fill="#20222a">เปิดแท็บ SQL Editor ใน Neon</text>
-            <text x="462" y="84" font-size="11" fill="#525563">วางไฟล์ init-self-hosted-</text>
-            <text x="462" y="102" font-size="11" fill="#525563">db-roles.sql แล้วกด Run</text>
-            <text x="462" y="120" font-size="10.5" fill="#7c808f">(สร้าง app_rls + maakrop_service)</text>
-
-            <line x1="642" y1="77" x2="662" y2="77" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-            <rect x="666" y="16" width="182" height="122" rx="10" fill="#edf8f1" stroke="#bfe5ce" stroke-width="1.4"/>
-            <text x="680" y="42" font-size="11.5" font-weight="700" fill="#1d5b38">4. พร้อมนำไปใส่ระบบ</text>
-            <text x="680" y="66" font-size="11.5" fill="#20222a">จะได้ลิงก์ฐานข้อมูลเก็บไว้ใช้</text>
-            <text x="680" y="86" font-size="11" fill="#1d5b38">• DATABASE_URL</text>
-            <text x="680" y="104" font-size="11" fill="#1d5b38">• DATABASE_URL_SERVICE</text>
-            <text x="680" y="122" font-size="10.5" fill="#2e8b57">(เก็บไว้เป็นความลับ ห้ามแชร์)</text>
-          </svg>
-          <div class="diagram-caption">แผนภาพที่ 2: ขั้นตอนสร้างฐานข้อมูล PostgreSQL บน Neon (ใช้ได้ทั้งแบบติดตั้งบนเครื่องโรงเรียนและแบบ Vercel)</div>
+        <h3 id="ch2-db"><span class="dot"></span>ขั้นเตรียมฐานข้อมูล (สำคัญมาก — ทำก่อนติดตั้ง): สร้างฐานข้อมูล PostgreSQL ฟรีบน Neon</h3>
+        <div class="callout warn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>ขั้นตอนนี้จำเป็นต้องทำให้เสร็จก่อนกด Deploy:</strong> Maakrop ใช้ระบบความปลอดภัยแยกสิทธิ์ข้อมูลระดับฐานข้อมูล (PostgreSQL RLS) จึงต้องสร้างบัญชีฐานข้อมูล 2 ชื่อคือ <code>app_rls</code> และ <code>maakrop_service</code> ไว้ในฐานข้อมูลก่อนเริ่มติดตั้ง (ทำเพียงครั้งเดียว ใช้เวลาประมาณ 3 นาที)
+          </div>
         </div>
+
+        <p>
+          หากโรงเรียนยังไม่มีเซิร์ฟเวอร์ PostgreSQL แนะนำให้ใช้ <strong>Neon</strong> (ฐานข้อมูล PostgreSQL บนคลาวด์ที่มีแผนฟรีเพียงพอสำหรับโรงเรียนขนาดเล็ก–กลาง) ทำตาม 5 ขั้นตอนด้านล่างทีละขั้นได้เลยครับ:
+        </p>
 
         <p>
           <a class="ext-link" href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">
@@ -1056,6 +1023,170 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>สมัครสมาชิก Neon และสร้างโปรเจกต์ฐานข้อมูลใหม่</h4>
+              <ol>
+                <li>คลิกเปิด <a href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">console.neon.tech</a> แล้วเข้าสู่ระบบ (ใช้บัญชี GitHub หรือ Google ได้เลย)</li>
+                <li>กดปุ่ม <strong>New Project</strong> (สร้างโปรเจกต์ใหม่)</li>
+                <li>ตั้งชื่อโปรเจกต์ เช่น <code>maakrop-school</code> และเลือก <strong>Region</strong> เป็น <strong>AWS Asia Pacific (Singapore) <code>ap-southeast-1</code></strong> (ใกล้ประเทศไทยและตอบสนองเร็วที่สุด) แล้วกดสร้าง</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>คัดลอก Connection String ต้นฉบับของฐานข้อมูลเก็บไว้ก่อน</h4>
+              <ol>
+                <li>ในหน้า Dashboard ของโปรเจกต์ที่เพิ่งสร้าง กดปุ่ม <strong>Connect</strong></li>
+                <li>จะเห็นข้อความยาว ๆ ที่ขึ้นต้นด้วย <code>postgresql://neondb_owner:...</code> ให้คัดลอกเก็บไว้ใน Notepad <strong>ทั้ง 2 แบบ</strong>:
+                  <ul>
+                    <li><strong>แบบ Pooled (มีคำว่า <code>-pooler</code> ในชื่อโฮสต์):</strong> เปิดสวิตช์ <em>Connection pooling</em> → คัดลอกเก็บไว้เพื่อใช้ประกอบเป็น <code>DATABASE_URL</code> และ <code>DATABASE_URL_SERVICE</code></li>
+                    <li><strong>แบบ Direct / Unpooled (ไม่มีคำว่า <code>-pooler</code>):</strong> ปิดสวิตช์ <em>Connection pooling</em> → คัดลอกเก็บไว้ทั้งเส้นเพื่อใช้เป็น <strong><code>DATABASE_URL_UNPOOLED</code></strong> (สำหรับให้ระบบสร้างและอัปเดตตารางอัตโนมัติ)</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>เปิดหน้า SQL Editor ใน Neon</h4>
+              <ol>
+                <li>มองที่แถบเมนูด้านซ้ายของหน้าจอ Neon คลิกเข้าไปที่หัวข้อ <strong>Postgres database</strong> (หรือเมนูฐานข้อมูลของโปรเจกต์)</li>
+                <li>คลิกเมนูย่อย <strong>SQL Editor</strong></li>
+                <li>เมื่อเข้ามาที่หน้า SQL Editor แล้ว ให้คลิกปุ่มเครื่องหมาย <strong><code>+</code></strong> (New query / แท็บคำสั่งใหม่) เพื่อเปิดช่องพิมพ์คำสั่ง SQL ว่าง</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>
+              <h4>วางคำสั่ง SQL สร้างสิทธิ์ <code>app_rls</code> และ <code>maakrop_service</code> แล้วกด Run</h4>
+              <p>กดปุ่ม <strong>คัดลอก</strong> คำสั่ง SQL ด้านล่างนี้ (เป็นชุดเดียวกับไฟล์ <code>scripts/init-self-hosted-db-roles.sql</code>) นำไปวางในแท็บ SQL Editor ของ Neon:</p>
+
+              <div class="callout info" style="margin:10px 0 12px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <div>
+                  <strong>สิ่งที่ต้องเปลี่ยนก่อนกด Run (มีเพียง 2 จุดเท่านั้น!):</strong>
+                  <ol style="margin:6px 0 0;padding-left:20px">
+                    <li>เปลี่ยนคำว่า <code>CHANGE_ME_APP_RLS_PASSWORD</code> เป็นรหัสผ่านที่ตั้งเองสำหรับ <code>app_rls</code> (แนะนำใช้เฉพาะตัวอักษรภาษาอังกฤษ <code>A-Z</code>, <code>a-z</code> และตัวเลข <code>0-9</code> ยาว 16–24 ตัว เช่น <code>SchoolRls2569Abc88</code> <em>หลีกเลี่ยงสัญลักษณ์พิเศษอย่าง <code>@</code> <code>#</code> <code>/</code> <code>?</code> เพื่อไม่ต้องเข้ารหัส URL</em>)</li>
+                    <li>เปลี่ยนคำว่า <code>CHANGE_ME_SERVICE_PASSWORD</code> เป็นรหัสผ่านอีกชุดหนึ่งสำหรับ <code>maakrop_service</code> (เช่น <code>SchoolSvc2569Xyz99</code>)</li>
+                  </ol>
+                  <strong>อย่าลืมจดรหัสผ่านทั้ง 2 ตัวนี้เก็บไว้</strong> เพราะจะต้องนำไปประกอบเป็น Connection String ในขั้นตอนที่ 5 ทันทีครับ
+                </div>
+              </div>
+
+              <div class="code-wrap">
+                <div class="code-bar"><span>SQL สำหรับวางใน Neon SQL Editor (เปลี่ยนรหัสผ่าน 2 จุด แล้วกดปุ่ม Run)</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                <pre><code>-- 1. เปิดใช้งานส่วนเสริม pgcrypto ที่จำเป็นต่อระบบ
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- 2. สร้างบัญชี app_rls (ใช้เชื่อมต่อเว็บแอปปกติ — บังคับใช้ Postgres RLS แยกสิทธิ์ข้อมูล)
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_rls') THEN
+    CREATE ROLE app_rls LOGIN PASSWORD 'CHANGE_ME_APP_RLS_PASSWORD' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+  END IF;
+END
+$$;
+
+-- 3. สร้างบัญชี maakrop_service (ใช้เฉพาะงานระบบและการตั้งค่าเบื้องหลัง)
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'maakrop_service') THEN
+    CREATE ROLE maakrop_service LOGIN PASSWORD 'CHANGE_ME_SERVICE_PASSWORD' NOSUPERUSER NOCREATEDB NOCREATEROLE BYPASSRLS;
+  END IF;
+END
+$$;
+
+-- 4. มอบสิทธิ์พื้นฐานให้ทั้ง 2 บัญชีใช้งานตารางใน schema public
+GRANT USAGE ON SCHEMA public TO app_rls, maakrop_service;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_rls, maakrop_service;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_rls, maakrop_service;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO app_rls, maakrop_service;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO app_rls, maakrop_service;</code></pre>
+              </div>
+              <p style="font-size:14px;color:var(--text-2);margin-bottom:0">เมื่อเปลี่ยนรหัสผ่านทั้ง 2 จุดเรียบร้อยแล้ว กดปุ่ม <strong>Run</strong> (มุมขวาล่างของ SQL Editor) รอจนขึ้นสถานะสำเร็จ (Success) โดยไม่มีข้อความสีแดง</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">5</div>
+            <div>
+              <h4>ประกอบและจดเก็บค่า 3 ตัวแปรฐานข้อมูล (เพื่อนำไปกรอกใน Vercel หรือไฟล์ <code>.env</code>)</h4>
+              <p>นำ Connection String ต้นฉบับที่คัดลอกไว้ในขั้นตอนที่ 2 มาเปลี่ยนเฉพาะ <strong>ชื่อผู้ใช้</strong> และ <strong>รหัสผ่าน</strong> ตามแผนภาพด้านล่างนี้ คุณจะได้ค่าครบ 3 ตัวที่พร้อมนำไปวางในขั้นตอนถัดไป:</p>
+
+              <!-- SVG 2: Connection String Anatomy Diagram -->
+              <div class="diagram" style="margin:14px 0">
+                <svg viewBox="0 0 860 226" role="img" aria-label="แผนภาพแสดงโครงสร้าง Connection String ของ Neon และการเปลี่ยนชื่อผู้ใช้และรหัสผ่านสำหรับ 3 ตัวแปร">
+                  <!-- Top Original URL -->
+                  <rect x="14" y="14" width="832" height="58" rx="10" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.3"/>
+                  <text x="28" y="34" font-size="11.5" font-weight="700" fill="#525563">ต้นฉบับจากปุ่ม Connect บน Neon (ตัวอย่าง):</text>
+                  <text x="28" y="57" font-family="monospace" font-size="12" fill="#20222a">postgresql://</text>
+                  <rect x="122" y="42" width="98" height="21" rx="5" fill="#fdf0f0" stroke="#f3c4c6"/>
+                  <text x="171" y="57" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#c44549">neondb_owner</text>
+                  <text x="225" y="57" font-family="monospace" font-size="12" fill="#20222a">:</text>
+                  <rect x="234" y="42" width="112" height="21" rx="5" fill="#fdf6e7" stroke="#f2d9a4"/>
+                  <text x="290" y="57" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#b87914">npg_รหัสเดิม</text>
+                  <text x="352" y="57" font-family="monospace" font-size="12" fill="#3b4fd8">@ep-xxx-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require</text>
+
+                  <!-- 3 Derived Output Boxes -->
+                  <rect x="14" y="88" width="268" height="124" rx="11" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.5"/>
+                  <text x="28" y="112" font-family="monospace" font-size="12.5" font-weight="700" fill="#1d5b38">1) DATABASE_URL</text>
+                  <text x="28" y="131" font-size="11" fill="#2e8b57">ใช้เชื่อมต่อแอปหลัก (แบบ Pooled)</text>
+                  <text x="28" y="154" font-size="11" fill="#20222a">• เปลี่ยนชื่อผู้ใช้เป็น <tspan font-family="monospace" font-weight="700" fill="#1d5b38">app_rls</tspan></text>
+                  <text x="28" y="173" font-size="11" fill="#20222a">• เปลี่ยนรหัสเป็นรหัส <tspan font-family="monospace" font-weight="700">app_rls</tspan> ที่ตั้งเอง</text>
+                  <text x="28" y="194" font-size="10.5" fill="#525563">ใช้โฮสต์ที่มี <tspan font-family="monospace">-pooler</tspan></text>
+
+                  <rect x="296" y="88" width="268" height="124" rx="11" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.5"/>
+                  <text x="310" y="112" font-family="monospace" font-size="12.5" font-weight="700" fill="#332db2">2) DATABASE_URL_SERVICE</text>
+                  <text x="310" y="131" font-size="11" fill="#3b4fd8">ใช้กับงานระบบ/ตั้งค่า (แบบ Pooled)</text>
+                  <text x="310" y="154" font-size="11" fill="#20222a">• เปลี่ยนชื่อผู้ใช้เป็น <tspan font-family="monospace" font-weight="700" fill="#332db2">maakrop_service</tspan></text>
+                  <text x="310" y="173" font-size="11" fill="#20222a">• เปลี่ยนรหัสเป็นรหัส <tspan font-family="monospace" font-weight="700">service</tspan> ที่ตั้งเอง</text>
+                  <text x="310" y="194" font-size="10.5" fill="#525563">ใช้โฮสต์ที่มี <tspan font-family="monospace">-pooler</tspan></text>
+
+                  <rect x="578" y="88" width="268" height="124" rx="11" fill="#fdf6e7" stroke="#f2d9a4" stroke-width="1.5"/>
+                  <text x="592" y="112" font-family="monospace" font-size="12.5" font-weight="700" fill="#784c07">3) DATABASE_URL_UNPOOLED</text>
+                  <text x="592" y="131" font-size="11" fill="#b87914">ใช้เฉพาะตอนสร้างตารางอัตโนมัติ</text>
+                  <text x="592" y="154" font-size="11" fill="#20222a">• ใช้ลิงก์ <tspan font-family="monospace" font-weight="700" fill="#784c07">neondb_owner</tspan> ต้นฉบับได้เลย</text>
+                  <text x="592" y="173" font-size="11" fill="#20222a">• ใช้แบบ <strong>ปิด Connection pooling</strong></text>
+                  <text x="592" y="194" font-size="10.5" fill="#784c07">(โฮสต์ที่<strong>ไม่มี</strong> <tspan font-family="monospace">-pooler</tspan>)</text>
+                </svg>
+                <div class="diagram-caption">แผนภาพที่ 2: วิธีแปลง Connection String ต้นฉบับของ Neon ออกเป็น 3 ตัวแปรที่ต้องเก็บไว้ใส่ใน Vercel หรือไฟล์ .env</div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ชื่อตัวแปรที่ต้องเก็บไว้</th><th>รูปแบบค่าที่ถูกต้อง</th><th>หน้าที่ในระบบ</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><code>DATABASE_URL</code></td>
+                      <td><code>postgresql://app_rls:รหัส_app_rls@ep-xxx-pooler..../neondb?sslmode=require</code></td>
+                      <td>เชื่อมต่อหน้าเว็บและ API หลักทั้งหมดภายใต้ระบบความปลอดภัย RLS</td>
+                    </tr>
+                    <tr>
+                      <td><code>DATABASE_URL_SERVICE</code></td>
+                      <td><code>postgresql://maakrop_service:รหัส_service@ep-xxx-pooler..../neondb?sslmode=require</code></td>
+                      <td>ใช้เฉพาะการล็อกอิน ระบบตั้งค่า <code>/setup</code> และงานระบบเบื้องหลัง</td>
+                    </tr>
+                    <tr>
+                      <td><code>DATABASE_URL_UNPOOLED</code></td>
+                      <td><code>postgresql://neondb_owner:รหัสเดิมจากNeon@ep-xxx..../neondb?sslmode=require</code></td>
+                      <td>ใช้เฉพาะตอน Deploy เพื่อสร้างและอัปเดตตารางฐานข้อมูลอัตโนมัติ (Direct URL ไม่มี <code>-pooler</code>)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <h3 id="ch2-install"><span class="dot"></span>เลือกแท็บตามวิธีที่คุณต้องการติดตั้ง</h3>
         <div class="tabs" role="tablist">
@@ -1273,20 +1404,25 @@ pm2 save</code></pre>
             <div class="step">
               <div class="step-num">4</div>
               <div>
-                <h4>กรอก Environment Variables (เพียง 4 ค่าหลัก + 1 ค่าเสริม)</h4>
-                <p>ก่อนกด Deploy ให้คลิกเปิดหัวข้อ <strong>Environment Variables</strong> บนหน้า Vercel แล้วเพิ่มตัวแปรต่อไปนี้ทีละแถว:</p>
+                <h4>กรอก Environment Variables (5 ค่าหลัก + 1 ค่าเสริม)</h4>
+                <p>ก่อนกด Deploy ให้คลิกเปิดหัวข้อ <strong>Environment Variables</strong> บนหน้า Vercel แล้วเพิ่มตัวแปรที่เตรียมไว้จากขั้นตอนด้านบนทีละแถว:</p>
                 <div class="table-wrap">
                   <table>
                     <thead><tr><th>Name (ชื่อตัวแปร)</th><th>Value (ค่าที่ต้องใส่)</th><th>ความจำเป็น</th></tr></thead>
                     <tbody>
                       <tr>
                         <td><code>DATABASE_URL</code></td>
-                        <td>Connection String ที่คัดลอกจาก Neon / Supabase</td>
+                        <td>Connection String แบบ Pooled ที่เปลี่ยนเป็น <code>app_rls:รหัส_app_rls</code> (จากขั้นเตรียมฐานข้อมูลข้อ 5)</td>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
                         <td><code>DATABASE_URL_SERVICE</code></td>
-                        <td>Connection String ของ role <code>maakrop_service</code> (หรือใช้ค่าเดียวกับ <code>DATABASE_URL</code>)</td>
+                        <td>Connection String แบบ Pooled ที่เปลี่ยนเป็น <code>maakrop_service:รหัส_service</code> (จากขั้นเตรียมฐานข้อมูลข้อ 5)</td>
+                        <td><span class="badge ok">จำเป็น</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>DATABASE_URL_UNPOOLED</code></td>
+                        <td>Connection String ต้นฉบับของ <code>neondb_owner</code> แบบปิด Pooling (ไม่มี <code>-pooler</code>) เพื่อให้ Vercel สร้างตารางฐานข้อมูลให้อัตโนมัติ</td>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
