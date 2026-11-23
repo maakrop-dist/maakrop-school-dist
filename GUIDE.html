@@ -655,6 +655,86 @@
       white-space: nowrap;
     }
 
+    /* ---- Interactive Secret / Password Generator Widget ---- */
+    .gen-box {
+      background: var(--surface-2);
+      border: 1px solid var(--primary-line);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .gen-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .gen-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gen-row {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+    .gen-row:last-child { margin-bottom: 0; }
+    .gen-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .gen-label small {
+      display: block;
+      font-weight: 400;
+      font-size: 11.5px;
+      color: var(--text-3);
+    }
+    .gen-val {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 8px 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-2);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      user-select: all;
+    }
+    .gen-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .gen-btn {
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-2);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gen-btn:hover { background: var(--primary-softer); border-color: var(--primary-line); color: var(--primary-deep); }
+    .gen-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .gen-btn.primary:hover { background: var(--primary-deep); color: #ffffff; }
+    @media (max-width: 720px) {
+      .gen-row { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 980px) {
       .shell { grid-template-columns: 1fr; }
       .sidebar { display: none; }
@@ -1083,9 +1163,36 @@
                 </div>
               </div>
 
+              <div class="gen-box" id="db-pw-generator">
+                <div class="gen-head">
+                  <span class="gen-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    ตัวช่วยสุ่มรหัสผ่านฐานข้อมูลอัตโนมัติ (สุ่มและแทนที่ลงใน SQL ด้านล่างให้ทันที!)
+                  </span>
+                  <button class="gen-btn primary" type="button" id="btn-regen-db">สุ่มใหม่ทั้ง 2 รหัส</button>
+                </div>
+                <div class="gen-row">
+                  <div class="gen-label">รหัสผ่าน <code>app_rls</code><small>24 ตัวอักษร (ปลอดภัยกับ URL)</small></div>
+                  <input class="gen-val" id="gen-db-rls" type="text" readonly value="กำลังสุ่ม..." aria-label="รหัสผ่าน app_rls" />
+                  <div class="gen-actions">
+                    <button class="gen-btn" type="button" data-copy-input="gen-db-rls">คัดลอก</button>
+                  </div>
+                </div>
+                <div class="gen-row">
+                  <div class="gen-label">รหัสผ่าน <code>maakrop_service</code><small>24 ตัวอักษร (ปลอดภัยกับ URL)</small></div>
+                  <input class="gen-val" id="gen-db-svc" type="text" readonly value="กำลังสุ่ม..." aria-label="รหัสผ่าน maakrop_service" />
+                  <div class="gen-actions">
+                    <button class="gen-btn" type="button" data-copy-input="gen-db-svc">คัดลอก</button>
+                  </div>
+                </div>
+                <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-2)">
+                  ระบบสุ่มด้วย Web Crypto API ภายในเบราว์เซอร์ของคุณเอง 100% (ไม่มีการส่งค่าออกเน็ต) และนำรหัสทั้ง 2 ตัวไปใส่ในคำสั่ง SQL ด้านล่างให้อัตโนมัติแล้ว — <strong>อย่าลืมจดรหัสทั้ง 2 ตัวนี้เก็บไว้ใช้ในขั้นตอนที่ 5!</strong>
+                </p>
+              </div>
+
               <div class="code-wrap">
-                <div class="code-bar"><span>SQL สำหรับวางใน Neon SQL Editor (เปลี่ยนรหัสผ่าน 2 จุด แล้วกดปุ่ม Run)</span><button class="copy-btn" type="button">คัดลอก</button></div>
-                <pre><code>-- 1. เปิดใช้งานส่วนเสริม pgcrypto ที่จำเป็นต่อระบบ
+                <div class="code-bar"><span>SQL สำหรับวางใน Neon SQL Editor (ใส่รหัสผ่านที่สุ่มให้อัตโนมัติแล้ว — กดคัดลอกไป Run ได้เลย!)</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                <pre><code id="neon-roles-sql">-- 1. เปิดใช้งานส่วนเสริม pgcrypto ที่จำเป็นต่อระบบ
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 -- 2. สร้างบัญชี app_rls (ใช้เชื่อมต่อเว็บแอปปกติ — บังคับใช้ Postgres RLS แยกสิทธิ์ข้อมูล)
@@ -1427,26 +1534,66 @@ pm2 save</code></pre>
                       </tr>
                       <tr>
                         <td><code>NEXT_PUBLIC_APP_URL</code></td>
-                        <td>URL เว็บโรงเรียน เช่น <code>https://maakrop.school.ac.th</code> (หรือ URL ของ Vercel เช่น <code>https://my-school.vercel.app</code>)</td>
+                        <td>URL เว็บจริงของโรงเรียน เช่น <code>https://maakrop.school.ac.th</code> หรือ URL ที่ได้จาก Vercel เช่น <code>https://my-school.vercel.app</code> (ไม่มี <code>/</code> ท้าย · <strong>ใส่ทีหลังได้หลัง Deploy ครั้งแรก แต่ต้องใส่ให้ตรงแล้วกด Redeploy ก่อนจึงจะล็อกอินได้</strong>)</td>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
                         <td><code>MAAKROP_MASTER_KEY</code></td>
-                        <td>รหัสสุ่ม 64 ตัวอักษร hex (สร้างได้จากคำสั่งด้านล่างนี้ แล้วจดเก็บไว้ให้ดี)</td>
+                        <td>กุญแจเข้ารหัสหลัก 64 ตัวอักษร hex (กดคัดลอกจากเครื่องมือสุ่มด้านล่างนี้ แล้วจดสำรองเก็บไว้ให้ดี)</td>
                         <td><span class="badge ok">จำเป็น</span></td>
                       </tr>
                       <tr>
                         <td><code>MAAKROP_SETUP_TOKEN</code></td>
-                        <td>รหัสผ่านสั้น ๆ ที่ตั้งเอง (เช่น <code>school-setup-2569</code>) สำหรับล็อกหน้า <code>/setup</code> ก่อนตั้งค่าเสร็จ</td>
+                        <td>รหัสผ่านล็อกหน้า <code>/setup</code> ก่อนตั้งค่าเสร็จ (กดคัดลอกจากเครื่องมือสุ่มด้านล่าง)</td>
                         <td><span class="badge info">แนะนำ</span></td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
-                <div class="code-wrap">
-                  <div class="code-bar"><span>คำสั่งสุ่ม MAAKROP_MASTER_KEY ความยาว 64 หลัก (รันบนเครื่องใดก็ได้ที่มี Node.js)</span><button class="copy-btn" type="button">คัดลอก</button></div>
-                  <pre><code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
+                <div class="callout warn" style="margin:12px 0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <div>
+                    <strong>กรณี Deploy บน Vercel ครั้งแรกแล้วยังไม่รู้ URL (หรือจะผูกโดเมนโรงเรียนทีหลัง):</strong>
+                    คุณสามารถ <strong>เว้น <code>NEXT_PUBLIC_APP_URL</code> ไว้ก่อนแล้วกด Deploy ครั้งแรกได้เลย</strong> เพื่อดู URL ที่ Vercel สร้างให้ (เช่น <code>https://maakrop-school.vercel.app</code>) จากนั้นเข้าไปที่ Vercel → โปรเจกต์ของคุณ → <strong>Settings → Environment Variables</strong> → เพิ่ม/แก้ <code>NEXT_PUBLIC_APP_URL</code> ให้ตรงกับ URL จริง (หรือโดเมนโรงเรียนที่ผูกไว้) แล้วกดปุ่ม <strong>Redeploy</strong> 1 ครั้ง — <em>หากยังไม่ใส่หรือใส่ไม่ตรงกับ URL ที่เปิดอยู่ ระบบเข้าสู่ระบบและลิงก์ต่าง ๆ จะยังไม่สามารถใช้งานได้</em>
+                  </div>
+                </div>
+
+                <div class="gen-box" id="vercel-secret-generator">
+                  <div class="gen-head">
+                    <span class="gen-title">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      เครื่องมือสุ่มกุญแจลับและโทเคน (คลิกคัดลอกไปวางใน Vercel ได้เลย ไม่ต้องรันคำสั่ง!)
+                    </span>
+                    <button class="gen-btn primary" type="button" id="btn-regen-secrets">สุ่มใหม่ทั้งหมด</button>
+                  </div>
+                  <div class="gen-row">
+                    <div class="gen-label"><code>MAAKROP_MASTER_KEY</code><small>64 hex chars (32 bytes · จำเป็น)</small></div>
+                    <input class="gen-val" id="gen-master-key" type="text" readonly value="กำลังสุ่ม..." aria-label="MAAKROP_MASTER_KEY" />
+                    <div class="gen-actions">
+                      <button class="gen-btn" type="button" data-regen-hex="gen-master-key" data-bytes="32">สุ่มใหม่</button>
+                      <button class="gen-btn" type="button" data-copy-input="gen-master-key">คัดลอก</button>
+                    </div>
+                  </div>
+                  <div class="gen-row">
+                    <div class="gen-label"><code>MAAKROP_SETUP_TOKEN</code><small>32 hex chars (16 bytes · แนะนำ)</small></div>
+                    <input class="gen-val" id="gen-setup-token" type="text" readonly value="กำลังสุ่ม..." aria-label="MAAKROP_SETUP_TOKEN" />
+                    <div class="gen-actions">
+                      <button class="gen-btn" type="button" data-regen-hex="gen-setup-token" data-bytes="16">สุ่มใหม่</button>
+                      <button class="gen-btn" type="button" data-copy-input="gen-setup-token">คัดลอก</button>
+                    </div>
+                  </div>
+                  <div class="gen-row">
+                    <div class="gen-label"><code>CRON_SECRET</code><small>48 hex chars (24 bytes · เสริม)</small></div>
+                    <input class="gen-val" id="gen-cron-secret" type="text" readonly value="กำลังสุ่ม..." aria-label="CRON_SECRET" />
+                    <div class="gen-actions">
+                      <button class="gen-btn" type="button" data-regen-hex="gen-cron-secret" data-bytes="24">สุ่มใหม่</button>
+                      <button class="gen-btn" type="button" data-copy-input="gen-cron-secret">คัดลอก</button>
+                    </div>
+                  </div>
+                  <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-2)">
+                    สร้างด้วย <code>crypto.getRandomValues()</code> บนเครื่องของคุณเอง 100% <strong>อย่าลืมบันทึก <code>MAAKROP_MASTER_KEY</code> เก็บสำรองไว้ในที่ปลอดภัย</strong> (ระบบสร้าง <code>BETTER_AUTH_SECRET</code> ให้อัตโนมัติจาก Master Key จึงไม่ต้องตั้งเพิ่ม)
+                  </p>
                 </div>
               </div>
             </div>
@@ -2398,6 +2545,39 @@ pm2 reload maakrop</code></pre>
           </div>
         </div>
 
+        <h3 id="ch4-infra"><span class="dot"></span>4.7 บริการเสริมโครงสร้างพื้นฐานเพิ่มเติม (สำหรับโรงเรียนขนาดใหญ่บน Vercel · ข้ามได้)</h3>
+        <div class="grid-2">
+          <div class="service-card" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">10. Upstash Redis (กันยิงรหัสผ่านรัวข้าม Instance)</div>
+              <span class="badge neutral">ฟรี 500,000 คำสั่ง/เดือน</span>
+            </div>
+            <p style="font-size:14px">ช่วยให้ระบบจำกัดอัตราการลองรหัสผ่าน (Rate Limiting) ทำงานร่วมกันข้าม Serverless Instance บน Vercel ได้แม่นยำยิ่งขึ้นสำหรับโรงเรียนที่มีผู้ใช้งานพร้อมกันจำนวนมาก</p>
+            <p>
+              <a class="ext-link" href="https://console.upstash.com" target="_blank" rel="noopener noreferrer">
+                เปิด Upstash Console (สร้าง Redis ฟรี)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>สมัคร Upstash → กด <strong>Create Database</strong> เลือก Region <strong>Singapore (ap-southeast-1)</strong></li>
+              <li>คัดลอกค่า <code>UPSTASH_REDIS_REST_URL</code> และ <code>UPSTASH_REDIS_REST_TOKEN</code> ไปเพิ่มใน Vercel Environment Variables (หรือไฟล์ <code>.env</code>)</li>
+            </ol>
+            <div class="service-impact" style="font-size:13px"><strong>หากไม่ได้ใส่:</strong> ระบบยังทำงานได้ปกติโดยใช้ตัวจำกัดในหน่วยความจำสำรองอัตโนมัติ</div>
+          </div>
+
+          <div class="service-card" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">11. <code>CRON_SECRET</code> (งานตั้งเวลาอัตโนมัติ)</div>
+              <span class="badge neutral">เสริม · ข้ามได้</span>
+            </div>
+            <p style="font-size:14px">โทเคนลับสำหรับยืนยันสิทธิ์เรียก API งานตั้งเวลาตามรอบเวลา (เช่น ประมวลผลไฟล์สื่อครูเบื้องหลัง) โดยสามารถกดสุ่ม 48 ตัวอักษรจากเครื่องมือสุ่มในบทที่ 2 แล้วนำไปใส่ใน Vercel Environment Variables ได้เลย</p>
+            <div class="service-impact" style="font-size:13px">
+              <strong>หมายเหตุ:</strong> ตัวแปร <code>BETTER_AUTH_SECRET</code> ระบบสร้างอัตโนมัติจาก <code>MAAKROP_MASTER_KEY</code> ให้แล้วไม่ต้องตั้งเพิ่ม และตัวแปร <code>STRIPE_*</code> ไม่ต้องใช้ในเวอร์ชัน Self-Hosted
+            </div>
+          </div>
+        </div>
+
         <!-- Env Fallback Note for DevOps / Advanced Admins -->
         <div class="card" style="margin-top:16px">
           <h4>สำหรับผู้ดูแลระบบที่ต้องการใส่คีย์ผ่านไฟล์ <code>.env</code> หรือ Vercel Environment Variables แทนหน้าเว็บ</h4>
@@ -2886,6 +3066,74 @@ pm2 reload maakrop</code></pre>
     };
     window.addEventListener("scroll", updateActive, { passive: true });
     updateActive();
+    // 4. Built-in Web Crypto API Secret & Password Generators (100% offline in browser)
+    const ALNUM = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    function randomHex(byteLen) {
+      const buf = new Uint8Array(byteLen);
+      window.crypto.getRandomValues(buf);
+      return Array.from(buf, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    function randomAlnum(len) {
+      const buf = new Uint8Array(len);
+      window.crypto.getRandomValues(buf);
+      return Array.from(buf, (b) => ALNUM[b % ALNUM.length]).join("");
+    }
+
+    const sqlCodeEl = document.getElementById("neon-roles-sql");
+    const sqlTemplate = sqlCodeEl ? sqlCodeEl.textContent : "";
+
+    function regenerateDbPasswords() {
+      const rlsInput = document.getElementById("gen-db-rls");
+      const svcInput = document.getElementById("gen-db-svc");
+      if (!rlsInput || !svcInput) return;
+      const rlsPw = randomAlnum(24);
+      const svcPw = randomAlnum(24);
+      rlsInput.value = rlsPw;
+      svcInput.value = svcPw;
+      if (sqlCodeEl && sqlTemplate) {
+        sqlCodeEl.textContent = sqlTemplate
+          .replace("CHANGE_ME_APP_RLS_PASSWORD", rlsPw)
+          .replace("CHANGE_ME_SERVICE_PASSWORD", svcPw);
+      }
+    }
+
+    function regenerateAllSecrets() {
+      document.querySelectorAll("[data-regen-hex]").forEach((btn) => {
+        const target = document.getElementById(btn.getAttribute("data-regen-hex"));
+        const bytes = Number(btn.getAttribute("data-bytes") || "32");
+        if (target) target.value = randomHex(bytes);
+      });
+    }
+
+    document.getElementById("btn-regen-db")?.addEventListener("click", regenerateDbPasswords);
+    document.getElementById("btn-regen-secrets")?.addEventListener("click", regenerateAllSecrets);
+
+    document.querySelectorAll("[data-regen-hex]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("data-regen-hex"));
+        const bytes = Number(btn.getAttribute("data-bytes") || "32");
+        if (target) target.value = randomHex(bytes);
+      });
+    });
+
+    document.querySelectorAll("[data-copy-input]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.getAttribute("data-copy-input"));
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.value);
+          const prev = btn.textContent;
+          btn.textContent = "คัดลอกแล้ว";
+          setTimeout(() => (btn.textContent = prev), 1500);
+        } catch {
+          target.select();
+          btn.textContent = "เลือกข้อความแล้ว";
+        }
+      });
+    });
+
+    regenerateDbPasswords();
+    regenerateAllSecrets();
   </script>
 </body>
 </html>

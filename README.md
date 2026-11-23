@@ -25,8 +25,8 @@
 | `DATABASE_URL` | Connection String แบบ Pooled ของ role `app_rls` (ใช้รันแอปหลักภายใต้ RLS) |
 | `DATABASE_URL_SERVICE` | Connection String แบบ Pooled ของ role `maakrop_service` (ใช้กับงานระบบและ `/setup`) |
 | `DATABASE_URL_UNPOOLED` | Connection String ต้นฉบับแบบ Direct/Unpooled ของ `neondb_owner` (ใช้สร้าง/อัปเดตตารางอัตโนมัติตอน Deploy) |
-| `NEXT_PUBLIC_APP_URL` | URL หลักของโรงเรียน เช่น `https://maakrop.school.ac.th` |
-| `MAAKROP_MASTER_KEY` | กุญแจสุ่มยาวอย่างน้อย 32 ตัวอักษร (64 hex chars) ใช้เข้ารหัสคีย์ทั้งหมดในฐานข้อมูล |
+| `NEXT_PUBLIC_APP_URL` | URL หลักของโรงเรียน เช่น `https://maakrop.school.ac.th` หรือ URL ที่ได้จาก Vercel (ไม่มี `/` ท้าย · *ใส่ทีหลังได้หลัง Deploy ครั้งแรก แต่ต้องใส่ให้ตรงแล้วกด Redeploy ก่อนจึงจะล็อกอินได้*) |
+| `MAAKROP_MASTER_KEY` | กุญแจสุ่มยาวอย่างน้อย 32 ตัวอักษร (64 hex chars · สุ่มได้ในหน้า `GUIDE.html`) ใช้เข้ารหัสคีย์ทั้งหมดในฐานข้อมูล *(ระบบสร้าง `BETTER_AUTH_SECRET` อัตโนมัติจากค่านี้)* |
 
 > **ก่อนเริ่ม Deploy (สำคัญมาก):** ให้สร้าง role `app_rls` และ `maakrop_service` ในฐานข้อมูลก่อน โดยเปิด **Postgres database → SQL Editor → กด `+`** ใน Neon แล้ววางคำสั่งจากไฟล์ [`scripts/init-self-hosted-db-roles.sql`](scripts/init-self-hosted-db-roles.sql) (เปลี่ยนรหัสผ่าน 2 จุดแล้วกด Run) — ดูวิธีจับมือทำอย่างละเอียดพร้อมปุ่มคัดลอกใน **`GUIDE.html`** บทที่ 2!
 
