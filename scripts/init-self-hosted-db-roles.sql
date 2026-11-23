@@ -31,3 +31,9 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_rls, 
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_rls, maakrop_service;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO app_rls, maakrop_service;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO app_rls, maakrop_service;
+
+-- 5. Verify both roles exist with the expected RLS flags (expected: app_rls = false, maakrop_service = true)
+SELECT rolname, rolcanlogin, rolbypassrls
+FROM pg_roles
+WHERE rolname IN ('app_rls', 'maakrop_service')
+ORDER BY rolname;

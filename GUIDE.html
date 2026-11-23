@@ -709,7 +709,11 @@
       width: 100%;
       overflow-x: auto;
       white-space: nowrap;
-      user-select: all;
+      user-select: text;
+    }
+    .gen-val:focus {
+      outline: 2px solid var(--primary-line);
+      border-color: var(--primary);
     }
     .gen-actions { display: flex; gap: 6px; flex-wrap: nowrap; }
     .gen-btn {
@@ -731,6 +735,67 @@
       color: #ffffff;
     }
     .gen-btn.primary:hover { background: var(--primary-deep); color: #ffffff; }
+    .gen-btn.ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+    .gen-btn.ok:hover { background: #1d5b38; border-color: #1d5b38; color: #ffffff; }
+    .env-subhead {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-deep);
+      text-transform: none;
+      margin: 14px 0 8px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-2);
+    }
+    .env-subhead:first-of-type { margin-top: 4px; padding-top: 0; border-top: none; }
+    .env-input {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 9px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-2);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+    .env-input:focus {
+      outline: 2px solid var(--primary-line);
+      border-color: var(--primary);
+    }
+    .env-status {
+      margin-top: 6px;
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+    }
+    .env-status.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-line);
+      color: #1d5b38;
+    }
+    .env-status.warn {
+      background: var(--late-bg);
+      border-color: #f2d9a4;
+      color: #784c07;
+    }
+    .env-status.err {
+      background: var(--absent-bg);
+      border-color: #f3c4c6;
+      color: #8f2327;
+    }
+    .env-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0 10px;
+    }
     @media (max-width: 720px) {
       .gen-row { grid-template-columns: 1fr; }
     }
@@ -810,6 +875,7 @@
       <nav class="nav-section">
         <a class="nav-chapter" href="#ch2"><span class="nav-num">02</span>คู่มือการติดตั้งทีละขั้นตอน</a>
         <a class="nav-sub" href="#ch2-db">สร้างฐานข้อมูล PostgreSQL / Neon</a>
+        <a class="nav-sub" href="#ch2-env-builder">เครื่องมือรวม .env (คัดลอกทีเดียว)</a>
         <a class="nav-sub" href="#ch2-install">ติดตั้ง (Server โรงเรียน / Vercel)</a>
         <a class="nav-sub" href="#ch2-update">วิธีอัปเดตเวอร์ชันในอนาคต</a>
       </nav>
@@ -1172,15 +1238,15 @@
                   <button class="gen-btn primary" type="button" id="btn-regen-db">สุ่มใหม่ทั้ง 2 รหัส</button>
                 </div>
                 <div class="gen-row">
-                  <div class="gen-label">รหัสผ่าน <code>app_rls</code><small>24 ตัวอักษร (ปลอดภัยกับ URL)</small></div>
-                  <input class="gen-val" id="gen-db-rls" type="text" readonly value="กำลังสุ่ม..." aria-label="รหัสผ่าน app_rls" />
+                  <div class="gen-label">รหัสผ่าน <code>app_rls</code><small>24 ตัวอักษร (แก้ไขหรือวางรหัสเดิมได้)</small></div>
+                  <input class="gen-val" id="gen-db-rls" type="text" value="กำลังสุ่ม..." aria-label="รหัสผ่าน app_rls" />
                   <div class="gen-actions">
                     <button class="gen-btn" type="button" data-copy-input="gen-db-rls">คัดลอก</button>
                   </div>
                 </div>
                 <div class="gen-row">
-                  <div class="gen-label">รหัสผ่าน <code>maakrop_service</code><small>24 ตัวอักษร (ปลอดภัยกับ URL)</small></div>
-                  <input class="gen-val" id="gen-db-svc" type="text" readonly value="กำลังสุ่ม..." aria-label="รหัสผ่าน maakrop_service" />
+                  <div class="gen-label">รหัสผ่าน <code>maakrop_service</code><small>24 ตัวอักษร (แก้ไขหรือวางรหัสเดิมได้)</small></div>
+                  <input class="gen-val" id="gen-db-svc" type="text" value="กำลังสุ่ม..." aria-label="รหัสผ่าน maakrop_service" />
                   <div class="gen-actions">
                     <button class="gen-btn" type="button" data-copy-input="gen-db-svc">คัดลอก</button>
                   </div>
@@ -1218,24 +1284,112 @@ GRANT USAGE ON SCHEMA public TO app_rls, maakrop_service;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_rls, maakrop_service;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_rls, maakrop_service;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO app_rls, maakrop_service;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO app_rls, maakrop_service;</code></pre>
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO app_rls, maakrop_service;
+
+-- 5. ตรวจสอบยืนยันว่าสร้างทั้ง 2 บัญชีสำเร็จแล้ว (ควรขึ้นตารางผลลัพธ์ 2 แถว: app_rls = false, maakrop_service = true)
+SELECT rolname, rolcanlogin, rolbypassrls
+FROM pg_roles
+WHERE rolname IN ('app_rls', 'maakrop_service')
+ORDER BY rolname;</code></pre>
               </div>
-              <p style="font-size:14px;color:var(--text-2);margin-bottom:0">เมื่อเปลี่ยนรหัสผ่านทั้ง 2 จุดเรียบร้อยแล้ว กดปุ่ม <strong>Run</strong> (มุมขวาล่างของ SQL Editor) รอจนขึ้นสถานะสำเร็จ (Success) โดยไม่มีข้อความสีแดง</p>
+              <p style="font-size:14px;color:var(--text-2);margin-bottom:10px">กดปุ่ม <strong>Run</strong> (มุมขวาล่างของ SQL Editor) รอจนขึ้นตารางผลลัพธ์ 2 แถว (<code>app_rls</code> และ <code>maakrop_service</code>) โดยไม่มีข้อความสีแดง</p>
+
+              <div class="callout ok" style="margin:0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div>
+                  <strong>ไม่ต้องไปสร้าง Role <code>app_rls</code> หรือ <code>maakrop_service</code> เพิ่มในหน้า Roles ของ Neon Dashboard!</strong><br/>
+                  เป็นเรื่องปกติที่แท็บ <strong>Roles</strong> บนแดชบอร์ดของ Neon จะไม่แสดงบัญชีที่สร้างจาก SQL Editor (แท็บ Roles ของ Neon แสดงเฉพาะบัญชีที่สร้างผ่านปุ่ม Add Role ซึ่งจะได้สิทธิ์ Superuser และจะทำให้ระบบแยกสิทธิ์ข้อมูล RLS ทำงานผิดพลาด) แค่รันคำสั่ง SQL ด้านบนแล้วเห็นตารางผลลัพธ์ 2 แถว ก็ถือว่าสร้างเสร็จสมบูรณ์และใช้งานได้ทันที 100% ครับ
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="step">
+          <div class="step" id="ch2-env-builder">
             <div class="step-num">5</div>
             <div>
-              <h4>ประกอบและจดเก็บค่า 3 ตัวแปรฐานข้อมูล (เพื่อนำไปกรอกใน Vercel หรือไฟล์ <code>.env</code>)</h4>
-              <p>นำ Connection String ต้นฉบับที่คัดลอกไว้ในขั้นตอนที่ 2 มาเปลี่ยนเฉพาะ <strong>ชื่อผู้ใช้</strong> และ <strong>รหัสผ่าน</strong> ตามแผนภาพด้านล่างนี้ คุณจะได้ค่าครบ 3 ตัวที่พร้อมนำไปวางในขั้นตอนถัดไป:</p>
+              <h4>ศูนย์รวมสร้างค่าติดตั้ง <code>.env</code> อัตโนมัติ (วางลิงก์ Neon ครั้งเดียว → คัดลอกหรือโหลดครบทุกคีย์ในที่เดียว!)</h4>
+              <p>ไม่ต้องประกอบ Connection String เองและไม่ต้องไล่คัดลอกทีละตัวแปร — เพียงวาง <strong>Connection String ของ <code>neondb_owner</code></strong> ที่คัดลอกมาจากปุ่ม Connect บน Neon ลงในช่องด้านล่าง ระบบจะแปลงเป็น <code>DATABASE_URL</code> (<code>app_rls</code>), <code>DATABASE_URL_SERVICE</code> (<code>maakrop_service</code>) และ <code>DATABASE_URL_UNPOOLED</code> ให้อัตโนมัติ พร้อมรวมกุญแจลับทั้งหมดให้กด <strong>คัดลอกครั้งเดียว</strong> หรือ <strong>ดาวน์โหลดไฟล์ <code>.env</code> เก็บไว้</strong> ได้เลยครับ:</p>
 
-              <!-- SVG 2: Connection String Anatomy Diagram -->
+              <div class="gen-box" id="all-in-one-env-builder">
+                <div class="gen-head">
+                  <span class="gen-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    เครื่องมือรวมและแปลงค่า <code>.env</code> อัตโนมัติ (ทำงานออฟไลน์ 100% ในเบราว์เซอร์ของคุณ)
+                  </span>
+                  <button class="gen-btn primary" type="button" id="btn-regen-all">สุ่มรหัสและกุญแจใหม่ทั้งหมด</button>
+                </div>
+
+                <div class="env-subhead">1) วาง Connection String ต้นฉบับของ <code>neondb_owner</code> จาก Neon (1 ช่องเดียว)</div>
+                <input
+                  class="env-input"
+                  id="env-neon-owner"
+                  type="text"
+                  placeholder="วาง postgresql://neondb_owner:npg_xxxx@ep-xxxx-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require (วางแบบมี psql '...' ติดมาด้วยได้)"
+                  aria-label="Connection String ของ neondb_owner จาก Neon"
+                />
+                <div class="env-status warn" id="env-neon-status">
+                  ยังไม่ได้วาง Connection String ของ <code>neondb_owner</code> — วางลิงก์แบบ Pooled (มี <code>-pooler</code>) จากปุ่ม Connect บน Neon เพื่อแปลงเป็น 3 ตัวแปรฐานข้อมูลอัตโนมัติ
+                </div>
+
+                <div class="env-subhead">2) URL เว็บไซต์โรงเรียน (<code>NEXT_PUBLIC_APP_URL</code> — เว้นว่างไว้ก่อนได้ถ้ายังไม่รู้ URL จาก Vercel)</div>
+                <input
+                  class="env-input"
+                  id="env-app-url"
+                  type="text"
+                  placeholder="เช่น https://maakrop.school.ac.th หรือ https://my-school.vercel.app (ไม่มี / ท้าย · เว้นว่างไว้ก่อนได้)"
+                  aria-label="NEXT_PUBLIC_APP_URL"
+                />
+
+                <div class="env-subhead">3) รหัสผ่านฐานข้อมูลและกุญแจลับทั้งหมด (สุ่มอัตโนมัติ — ซิงก์กับคำสั่ง SQL ขั้นที่ 4 และไฟล์ <code>.env</code> ด้านล่างทันที)</div>
+                <div class="gen-row">
+                  <div class="gen-label"><code>MAAKROP_MASTER_KEY</code><small>64 hex chars (พิมพ์แก้/วางค่าเดิมได้)</small></div>
+                  <input class="gen-val" id="gen-master-key" type="text" value="กำลังสุ่ม..." aria-label="MAAKROP_MASTER_KEY" />
+                  <div class="gen-actions">
+                    <button class="gen-btn" type="button" data-regen-hex="gen-master-key" data-bytes="32">สุ่มใหม่</button>
+                    <button class="gen-btn" type="button" data-copy-input="gen-master-key">คัดลอก</button>
+                  </div>
+                </div>
+                <div class="gen-row">
+                  <div class="gen-label"><code>MAAKROP_SETUP_TOKEN</code><small>32 hex chars (พิมพ์แก้/วางค่าเดิมได้)</small></div>
+                  <input class="gen-val" id="gen-setup-token" type="text" value="กำลังสุ่ม..." aria-label="MAAKROP_SETUP_TOKEN" />
+                  <div class="gen-actions">
+                    <button class="gen-btn" type="button" data-regen-hex="gen-setup-token" data-bytes="16">สุ่มใหม่</button>
+                    <button class="gen-btn" type="button" data-copy-input="gen-setup-token">คัดลอก</button>
+                  </div>
+                </div>
+                <div class="gen-row">
+                  <div class="gen-label"><code>CRON_SECRET</code><small>48 hex chars (พิมพ์แก้/วางค่าเดิมได้)</small></div>
+                  <input class="gen-val" id="gen-cron-secret" type="text" value="กำลังสุ่ม..." aria-label="CRON_SECRET" />
+                  <div class="gen-actions">
+                    <button class="gen-btn" type="button" data-regen-hex="gen-cron-secret" data-bytes="24">สุ่มใหม่</button>
+                    <button class="gen-btn" type="button" data-copy-input="gen-cron-secret">คัดลอก</button>
+                  </div>
+                </div>
+
+                <div class="env-subhead">4) ชุดค่า <code>.env</code> สำเร็จรูปทั้งหมด (คัดลอกวางใน Vercel ทีเดียว หรือดาวน์โหลดเก็บไว้)</div>
+                <div class="env-toolbar">
+                  <button class="gen-btn primary" type="button" id="btn-copy-env-all">คัดลอก .env ทั้งหมด (วางใน Vercel ทีเดียว)</button>
+                  <button class="gen-btn ok" type="button" id="btn-download-env">ดาวน์โหลดไฟล์ .env เก็บไว้</button>
+                </div>
+                <div class="code-wrap" style="margin:0">
+                  <div class="code-bar"><span>ไฟล์ .env รวมทุกตัวแปร (อัปเดตอัตโนมัติตามค่าด้านบน)</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                  <pre><code id="env-bundle-output">กำลังสร้างชุดค่า .env...</code></pre>
+                </div>
+
+                <div class="callout info" style="margin:12px 0 0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <div>
+                    <strong>เคล็ดลับวางครั้งเดียวบน Vercel:</strong> ในหน้า Vercel → <strong>Environment Variables</strong> เพียงคลิกที่ช่อง <strong>Key</strong> ช่องแรกแล้วกดวาง (<code>Ctrl+V</code> หรือ <code>Cmd+V</code>) ระบบของ Vercel จะแตกและกรอกทุกตัวแปรจากข้อความ <code>.env</code> ที่คัดลอกมาให้อัตโนมัติครบทุกช่องในครั้งเดียว! <strong>และอย่าลืมกดปุ่ม “ดาวน์โหลดไฟล์ .env เก็บไว้”</strong> เพื่อสำรอง <code>MAAKROP_MASTER_KEY</code> และรหัสผ่านฐานข้อมูลไว้ในที่ปลอดภัยด้วยครับ
+                  </div>
+                </div>
+              </div>
+
+              <!-- SVG 2: Connection String Anatomy Diagram (Reference) -->
               <div class="diagram" style="margin:14px 0">
                 <svg viewBox="0 0 860 226" role="img" aria-label="แผนภาพแสดงโครงสร้าง Connection String ของ Neon และการเปลี่ยนชื่อผู้ใช้และรหัสผ่านสำหรับ 3 ตัวแปร">
                   <!-- Top Original URL -->
                   <rect x="14" y="14" width="832" height="58" rx="10" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.3"/>
-                  <text x="28" y="34" font-size="11.5" font-weight="700" fill="#525563">ต้นฉบับจากปุ่ม Connect บน Neon (ตัวอย่าง):</text>
+                  <text x="28" y="34" font-size="11.5" font-weight="700" fill="#525563">ต้นฉบับจากปุ่ม Connect บน Neon (วางลงช่องด้านบน ระบบแปลงให้ครบ 3 ตัวอัตโนมัติ):</text>
                   <text x="28" y="57" font-family="monospace" font-size="12" fill="#20222a">postgresql://</text>
                   <rect x="122" y="42" width="98" height="21" rx="5" fill="#fdf0f0" stroke="#f3c4c6"/>
                   <text x="171" y="57" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#c44549">neondb_owner</text>
@@ -1249,47 +1403,24 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO ap
                   <text x="28" y="112" font-family="monospace" font-size="12.5" font-weight="700" fill="#1d5b38">1) DATABASE_URL</text>
                   <text x="28" y="131" font-size="11" fill="#2e8b57">ใช้เชื่อมต่อแอปหลัก (แบบ Pooled)</text>
                   <text x="28" y="154" font-size="11" fill="#20222a">• เปลี่ยนชื่อผู้ใช้เป็น <tspan font-family="monospace" font-weight="700" fill="#1d5b38">app_rls</tspan></text>
-                  <text x="28" y="173" font-size="11" fill="#20222a">• เปลี่ยนรหัสเป็นรหัส <tspan font-family="monospace" font-weight="700">app_rls</tspan> ที่ตั้งเอง</text>
+                  <text x="28" y="173" font-size="11" fill="#20222a">• เปลี่ยนรหัสเป็นรหัส <tspan font-family="monospace" font-weight="700">app_rls</tspan> ที่สุ่มไว้</text>
                   <text x="28" y="194" font-size="10.5" fill="#525563">ใช้โฮสต์ที่มี <tspan font-family="monospace">-pooler</tspan></text>
 
                   <rect x="296" y="88" width="268" height="124" rx="11" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.5"/>
                   <text x="310" y="112" font-family="monospace" font-size="12.5" font-weight="700" fill="#332db2">2) DATABASE_URL_SERVICE</text>
                   <text x="310" y="131" font-size="11" fill="#3b4fd8">ใช้กับงานระบบ/ตั้งค่า (แบบ Pooled)</text>
                   <text x="310" y="154" font-size="11" fill="#20222a">• เปลี่ยนชื่อผู้ใช้เป็น <tspan font-family="monospace" font-weight="700" fill="#332db2">maakrop_service</tspan></text>
-                  <text x="310" y="173" font-size="11" fill="#20222a">• เปลี่ยนรหัสเป็นรหัส <tspan font-family="monospace" font-weight="700">service</tspan> ที่ตั้งเอง</text>
+                  <text x="310" y="173" font-size="11" fill="#20222a">• เปลี่ยนรหัสเป็นรหัส <tspan font-family="monospace" font-weight="700">service</tspan> ที่สุ่มไว้</text>
                   <text x="310" y="194" font-size="10.5" fill="#525563">ใช้โฮสต์ที่มี <tspan font-family="monospace">-pooler</tspan></text>
 
                   <rect x="578" y="88" width="268" height="124" rx="11" fill="#fdf6e7" stroke="#f2d9a4" stroke-width="1.5"/>
                   <text x="592" y="112" font-family="monospace" font-size="12.5" font-weight="700" fill="#784c07">3) DATABASE_URL_UNPOOLED</text>
                   <text x="592" y="131" font-size="11" fill="#b87914">ใช้เฉพาะตอนสร้างตารางอัตโนมัติ</text>
                   <text x="592" y="154" font-size="11" fill="#20222a">• ใช้ลิงก์ <tspan font-family="monospace" font-weight="700" fill="#784c07">neondb_owner</tspan> ต้นฉบับได้เลย</text>
-                  <text x="592" y="173" font-size="11" fill="#20222a">• ใช้แบบ <strong>ปิด Connection pooling</strong></text>
-                  <text x="592" y="194" font-size="10.5" fill="#784c07">(โฮสต์ที่<strong>ไม่มี</strong> <tspan font-family="monospace">-pooler</tspan>)</text>
+                  <text x="592" y="173" font-size="11" fill="#20222a">• ระบบตัด <tspan font-family="monospace">-pooler</tspan> ออกให้อัตโนมัติ</text>
+                  <text x="592" y="194" font-size="10.5" fill="#784c07">(Direct URL สำหรับรัน Migration)</text>
                 </svg>
-                <div class="diagram-caption">แผนภาพที่ 2: วิธีแปลง Connection String ต้นฉบับของ Neon ออกเป็น 3 ตัวแปรที่ต้องเก็บไว้ใส่ใน Vercel หรือไฟล์ .env</div>
-              </div>
-
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>ชื่อตัวแปรที่ต้องเก็บไว้</th><th>รูปแบบค่าที่ถูกต้อง</th><th>หน้าที่ในระบบ</th></tr></thead>
-                  <tbody>
-                    <tr>
-                      <td><code>DATABASE_URL</code></td>
-                      <td><code>postgresql://app_rls:รหัส_app_rls@ep-xxx-pooler..../neondb?sslmode=require</code></td>
-                      <td>เชื่อมต่อหน้าเว็บและ API หลักทั้งหมดภายใต้ระบบความปลอดภัย RLS</td>
-                    </tr>
-                    <tr>
-                      <td><code>DATABASE_URL_SERVICE</code></td>
-                      <td><code>postgresql://maakrop_service:รหัส_service@ep-xxx-pooler..../neondb?sslmode=require</code></td>
-                      <td>ใช้เฉพาะการล็อกอิน ระบบตั้งค่า <code>/setup</code> และงานระบบเบื้องหลัง</td>
-                    </tr>
-                    <tr>
-                      <td><code>DATABASE_URL_UNPOOLED</code></td>
-                      <td><code>postgresql://neondb_owner:รหัสเดิมจากNeon@ep-xxx..../neondb?sslmode=require</code></td>
-                      <td>ใช้เฉพาะตอน Deploy เพื่อสร้างและอัปเดตตารางฐานข้อมูลอัตโนมัติ (Direct URL ไม่มี <code>-pooler</code>)</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="diagram-caption">แผนภาพที่ 2: โครงสร้างที่เครื่องมือด้านบนแปลงให้โดยอัตโนมัติจากลิงก์ <code>neondb_owner</code> เพียงเส้นเดียว</div>
               </div>
             </div>
           </div>
@@ -1559,41 +1690,21 @@ pm2 save</code></pre>
                   </div>
                 </div>
 
-                <div class="gen-box" id="vercel-secret-generator">
-                  <div class="gen-head">
+                <div class="gen-box" id="vercel-quick-copy">
+                  <div class="gen-head" style="margin-bottom:8px">
                     <span class="gen-title">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                      เครื่องมือสุ่มกุญแจลับและโทเคน (คลิกคัดลอกไปวางใน Vercel ได้เลย ไม่ต้องรันคำสั่ง!)
+                      คัดลอกชุด <code>.env</code> ที่สร้างไว้ทั้งหมดวางใน Vercel ทีเดียวได้เลย!
                     </span>
-                    <button class="gen-btn primary" type="button" id="btn-regen-secrets">สุ่มใหม่ทั้งหมด</button>
                   </div>
-                  <div class="gen-row">
-                    <div class="gen-label"><code>MAAKROP_MASTER_KEY</code><small>64 hex chars (32 bytes · จำเป็น)</small></div>
-                    <input class="gen-val" id="gen-master-key" type="text" readonly value="กำลังสุ่ม..." aria-label="MAAKROP_MASTER_KEY" />
-                    <div class="gen-actions">
-                      <button class="gen-btn" type="button" data-regen-hex="gen-master-key" data-bytes="32">สุ่มใหม่</button>
-                      <button class="gen-btn" type="button" data-copy-input="gen-master-key">คัดลอก</button>
-                    </div>
-                  </div>
-                  <div class="gen-row">
-                    <div class="gen-label"><code>MAAKROP_SETUP_TOKEN</code><small>32 hex chars (16 bytes · แนะนำ)</small></div>
-                    <input class="gen-val" id="gen-setup-token" type="text" readonly value="กำลังสุ่ม..." aria-label="MAAKROP_SETUP_TOKEN" />
-                    <div class="gen-actions">
-                      <button class="gen-btn" type="button" data-regen-hex="gen-setup-token" data-bytes="16">สุ่มใหม่</button>
-                      <button class="gen-btn" type="button" data-copy-input="gen-setup-token">คัดลอก</button>
-                    </div>
-                  </div>
-                  <div class="gen-row">
-                    <div class="gen-label"><code>CRON_SECRET</code><small>48 hex chars (24 bytes · เสริม)</small></div>
-                    <input class="gen-val" id="gen-cron-secret" type="text" readonly value="กำลังสุ่ม..." aria-label="CRON_SECRET" />
-                    <div class="gen-actions">
-                      <button class="gen-btn" type="button" data-regen-hex="gen-cron-secret" data-bytes="24">สุ่มใหม่</button>
-                      <button class="gen-btn" type="button" data-copy-input="gen-cron-secret">คัดลอก</button>
-                    </div>
-                  </div>
-                  <p style="margin:8px 0 0;font-size:12.5px;color:var(--text-2)">
-                    สร้างด้วย <code>crypto.getRandomValues()</code> บนเครื่องของคุณเอง 100% <strong>อย่าลืมบันทึก <code>MAAKROP_MASTER_KEY</code> เก็บสำรองไว้ในที่ปลอดภัย</strong> (ระบบสร้าง <code>BETTER_AUTH_SECRET</code> ให้อัตโนมัติจาก Master Key จึงไม่ต้องตั้งเพิ่ม)
+                  <p style="margin:0 0 10px;font-size:13.5px;color:var(--text-2)">
+                    หากคุณวางลิงก์ Neon ไว้ที่ <a href="#ch2-env-builder">ศูนย์รวมสร้าง <code>.env</code> (ขั้นที่ 5 ด้านบน)</a> แล้ว สามารถกดปุ่มด้านล่างเพื่อคัดลอกทั้งหมดไปกดวาง (<code>Ctrl+V</code>) ที่ช่อง Key ช่องแรกของ Vercel ได้ทันที (ระบบสร้าง <code>BETTER_AUTH_SECRET</code> อัตโนมัติจาก Master Key จึงไม่ต้องตั้งเพิ่ม)
                   </p>
+                  <div class="env-toolbar" style="margin:0">
+                    <button class="gen-btn primary" type="button" data-copy-env-all>คัดลอก .env ทั้งหมด (วางใน Vercel ทีเดียว)</button>
+                    <button class="gen-btn ok" type="button" data-download-env>ดาวน์โหลดไฟล์ .env เก็บไว้</button>
+                    <a class="gen-btn" href="#ch2-env-builder" style="text-decoration:none">เปิดเครื่องมือรวม / แก้ไขค่า .env</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3066,7 +3177,7 @@ pm2 reload maakrop</code></pre>
     };
     window.addEventListener("scroll", updateActive, { passive: true });
     updateActive();
-    // 4. Built-in Web Crypto API Secret & Password Generators (100% offline in browser)
+    // 4. Built-in Web Crypto API Secret/Password Generator + All-in-One .env Builder (100% offline in browser)
     const ALNUM = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
     function randomHex(byteLen) {
       const buf = new Uint8Array(byteLen);
@@ -3081,20 +3192,108 @@ pm2 reload maakrop</code></pre>
 
     const sqlCodeEl = document.getElementById("neon-roles-sql");
     const sqlTemplate = sqlCodeEl ? sqlCodeEl.textContent : "";
+    const neonOwnerInput = document.getElementById("env-neon-owner");
+    const neonStatusEl = document.getElementById("env-neon-status");
+    const appUrlInput = document.getElementById("env-app-url");
+    const envBundleEl = document.getElementById("env-bundle-output");
 
-    function regenerateDbPasswords() {
-      const rlsInput = document.getElementById("gen-db-rls");
-      const svcInput = document.getElementById("gen-db-svc");
-      if (!rlsInput || !svcInput) return;
-      const rlsPw = randomAlnum(24);
-      const svcPw = randomAlnum(24);
-      rlsInput.value = rlsPw;
-      svcInput.value = svcPw;
+    function parseNeonOwnerUrl(raw) {
+      let cleaned = (raw || "").trim();
+      if (!cleaned) return { state: "empty" };
+      // Support copying Neon's `psql 'postgresql://...'` snippet directly
+      cleaned = cleaned.replace(/^psql\s+/i, "").trim();
+      if ((cleaned.startsWith("'") && cleaned.endsWith("'")) || (cleaned.startsWith('"') && cleaned.endsWith('"'))) {
+        cleaned = cleaned.slice(1, -1).trim();
+      }
+      if (!/^postgres(ql)?:\/\//i.test(cleaned)) {
+        return { state: "error", message: "รูปแบบไม่ถูกต้อง — ลิงก์ต้องขึ้นต้นด้วย postgresql:// (คัดลอกจากปุ่ม Connect บน Neon)" };
+      }
+      try {
+        const u = new URL(cleaned);
+        if (!u.hostname) throw new Error("missing host");
+        return { state: "ok", url: u, raw: cleaned };
+      } catch {
+        return { state: "error", message: "ไม่สามารถอ่าน Connection String ได้ — กรุณาตรวจสอบว่าคัดลอกมาครบทั้งบรรทัดโดยไม่มีเว้นวรรคคั่นกลาง" };
+      }
+    }
+
+    function buildRoleUrl(baseUrl, username, password, stripPooler) {
+      const next = new URL(baseUrl.toString());
+      if (username != null) next.username = username;
+      if (password != null) next.password = password;
+      if (stripPooler && next.hostname.includes("-pooler.")) {
+        next.hostname = next.hostname.replace("-pooler.", ".");
+      }
+      return next.toString();
+    }
+
+    function updateEnvBundle() {
+      const rlsPw = document.getElementById("gen-db-rls")?.value || "CHANGE_ME_APP_RLS_PASSWORD";
+      const svcPw = document.getElementById("gen-db-svc")?.value || "CHANGE_ME_SERVICE_PASSWORD";
+      const masterKey = document.getElementById("gen-master-key")?.value || "";
+      const setupToken = document.getElementById("gen-setup-token")?.value || "";
+      const cronSecret = document.getElementById("gen-cron-secret")?.value || "";
+      const appUrl = (appUrlInput?.value || "").trim().replace(/\/+$/, "");
+
+      const parsed = parseNeonOwnerUrl(neonOwnerInput?.value || "");
+      let dbUrl = `postgresql://app_rls:${rlsPw}@<วางลิงก์-neondb_owner-ด้านบนเพื่อเติมโฮสต์อัตโนมัติ>/neondb?sslmode=require`;
+      let dbSvc = `postgresql://maakrop_service:${svcPw}@<วางลิงก์-neondb_owner-ด้านบนเพื่อเติมโฮสต์อัตโนมัติ>/neondb?sslmode=require`;
+      let dbUnpooled = `postgresql://neondb_owner:<รหัสเดิมจากNeon>@<โฮสต์ที่ไม่มี-pooler>/neondb?sslmode=require`;
+
+      if (neonStatusEl) {
+        if (parsed.state === "empty") {
+          neonStatusEl.className = "env-status warn";
+          neonStatusEl.innerHTML =
+            "ยังไม่ได้วาง Connection String ของ <code>neondb_owner</code> — วางลิงก์แบบ Pooled (มี <code>-pooler</code>) จากปุ่ม Connect บน Neon เพื่อแปลงเป็น 3 ตัวแปรฐานข้อมูลอัตโนมัติ";
+        } else if (parsed.state === "error") {
+          neonStatusEl.className = "env-status err";
+          neonStatusEl.textContent = parsed.message;
+        } else {
+          dbUrl = buildRoleUrl(parsed.url, "app_rls", rlsPw, false);
+          dbSvc = buildRoleUrl(parsed.url, "maakrop_service", svcPw, false);
+          dbUnpooled = buildRoleUrl(parsed.url, null, null, true);
+          const hasPooler = parsed.url.hostname.includes("-pooler.");
+          neonStatusEl.className = "env-status ok";
+          neonStatusEl.innerHTML = hasPooler
+            ? `แปลงสำเร็จจากโฮสต์ <code>${parsed.url.hostname}</code> → สร้าง <code>DATABASE_URL</code> (app_rls), <code>DATABASE_URL_SERVICE</code> (maakrop_service) และตัด <code>-pooler</code> เป็น <code>DATABASE_URL_UNPOOLED</code> ให้ครบแล้ว!`
+            : `แปลงสำเร็จจากโฮสต์ <code>${parsed.url.hostname}</code> → สร้างครบทั้ง 3 ตัวแปรแล้ว (หากใช้ Neon แนะนำให้คัดลอกลิงก์แบบเปิด Connection pooling ที่มี <code>-pooler</code> เพื่อประสิทธิภาพสูงสุด)`;
+        }
+      }
+
+      const lines = [
+        "# Maakrop Self-Hosted School Edition — Environment Variables",
+        `# DB Role Passwords (สำรองเก็บไว้): app_rls=${rlsPw} | maakrop_service=${svcPw}`,
+        `DATABASE_URL=${dbUrl}`,
+        `DATABASE_URL_SERVICE=${dbSvc}`,
+        `DATABASE_URL_UNPOOLED=${dbUnpooled}`,
+        appUrl
+          ? `NEXT_PUBLIC_APP_URL=${appUrl}`
+          : "# NEXT_PUBLIC_APP_URL=https://ใส่-URL-จริงหลัง-Deploy-ครั้งแรก-แล้วกด-Redeploy",
+        `MAAKROP_MASTER_KEY=${masterKey}`,
+        `MAAKROP_SETUP_TOKEN=${setupToken}`,
+        `CRON_SECRET=${cronSecret}`,
+      ];
+      if (envBundleEl) envBundleEl.textContent = lines.join("\n");
+    }
+
+    function syncSqlFromInputs() {
+      const rlsPw = (document.getElementById("gen-db-rls")?.value || "").trim() || "CHANGE_ME_APP_RLS_PASSWORD";
+      const svcPw = (document.getElementById("gen-db-svc")?.value || "").trim() || "CHANGE_ME_SERVICE_PASSWORD";
       if (sqlCodeEl && sqlTemplate) {
         sqlCodeEl.textContent = sqlTemplate
           .replace("CHANGE_ME_APP_RLS_PASSWORD", rlsPw)
           .replace("CHANGE_ME_SERVICE_PASSWORD", svcPw);
       }
+      updateEnvBundle();
+    }
+
+    function regenerateDbPasswords() {
+      const rlsInput = document.getElementById("gen-db-rls");
+      const svcInput = document.getElementById("gen-db-svc");
+      if (!rlsInput || !svcInput) return;
+      rlsInput.value = randomAlnum(24);
+      svcInput.value = randomAlnum(24);
+      syncSqlFromInputs();
     }
 
     function regenerateAllSecrets() {
@@ -3103,16 +3302,64 @@ pm2 reload maakrop</code></pre>
         const bytes = Number(btn.getAttribute("data-bytes") || "32");
         if (target) target.value = randomHex(bytes);
       });
+      updateEnvBundle();
+    }
+
+    function copyFullEnv(btn) {
+      const text = envBundleEl?.textContent?.trim() || "";
+      if (!text) return;
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          const prev = btn.textContent;
+          btn.textContent = "คัดลอก .env ทั้งหมดแล้ว!";
+          setTimeout(() => (btn.textContent = prev), 1800);
+        })
+        .catch(() => {
+          btn.textContent = "คัดลอกไม่สำเร็จ";
+        });
+    }
+
+    function downloadFullEnv() {
+      const text = (envBundleEl?.textContent?.trim() || "") + "\n";
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "maakrop-self-hosted.env";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     document.getElementById("btn-regen-db")?.addEventListener("click", regenerateDbPasswords);
-    document.getElementById("btn-regen-secrets")?.addEventListener("click", regenerateAllSecrets);
+    document.getElementById("btn-regen-all")?.addEventListener("click", () => {
+      regenerateDbPasswords();
+      regenerateAllSecrets();
+    });
+    document.getElementById("btn-copy-env-all")?.addEventListener("click", (e) => copyFullEnv(e.currentTarget));
+    document.getElementById("btn-download-env")?.addEventListener("click", downloadFullEnv);
+    document.querySelectorAll("[data-copy-env-all]").forEach((btn) =>
+      btn.addEventListener("click", () => copyFullEnv(btn)),
+    );
+    document.querySelectorAll("[data-download-env]").forEach((btn) =>
+      btn.addEventListener("click", downloadFullEnv),
+    );
+    neonOwnerInput?.addEventListener("input", updateEnvBundle);
+    appUrlInput?.addEventListener("input", updateEnvBundle);
+    document.getElementById("gen-db-rls")?.addEventListener("input", syncSqlFromInputs);
+    document.getElementById("gen-db-svc")?.addEventListener("input", syncSqlFromInputs);
+    document.getElementById("gen-master-key")?.addEventListener("input", updateEnvBundle);
+    document.getElementById("gen-setup-token")?.addEventListener("input", updateEnvBundle);
+    document.getElementById("gen-cron-secret")?.addEventListener("input", updateEnvBundle);
 
     document.querySelectorAll("[data-regen-hex]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = document.getElementById(btn.getAttribute("data-regen-hex"));
         const bytes = Number(btn.getAttribute("data-bytes") || "32");
         if (target) target.value = randomHex(bytes);
+        updateEnvBundle();
       });
     });
 
