@@ -1,6 +1,6 @@
 {
   "node": {
-    "40c7d4bcab1f17575680d3f964f612499042e3ba96": {
+    "40666b216dfae2291a544f16096f8a51fc66ca8c50": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "4050cf676161cfab129403048a36bf845fb382a58c": {
+    "400fb226df621af81737f75f22f44fe66f92928649": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "402eccd931a9657245b0ed52d1f33d5d56fb7add41": {
+    "40f0c35b23eab7144e9ead2dae2feabd7cbf323807": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -33,7 +33,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "40434164d46f7579eaf6249cfee875ccdd2d98b453": {
+    "400f5b41439801d74092cbb50b556d5ed90efa3b36": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -44,7 +44,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40f22fe7a3ecc1d64b3940922e274972528a192d2c": {
+    "40b67659851e3ed929984b555922eb3d13719ebd70": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -55,7 +55,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "400c3a8bf3b5797cab2fd9d98c444df2c94b7f4d9c": {
+    "406ad9b58b58db204b9ba978b62b82f021310cacde": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -66,7 +66,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40799ccd544f9e34a2cf31b8e20fe98f22d248b86e": {
+    "40cb09735c7dc65fd5ce4af0183b87c527cd1e20dc": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -77,7 +77,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40c272d823a17f7e04209eaf2ca6ddbf805e2d811f": {
+    "4087cda8c27a879a21e140deaa0b19f7619e1d8074": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -88,7 +88,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4066947bd3b09dd66e50e302f0f2bc5a72879517c7": {
+    "401698024eb4af1edc64f046172d0ca4be8a583243": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -99,7 +99,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4019a5ad78585af9fab43e0198585eb9d543693a08": {
+    "40e45f7d1c3f403eb8d6a1e4702fe05c230f807a8b": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -110,7 +110,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4001d3fbbb3da09d2f97c9a5c520afa682e44072d7": {
+    "407f98e91e3017c327109cf2916cd257c8b3cae4d4": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -121,7 +121,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "6052a2091171c596e22c192c3bda22ebe8a7a2236a": {
+    "609337bb15d1d75459739f26700afacaea40370fcd": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -132,7 +132,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40b3829b13863a03e779570e8f661257178b7a601b": {
+    "403bcd6ca805246be91fffc6618d31468e038a6d52": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -143,7 +143,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40bae0febf8b09910f3b16c30633cedd2807b5e7d6": {
+    "40660744bcced1d3f6a721e943ffbee2a3111ee5a6": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -154,7 +154,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "405eb153f8360f883088131b70dfa0870923a66283": {
+    "4079d1a32986804c41bc0660e66b654c0acb723555": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -165,7 +165,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "406feb8e5182ffccc975204ec8584f4727eeb64378": {
+    "408d0cd0f464f2b5f5c5b11f2bf56774a3a4264a9d": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -176,7 +176,7 @@
       "exportedName": "setSchoolTermContext",
       "filename": "app/(school)/school/term-context-actions.ts"
     },
-    "00878ba565aa1e689e8e4b732c3117d9792b82f437": {
+    "00f0c73dad45236cb29dcb7ba56740c7884c12cd55": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -187,7 +187,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "0016885a4de38f94ef2c4922b5079a53312fa95c02": {
+    "00662fb66b5eac73c2a3efd8ebb50df4dc4957bccb": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -198,7 +198,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40b17d97cb7ea3c44bfe575fd91291f90df0c5e973": {
+    "406358373b948c2984c3118672f48c574c44546373": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "40c3c39d5d316022eba994731850d8d0dae24a343e": {
+    "40e1e7ae92f48e7300e14c60d1bbd764065bdce461": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "607e01a109c7bcde5bcbdfd671e7b5a6b11e2863cc": {
+    "60fec3e0043666ba784a35a2d376883a74b38a544c": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -231,370 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "40043398f6cffa1b84b6ca44ee11acdc7c475abe99": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "searchStudentsAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4005e5406a8570d206cf23a17dd8306949b9079229": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "deleteBlockAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40098166c8c69224fb149a6639c15bf48f955c1b35": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "bulkReviewAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "400e822e7b42fdfecafe1cd7099b91b9e7ff885760": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "approveProposalAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4016d8b25e1d0be39914926e7f4aa75440ea97a9ba": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "bulkRemoveMembersAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "401dadd72af44451585e3450b6982a26d494de27f7": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "commentProposalAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "401ee1bde7464d8cc535a2178c432ab3be0324e67b": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "deleteWindowAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4029c5ad106bfb3ebc2d0d787e6e2ec64e7f30981a": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "setOfferingStaffAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "402eca7351fa9359c0e8cbf2915c365208d13cb9e5": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "updateOfferingAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40359bae35aa2a58cdcdf950052d95c8094c0de83e": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "continueOfferingAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "403d6fac10cf3e8371d02642c65892e25fbc12f3d9": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "reopenProposalAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "403dee2003444b3616cc515832c7a1ed93708367b8": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "deleteCycleAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "403fdbf38d93bd73a0863975350120ade5d6edbbec": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "decideProposalAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "404724f79a23a3bc4a5acfb55e4e95a81b09ef509d": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "startReviewAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "404cad27b20f4de8f12e83eff9aae65bd442ddfd02": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "attachmentDownloadAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "405189427330aad9c8f95cd5909dedfba33d8a0c1f": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "saveBlockAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "405245ab5529bb030f59aa2816f7ba4511a136116b": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "saveCycleAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4055c6e8872164265123963ad5235ddb78a9e3d5cd": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "removeMemberAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4064039db3ed3a2c4c052520b77973bac91e9f0b65": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "setOfferingEligibilityAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "406ad3b60dfcf334f4d407076e2cfef4ab1c3b45b7": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "submitSchoolProposal",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "406c1816eb1a462a2e0b77fb80d669342a3ab04aa5": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "saveWindowAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "406ea9a4ee76265120dcd86e182845dbc3b198220e": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "setMeetingsAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4076ea7309930f49ace2de72aa31bb1221d0b99e3b": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "listTermStudentsAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4083b2f02d29af67cb466e55d1ba44ac6aeb37694b": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "previewAddMemberAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "4088585ea9df3b32ac341f43a9bf0ddefee1eff453": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "finalizeAttachmentAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "409baf52e0e46f8ae8ebe20c9e10614a19db56c06b": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "bulkMoveMembersAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "409f2db7aec2c5e158b521a79952d170b82de413b2": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "promoteNextAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40a5aafd97b87673d34d1c97303e2d67e96703a8a4": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "saveSchoolProposal",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40ad3bf970176948cce3d1502f2761a7cfc02c22bc": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "savePolicyAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40adc1f5bf41ddeac4d421b3b5cec292eafba69061": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "bulkAddMembersAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40b493ddaa935a0e5a429a214d33dcbac3839c520a": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "setWindowStatusAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40b707f771c06926f73d7bc9b54cd8a77eb41941c0": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "recallSchoolProposal",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40b8a43994881470cdd91f930ea5b9f7312a29aaf5": {
-      "workers": {
-        "app/(school)/school/offerings/registration/page": {
-          "moduleId": 134937,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "transitionCycleAction",
-      "filename": "app/(school)/school/offerings/actions.ts"
-    },
-    "40cb42f131b9001a634751ff45971079f4745f22fd": {
+    "40098be6561455919e387329f5b7a9129ad984d774": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -605,7 +242,7 @@
       "exportedName": "bulkTransitionOfferingsAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "40ceeb8a9ca3d63f0c96188d0364b1431799c76120": {
+    "400b942ada98dbc5c6c0aaff8c223acc9f1f777edc": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -613,10 +250,10 @@
           "codeHash": null
         }
       },
-      "exportedName": "startSchoolProposal",
+      "exportedName": "startReviewAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "40d88582686ecceff5e6796b35928aae8b7d923fd5": {
+    "4012db5791b07f6b607d5f4e84cd0b62fbc5644473": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -624,10 +261,10 @@
           "codeHash": null
         }
       },
-      "exportedName": "createAttachmentUploadAction",
+      "exportedName": "attachmentDownloadAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "40e9da98014f5c1bf6b6a9bf121a96d200dd278db5": {
+    "401871480bb72571f6c852a2c8dc4cf47717d8825a": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -635,10 +272,54 @@
           "codeHash": null
         }
       },
-      "exportedName": "removeAttachmentAction",
+      "exportedName": "setMeetingsAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "40ecf07a951b3c81fbf7f301ff2b5d4d3773f19f00": {
+    "401dddf732a26af1b53479826bbc0bb332f28c7197": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveCycleAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "402b9096f18e3bc8fd4bb95a515c54909d99a60ea5": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "commentProposalAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "4030e32ac8249ea8dabd192aceb09aecf676134c44": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "promoteNextAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "403c79669ad3a2470b1d250a975e342536a6f6f8ae": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitSchoolProposal",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "403dac3418a19a4f17d69b23cd00fa33fc955eaaab": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -649,7 +330,84 @@
       "exportedName": "deletePolicyAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "40efaefe51d9d39886336646bbb45940dfffd95b8b": {
+    "403ffdb0340d682ea045ea936ad84e973162d9c187": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "updateOfferingAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40438ed30eeb3a206e0648573d4cad9a825d19b1c4": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveBlockAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "405cb6af2d1a1e14de2edcf71590054b2a4572fbf5": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "recallSchoolProposal",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40631edd170bbea109f9c636c0fe95b11124ae6cf2": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "deleteCycleAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40653f30c748c82bd12e79f1b08c64737d06fa6c67": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "continueOfferingAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "4066a07140e31fcb98c0d59f7d2788f471c6741eb9": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "startSchoolProposal",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "406c816070b4afe6299342876e0e9b690ba3c6542b": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveWindowAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "406d87fb3fd932347be129668a68e079a76d6b38fd": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -660,7 +418,7 @@
       "exportedName": "addMemberAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "40f267aadac8f55788df9f7d039628d77b23a4cece": {
+    "40768e1882970660819722b6b84bf4ebf55da84fea": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,
@@ -671,7 +429,249 @@
       "exportedName": "transitionOfferingAction",
       "filename": "app/(school)/school/offerings/actions.ts"
     },
-    "600c085e0d8d4525e1e7128d06194464021ae5b74b": {
+    "40772e36e47457e1f0210e165dfa49aa30936e8a36": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "bulkRemoveMembersAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "407f94f5d39f36bb03dec199144b415f123c7b277b": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setOfferingEligibilityAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "4080482f65d3794cc86cb370d1e14b4ddbd81a7984": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setWindowStatusAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "408608689ab107d8794690d67c2c1442a931474a3a": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "removeMemberAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "408e84b9ce3eaebd077b4f23f4310024bb713aa6c5": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "deleteWindowAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40928ced551dadd8a0330b9845202c54e7b7ceccae": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "searchStudentsAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "4092b544ba681538bbc9215414a7dbea90dc257c1d": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "approveProposalAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "4094d5f13c53789a35cc91d1eb8f35f78f2135aa0b": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "listTermStudentsAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40954c0566363a4884ce92b0304af3a2f3fd127cc6": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "bulkReviewAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "409ad72108a88cd2dd09e0bd9e9021b530c47a697b": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "previewAddMemberAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "409e473368a60251f54c5dea3ccbddc3783a4ce8c3": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setOfferingStaffAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40af61eb5c3d89a3d6d89b19dc661d2470413c08c3": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "deleteBlockAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40b288193d84ec1993dba242cd07b9a50bbeea0692": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "finalizeAttachmentAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40b933f497a4b872a00bb9a46769d81faff433f992": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "savePolicyAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40c36920da11df6271010b7ab7502ba3a581ed9f77": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "bulkAddMembersAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40c6dde73eff0de3a7063d2a3b3b57f2091ef2a49e": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "removeAttachmentAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40c7f550091128e86e347834f1136d91b14a515065": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "bulkMoveMembersAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40ca67389b7fafbbf81a39f95ceac8a8fa12989b37": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "createAttachmentUploadAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40d222e08bac89a6435cc3d7582307044cb4579151": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "reopenProposalAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40dd2eba54d5707e933f261ec6fe87fcb0a61b4b19": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveSchoolProposal",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40e51a9b592dc20a5fade02b1da1328ea52af4fad0": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "transitionCycleAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "40f4a3694cd9ff1d948184055d5614e00262f8cd10": {
+      "workers": {
+        "app/(school)/school/offerings/registration/page": {
+          "moduleId": 134937,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "decideProposalAction",
+      "filename": "app/(school)/school/offerings/actions.ts"
+    },
+    "6000823a590113ccec68fce283db81885df967e69d": {
       "workers": {
         "app/(school)/school/offerings/registration/page": {
           "moduleId": 134937,

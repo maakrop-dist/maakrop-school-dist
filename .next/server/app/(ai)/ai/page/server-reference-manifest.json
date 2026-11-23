@@ -1,6 +1,6 @@
 {
   "node": {
-    "40c7d4bcab1f17575680d3f964f612499042e3ba96": {
+    "40666b216dfae2291a544f16096f8a51fc66ca8c50": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "009580dec600e36f7e93e4537382dac328d06c9a68": {
+    "00f75da12de7a36d7c81527680702284da5920ee43": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -22,7 +22,7 @@
       "exportedName": "deleteMyAiProfile",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "400b6ef6e52109fa063b96d719a447431a904c3d42": {
+    "40962b3ecbf840efb8921f8b3251b901704936b887": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -33,7 +33,7 @@
       "exportedName": "saveMyAiProfile",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "005e91aeeed9178495a3176e8109363cf56103b2d9": {
+    "00225c9439342815c1ab7f9486fa07a24be816e076": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -44,7 +44,7 @@
       "exportedName": "deleteAllMyAiMemories",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "401df7c4b847ba3af56e229f5470993ff431284605": {
+    "40ff398b9aec59a83f9c5056a91bb1047ba826cfe6": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -55,7 +55,7 @@
       "exportedName": "deleteMyAiMemory",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "4070f2b9f42f0b84d6f8af48ddc905f31e04924f91": {
+    "4057f024f8ed6bf604c9c11c66b8e321463419f188": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -66,7 +66,7 @@
       "exportedName": "setMyAiMemoryEnabled",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "409fc9512d32c0b4e329da8e3de41e0963d8db90e3": {
+    "40c287c2bb7dd638572f1b188c3bf7a661d0b92952": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -77,7 +77,7 @@
       "exportedName": "setMyAiChatSearchEnabled",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "40e0f34f05ae8f7046f4c744bc6b4291cdf05ae924": {
+    "40ceb07407159f33043fd6421eb32ca44d3a7a237d": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -88,7 +88,7 @@
       "exportedName": "setMyAiStudentPrivacy",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "402a1f9b01b4e83a1bc0e199aa8c0be6126333c0f5": {
+    "40c41175cbb8a5b80518b2d744763bc2f076e4fa1d": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
@@ -99,7 +99,7 @@
       "exportedName": "setMyAiAskBeforeSaving",
       "filename": "app/(app)/settings/ai-actions.ts"
     },
-    "4050cf676161cfab129403048a36bf845fb382a58c": {
+    "400fb226df621af81737f75f22f44fe66f92928649": {
       "workers": {
         "app/(ai)/ai/page": {
           "moduleId": 494519,
