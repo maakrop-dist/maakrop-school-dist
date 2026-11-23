@@ -60,7 +60,7 @@
 3. Import โปรเจกต์ที่ Fork ไว้เข้า Vercel *(ข้อดีของ Fork: เมื่อมีอัปเดตใหม่ แค่กดปุ่ม **Sync fork** บน GitHub → Vercel จะ Deploy อัปเดตให้อัตโนมัติ)*
 4. เชื่อมฐานข้อมูล PostgreSQL (เช่น Neon หรือ Supabase)
 5. ตั้งค่า Environment Variables 4 ค่าหลักใน Vercel (`DATABASE_URL`, `DATABASE_URL_SERVICE`, `NEXT_PUBLIC_APP_URL`, `MAAKROP_MASTER_KEY`) *(ชุด Release ล็อกโหมด `self_hosted` ในตัวแล้ว ไม่ต้องใส่ `MAAKROP_EDITION`)*
-6. รันสร้างตารางฐานข้อมูล 1 ครั้งด้วย `node scripts/self-hosted-migrate.mjs` แล้วกด Deploy
+6. กดปุ่ม **Deploy** ได้เลย — **Vercel จะรันสร้างตารางฐานข้อมูลให้อัตโนมัติระหว่าง Deploy** (ไม่ต้องรันคำสั่งใด ๆ บนเครื่องโรงเรียนเอง!)
 7. หลัง Deploy เสร็จ แค่เปิดหน้าเว็บโรงเรียน (`https://your-school-domain`) — **ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติ** (แนะนำตั้ง **Cloudflare R2** ฟรี 10 GB หรือ **AWS S3** ซึ่งเป็นระบบเดียวกับ Maakrop Cloud สำหรับเก็บรูปนักเรียนและไฟล์)
 
 ---

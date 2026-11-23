@@ -1318,14 +1318,13 @@ pm2 save</code></pre>
             <div class="step">
               <div class="step-num">5</div>
               <div>
-                <h4>รัน Migration สร้างตารางฐานข้อมูล และกด Deploy</h4>
-                <p>รันคำสั่งสร้างตารางลงฐานข้อมูล Neon ของคุณ 1 ครั้ง (รันจากเครื่องของคุณเองโดยชี้ไปที่ <code>DATABASE_URL</code> ของ Neon ได้เลย):</p>
-                <div class="code-wrap">
-                  <div class="code-bar"><span>PowerShell (Windows) — สร้างตารางลง Neon 1 ครั้ง</span><button class="copy-btn" type="button">คัดลอก</button></div>
-                  <pre><code>$env:DATABASE_URL="ใส่_Connection_String_ของ_Neon_ที่นี่"
-node scripts/self-hosted-migrate.mjs</code></pre>
-                </div>
-                <p>จากนั้นกดปุ่ม <strong>Deploy</strong> บนหน้า Vercel รอประมาณ 1–2 นาที เมื่อขึ้นสถานะ Ready ให้คลิกเปิดหน้าเว็บของคุณ (เช่น <code>https://your-site.vercel.app</code>) ได้เลย — <strong>ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติทันที</strong> แล้วทำตาม <strong>บทที่ 3</strong></p>
+                <h4>กดปุ่ม Deploy ได้เลย — ระบบจะสร้างตารางฐานข้อมูลให้อัตโนมัติ (ไม่ต้องรันคำสั่งเอง!)</h4>
+                <p>เมื่อกรอก Environment Variables ครบแล้ว กดปุ่ม <strong>Deploy</strong> บนหน้า Vercel ได้ทันที:</p>
+                <ul>
+                  <li>ระหว่าง Deploy ตัว Vercel จะเชื่อมต่อ <code>DATABASE_URL</code> และ <strong>รันสร้างตารางฐานข้อมูลทั้งหมดให้อัตโนมัติ</strong> (ปลอดภัย ไม่ลบข้อมูลเดิม)</li>
+                  <li>รอประมาณ 1–2 นาที เมื่อขึ้นสถานะ <strong>Ready</strong> ให้คลิกเปิดหน้าเว็บของคุณ (เช่น <code>https://your-site.vercel.app</code>) ได้เลย — <strong>ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติทันที</strong> แล้วทำตาม <strong>บทที่ 3</strong></li>
+                  <li><em>(หากเพิ่งมาใส่ <code>DATABASE_URL</code> ภายหลัง ระบบหน้าตั้งค่าเริ่มต้นจะสร้างตารางให้อัตโนมัติทันทีตอนเปิดเว็บ หรือกดปุ่มสร้างตารางใน 1 คลิกจากหน้าเว็บได้เช่นกัน)</em></li>
+                </ul>
               </div>
             </div>
           </div>
@@ -1338,8 +1337,7 @@ node scripts/self-hosted-migrate.mjs</code></pre>
             <ol style="font-size:14.5px;margin-bottom:10px">
               <li>เปิดหน้า Private Fork Repository ของโรงเรียนบน GitHub</li>
               <li>กดปุ่ม <strong>Sync fork</strong> → กด <strong>Update branch</strong> เพื่อดึงเวอร์ชันล่าสุดจากต้นทางทันที</li>
-              <li>Vercel จะตรวจพบการอัปเดตและสั่ง <strong>Redeploy ทับโดเมนเดิมอัตโนมัติ</strong> (ข้อมูลใน Neon, Environment Variables และรูปใน R2/S3 อยู่ครบ 100%)</li>
-              <li>หากประกาศอัปเดตระบุว่ามีตารางฐานข้อมูลใหม่ ให้รัน <code>node scripts/self-hosted-migrate.mjs</code> (ชี้ไปที่ <code>DATABASE_URL</code> ของ Neon) เพิ่มอีก 1 ครั้ง</li>
+              <li>Vercel จะตรวจพบการอัปเดต, <strong>อัปเดตตารางฐานข้อมูลใหม่ให้อัตโนมัติ</strong> และสั่ง <strong>Redeploy ทับโดเมนเดิมทันที</strong> (ข้อมูลใน Neon, Environment Variables และรูปใน R2/S3 อยู่ครบ 100%)</li>
             </ol>
           </div>
           <div class="card" style="margin:0">

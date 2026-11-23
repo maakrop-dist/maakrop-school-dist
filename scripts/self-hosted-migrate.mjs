@@ -18,6 +18,8 @@ const { Client } = pg;
 const rootDir = resolve(process.cwd());
 const drizzleDir = join(rootDir, "drizzle");
 const journalPath = join(drizzleDir, "meta", "_journal.json");
+const isOptional = process.argv.includes("--optional");
+const MIGRATION_ADVISORY_LOCK_KEY = 88981109;
 
 const connectionString = (
   process.env.DATABASE_URL_UNPOOLED ||
@@ -27,6 +29,10 @@ const connectionString = (
 ).trim();
 
 if (!connectionString) {
+  if (isOptional) {
+    console.log("[migrate] DATABASE_URL is not set yet — skipping auto-migration (will run automatically when /setup opens).");
+    process.exit(0);
+  }
   console.error("[migrate] Missing DATABASE_URL / DATABASE_URL_UNPOOLED.");
   process.exit(1);
 }
@@ -43,6 +49,7 @@ const client = new Client({ connectionString });
 await client.connect();
 
 try {
+  await client.query(`SELECT pg_advisory_lock($1)`, [MIGRATION_ADVISORY_LOCK_KEY]);
   await client.query(`CREATE SCHEMA IF NOT EXISTS "drizzle"`);
   await client.query(`
     CREATE TABLE IF NOT EXISTS "drizzle"."__drizzle_migrations" (
@@ -92,5 +99,6 @@ try {
 
   console.log(`[migrate] Complete — ${appliedCount} new migration(s) applied (${appliedHashes.size} total).`);
 } finally {
+  await client.query(`SELECT pg_advisory_unlock($1)`, [MIGRATION_ADVISORY_LOCK_KEY]).catch(() => {});
   await client.end();
 }
