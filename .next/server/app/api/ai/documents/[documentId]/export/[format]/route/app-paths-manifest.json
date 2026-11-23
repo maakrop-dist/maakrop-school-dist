@@ -1,0 +1,3 @@
+{
+  "/api/ai/documents/[documentId]/export/[format]/route": "app/api/ai/documents/[documentId]/export/[format]/route.js"
+}

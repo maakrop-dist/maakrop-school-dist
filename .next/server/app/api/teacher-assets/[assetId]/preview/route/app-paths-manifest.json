@@ -1,0 +1,3 @@
+{
+  "/api/teacher-assets/[assetId]/preview/route": "app/api/teacher-assets/[assetId]/preview/route.js"
+}

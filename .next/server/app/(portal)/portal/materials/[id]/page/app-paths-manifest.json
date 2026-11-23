@@ -1,0 +1,3 @@
+{
+  "/(portal)/portal/materials/[id]/page": "app/(portal)/portal/materials/[id]/page.js"
+}

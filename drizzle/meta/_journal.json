@@ -1,0 +1,694 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    { "idx": 0, "version": "7", "when": 1781523443192, "tag": "0000_moaning_sebastian_shaw", "breakpoints": true },
+    { "idx": 1, "version": "7", "when": 1781524354963, "tag": "0001_dear_blazing_skull", "breakpoints": true },
+    { "idx": 2, "version": "7", "when": 1781549004049, "tag": "0002_opposite_baron_strucker", "breakpoints": true },
+    { "idx": 3, "version": "7", "when": 1782211510381, "tag": "0003_broken_killer_shrike", "breakpoints": true },
+    { "idx": 4, "version": "7", "when": 1782907879829, "tag": "0004_uneven_santa_claus", "breakpoints": true },
+    { "idx": 5, "version": "7", "when": 1782922797916, "tag": "0005_conscious_rockslide", "breakpoints": true },
+    { "idx": 6, "version": "7", "when": 1783089052505, "tag": "0006_heavy_vin_gonzales", "breakpoints": true },
+    { "idx": 7, "version": "7", "when": 1783093556835, "tag": "0007_sharp_ogun", "breakpoints": true },
+    { "idx": 8, "version": "7", "when": 1783094278131, "tag": "0008_dazzling_adam_destine", "breakpoints": true },
+    { "idx": 9, "version": "7", "when": 1783120826904, "tag": "0009_badge_level_reset", "breakpoints": true },
+    { "idx": 10, "version": "7", "when": 1783121171398, "tag": "0010_assessment_groups", "breakpoints": true },
+    { "idx": 11, "version": "7", "when": 1783123535437, "tag": "0011_card_decor", "breakpoints": true },
+    { "idx": 12, "version": "7", "when": 1783367640983, "tag": "0012_cert-issued-notification", "breakpoints": true },
+    { "idx": 13, "version": "7", "when": 1783413288345, "tag": "0013_savings", "breakpoints": true },
+    { "idx": 14, "version": "7", "when": 1783551131974, "tag": "0014_combined_group_session_tag", "breakpoints": true },
+    { "idx": 15, "version": "7", "when": 1783624186808, "tag": "0015_subject-por-metadata", "breakpoints": true },
+    { "idx": 16, "version": "7", "when": 1783625461916, "tag": "0016_leave-reason", "breakpoints": true },
+    { "idx": 17, "version": "7", "when": 1783626726770, "tag": "0017_holidays", "breakpoints": true },
+    { "idx": 18, "version": "7", "when": 1783629741029, "tag": "0018_signature-set", "breakpoints": true },
+    { "idx": 19, "version": "7", "when": 1783640806924, "tag": "0019_learning-unit", "breakpoints": true },
+    { "idx": 20, "version": "7", "when": 1783641769000, "tag": "0020_exam-retake", "breakpoints": true },
+    { "idx": 21, "version": "7", "when": 1783643209800, "tag": "0021_score-policy", "breakpoints": true },
+    { "idx": 22, "version": "7", "when": 1783643882611, "tag": "0022_grade-finalization", "breakpoints": true },
+    { "idx": 23, "version": "7", "when": 1783659628068, "tag": "0023_cohort-classrooms", "breakpoints": true },
+    { "idx": 24, "version": "7", "when": 1784703146614, "tag": "0024_oauth-provider", "breakpoints": true },
+    { "idx": 25, "version": "7", "when": 1784703147614, "tag": "0024_grading-window", "breakpoints": true },
+    { "idx": 26, "version": "7", "when": 1784709500000, "tag": "0025_integration-preference", "breakpoints": true },
+    { "idx": 27, "version": "7", "when": 1784709501000, "tag": "0025_managed-accounts", "breakpoints": true },
+    { "idx": 28, "version": "7", "when": 1784714200000, "tag": "0026_integration-operation", "breakpoints": true },
+    { "idx": 29, "version": "7", "when": 1784714201000, "tag": "0026_teacher-notifications", "breakpoints": true },
+    { "idx": 30, "version": "7", "when": 1784739227654, "tag": "0027_auth_jwks_alg_crv", "breakpoints": true },
+    { "idx": 31, "version": "7", "when": 1784739228654, "tag": "0027_school-billing-ops", "breakpoints": true },
+    { "idx": 32, "version": "7", "when": 1784982600000, "tag": "0028_google-auth-identity", "breakpoints": true },
+    { "idx": 33, "version": "7", "when": 1784982601000, "tag": "0028_school-profile", "breakpoints": true },
+    { "idx": 34, "version": "7", "when": 1785120000000, "tag": "0029_mcp-student-privacy", "breakpoints": true },
+    { "idx": 35, "version": "7", "when": 1785120001000, "tag": "0029_school-announcement", "breakpoints": true },
+    { "idx": 36, "version": "7", "when": 1785123600000, "tag": "0030_mcp-operation-verification", "breakpoints": true },
+    { "idx": 37, "version": "7", "when": 1785123601000, "tag": "0030_school-cohorts", "breakpoints": true },
+    { "idx": 38, "version": "7", "when": 1785142800000, "tag": "0031_mcp-privacy-rls", "breakpoints": true },
+    { "idx": 39, "version": "7", "when": 1785142801000, "tag": "0031_cohort-card-color", "breakpoints": true },
+    { "idx": 40, "version": "7", "when": 1785142802000, "tag": "0032_cohort-generation", "breakpoints": true },
+    { "idx": 41, "version": "7", "when": 1785142803000, "tag": "0033_class-fund", "breakpoints": true },
+    { "idx": 42, "version": "7", "when": 1785142804000, "tag": "0034_class-fund-notification", "breakpoints": true },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1785200000000,
+      "tag": "0035_mcp-multi-connection-hardening",
+      "breakpoints": true
+    },
+    { "idx": 44, "version": "7", "when": 1785321128549, "tag": "0036_better-auth-account-issuer", "breakpoints": true },
+    { "idx": 45, "version": "7", "when": 1785393000000, "tag": "0037_portal-rls-command-privacy", "breakpoints": true },
+    { "idx": 46, "version": "7", "when": 1785396600000, "tag": "0038_relation-integrity-rls", "breakpoints": true },
+    { "idx": 47, "version": "7", "when": 1785400200000, "tag": "0039_structural-write-rls", "breakpoints": true },
+    { "idx": 48, "version": "7", "when": 1785403800000, "tag": "0040_structural-read-rls", "breakpoints": true },
+    { "idx": 49, "version": "7", "when": 1785456000000, "tag": "0041_structural-returning-rls", "breakpoints": true },
+    { "idx": 50, "version": "7", "when": 1785507960000, "tag": "0042_timetable_effective_range", "breakpoints": true },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1785508959000,
+      "tag": "0043_timetable_history_backdate_repair",
+      "breakpoints": true
+    },
+    { "idx": 52, "version": "7", "when": 1785512700000, "tag": "0044_teacher_activity_mvp", "breakpoints": true },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1785515700000,
+      "tag": "0045_teacher_activity_integrity_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1785553500000,
+      "tag": "0046_teacher_activity_scan_marking",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1785559800000,
+      "tag": "0047_timetable_history_safe_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1785559860000,
+      "tag": "0048_timetable_history_preview_api",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1785559920000,
+      "tag": "0049_timetable_history_apply_api",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1785560100000,
+      "tag": "0050_published_timetable_history_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1785561000000,
+      "tag": "0051_teacher_activity_returning_rls",
+      "breakpoints": true
+    },
+    { "idx": 60, "version": "7", "when": 1785665630839, "tag": "0052_mcp_wave3_read_indexes", "breakpoints": true },
+    { "idx": 61, "version": "7", "when": 1785682800000, "tag": "0053_mcp_notification_dedupe", "breakpoints": true },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1785763803000,
+      "tag": "0054_uuidv7_primary_key_defaults",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1785767898000,
+      "tag": "0055_mcp_commit_attempt_telemetry",
+      "breakpoints": true
+    },
+    { "idx": 64, "version": "7", "when": 1785768629000, "tag": "0056_mcp_content_key_dedupe", "breakpoints": true },
+    { "idx": 65, "version": "7", "when": 1785859800000, "tag": "0054_school_inquiry", "breakpoints": true },
+    { "idx": 66, "version": "7", "when": 1785865026000, "tag": "0057_school_inquiry_uuidv7", "breakpoints": true },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1785870513000,
+      "tag": "0058_attendance_uniqueness_backstop",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1785882224000,
+      "tag": "0059_enrollment_uniqueness_backstop",
+      "breakpoints": true
+    },
+    { "idx": 69, "version": "7", "when": 1785886988000, "tag": "0060_active_term_invariants", "breakpoints": true },
+    { "idx": 70, "version": "7", "when": 1785890084000, "tag": "0061_rls_teaching_omr", "breakpoints": true },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1785922311000,
+      "tag": "0062_rls_templates_structure_children",
+      "breakpoints": true
+    },
+    { "idx": 72, "version": "7", "when": 1785923028000, "tag": "0063_rls_scheduler", "breakpoints": true },
+    { "idx": 73, "version": "7", "when": 1785923860000, "tag": "0064_rls_gamification", "breakpoints": true },
+    { "idx": 74, "version": "7", "when": 1785924938000, "tag": "0065_rls_portal_account", "breakpoints": true },
+    { "idx": 75, "version": "7", "when": 1785939065000, "tag": "0066_rls_membership_billing", "breakpoints": true },
+    { "idx": 76, "version": "7", "when": 1785939908000, "tag": "0067_group_a_least_privilege", "breakpoints": true },
+    { "idx": 77, "version": "7", "when": 1785945316000, "tag": "0068_rls_group_e", "breakpoints": true },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1785948916000,
+      "tag": "0069_auth_credential_least_privilege",
+      "breakpoints": true
+    },
+    { "idx": 79, "version": "7", "when": 1786089600000, "tag": "0070_mcp_operation_compensation", "breakpoints": true },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1786196040000,
+      "tag": "0071_mcp_operation_compensation_privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1786248000000,
+      "tag": "0072_timetable_history_trigger_capture",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1786248060000,
+      "tag": "0073_timetable_history_lineage_repair",
+      "breakpoints": true
+    },
+    { "idx": 83, "version": "7", "when": 1786251600000, "tag": "0074_timetable_initial_coverage", "breakpoints": true },
+    { "idx": 84, "version": "7", "when": 1786266000000, "tag": "0075_evaluations_foundation", "breakpoints": true },
+    { "idx": 85, "version": "7", "when": 1786266060000, "tag": "0076_evaluation_defaults", "breakpoints": true },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1786315200000,
+      "tag": "0077_evaluation_summary_override",
+      "breakpoints": true
+    },
+    { "idx": 87, "version": "7", "when": 1786321200000, "tag": "0078_evaluation_returning_rls", "breakpoints": true },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1786325100000,
+      "tag": "0079_teacher_self_assign_returning_rls",
+      "breakpoints": true
+    },
+    { "idx": 89, "version": "7", "when": 1786328700000, "tag": "0080_evaluation_completed_lock", "breakpoints": true },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1786371660000,
+      "tag": "0081_account_appearance_preferences",
+      "breakpoints": true
+    },
+    { "idx": 91, "version": "7", "when": 1786392900000, "tag": "0082_entitlement_catalog_v2", "breakpoints": true },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1786478400000,
+      "tag": "0083_teacher_assistant_item_state",
+      "breakpoints": true
+    },
+    { "idx": 93, "version": "7", "when": 1786480200000, "tag": "0084_teaching_log", "breakpoints": true },
+    { "idx": 94, "version": "7", "when": 1786665600000, "tag": "0085_teacher_asset_foundation", "breakpoints": true },
+    { "idx": 95, "version": "7", "when": 1786665601000, "tag": "0086_teacher_asset_references", "breakpoints": true },
+    { "idx": 96, "version": "7", "when": 1786665602000, "tag": "0087_teacher_drive", "breakpoints": true },
+    { "idx": 97, "version": "7", "when": 1786665603000, "tag": "0088_teacher_works", "breakpoints": true },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1786665604000,
+      "tag": "0089_teacher_work_assisted_metadata",
+      "breakpoints": true
+    },
+    { "idx": 99, "version": "7", "when": 1786665605000, "tag": "0090_teacher_work_collections", "breakpoints": true },
+    { "idx": 100, "version": "7", "when": 1786665606000, "tag": "0091_teacher_portfolio_sites", "breakpoints": true },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1786665607000,
+      "tag": "0092_teacher_work_scope_guard_fix",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1786665608000,
+      "tag": "0093_portfolio_folder_color_and_pin",
+      "breakpoints": true
+    },
+    { "idx": 103, "version": "7", "when": 1786665609000, "tag": "0094_portfolio_blocks", "breakpoints": true },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1786665610000,
+      "tag": "0095_teaching_log_content_guard_fix",
+      "breakpoints": true
+    },
+    { "idx": 105, "version": "7", "when": 1786901617000, "tag": "0096_legal_policy_versioning", "breakpoints": true },
+    { "idx": 106, "version": "7", "when": 1786901618000, "tag": "0097_portfolio_site_branding", "breakpoints": true },
+    { "idx": 107, "version": "7", "when": 1786901618001, "tag": "0098_max_plan_enum", "breakpoints": true },
+    { "idx": 108, "version": "7", "when": 1786901618002, "tag": "0099_max_plan_catalog", "breakpoints": true },
+    { "idx": 109, "version": "7", "when": 1786901618003, "tag": "0100_ai_platform", "breakpoints": true },
+    { "idx": 110, "version": "7", "when": 1786901618004, "tag": "0101_ai_capabilities", "breakpoints": true },
+    { "idx": 111, "version": "7", "when": 1786901618005, "tag": "0102_ai_account_restriction", "breakpoints": true },
+    { "idx": 112, "version": "7", "when": 1786901618006, "tag": "0103_school_ai_switch", "breakpoints": true },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1787200000000,
+      "tag": "0104_school_custom_entitlements",
+      "breakpoints": true
+    },
+    { "idx": 114, "version": "7", "when": 1787300000000, "tag": "0105_ai_python_tool", "breakpoints": true },
+    { "idx": 115, "version": "7", "when": 1787380000000, "tag": "0106_ai_agent_tasks", "breakpoints": true },
+    { "idx": 116, "version": "7", "when": 1787468400000, "tag": "0107_ai_subagents", "breakpoints": true },
+    { "idx": 117, "version": "7", "when": 1787554800000, "tag": "0108_ai_user_profile", "breakpoints": true },
+    { "idx": 118, "version": "7", "when": 1787641200000, "tag": "0109_ai_memory", "breakpoints": true },
+    { "idx": 119, "version": "7", "when": 1787727600000, "tag": "0110_ai_canvas", "breakpoints": true },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1787814000000,
+      "tag": "0111_timetable_history_discard_range",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1787900400000,
+      "tag": "0112_student_roster_page_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1787986800000,
+      "tag": "0113_ai_run_single_assistant_message",
+      "breakpoints": true
+    },
+    { "idx": 123, "version": "7", "when": 1788073200000, "tag": "0114_solo_timetable_location", "breakpoints": true },
+    { "idx": 124, "version": "7", "when": 1788159600000, "tag": "0115_ai_auto_apply", "breakpoints": true },
+    { "idx": 125, "version": "7", "when": 1788246000000, "tag": "0116_ai_attachment_library", "breakpoints": true },
+    { "idx": 126, "version": "7", "when": 1788332400000, "tag": "0117_platform_communications", "breakpoints": true },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1788418800000,
+      "tag": "0118_platform_communication_media_engagement",
+      "breakpoints": true
+    },
+    { "idx": 128, "version": "7", "when": 1788505200000, "tag": "0119_materials_v2", "breakpoints": true },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1788591600000,
+      "tag": "0120_material_interactive_presets",
+      "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1788678000000,
+      "tag": "0121_learning_units_school_scope",
+      "breakpoints": true
+    },
+    { "idx": 131, "version": "7", "when": 1788764400000, "tag": "0122_templates_school_scope", "breakpoints": true },
+    { "idx": 132, "version": "7", "when": 1788850800000, "tag": "0123_score_policy_school", "breakpoints": true },
+    { "idx": 133, "version": "7", "when": 1788937200000, "tag": "0124_part61_rls_integrity", "breakpoints": true },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1789023600000,
+      "tag": "0125_school_visibility_defaults",
+      "breakpoints": true
+    },
+    {
+      "idx": 135,
+      "version": "7",
+      "when": 1789110000000,
+      "tag": "0126_subscription_dunning_state",
+      "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1789196400000,
+      "tag": "0127_backfill_period_end_thai_end_of_day",
+      "breakpoints": true
+    },
+    { "idx": 137, "version": "7", "when": 1789282800000, "tag": "0128_ai_detached_runtime", "breakpoints": true },
+    { "idx": 138, "version": "7", "when": 1789282800001, "tag": "0129_ai_ask_before_saving", "breakpoints": true },
+    { "idx": 139, "version": "7", "when": 1789282800002, "tag": "0130_ai_assist_tasks", "breakpoints": true },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1789369200000,
+      "tag": "0131_grade_finalization_school_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 141,
+      "version": "7",
+      "when": 1789455600000,
+      "tag": "0132_teaching_assignment_request",
+      "breakpoints": true
+    },
+    {
+      "idx": 142,
+      "version": "7",
+      "when": 1789542000000,
+      "tag": "0133_teaching_assignment_unique",
+      "breakpoints": true
+    },
+    { "idx": 143, "version": "7", "when": 1789628400000, "tag": "0134_school_operation_jobs", "breakpoints": true },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1789714800000,
+      "tag": "0135_wave_h_school_secondary_parity",
+      "breakpoints": true
+    },
+    { "idx": 145, "version": "7", "when": 1789801200000, "tag": "0136_solo_ai_credit_wallet", "breakpoints": true },
+    { "idx": 146, "version": "7", "when": 1789801200001, "tag": "0137_gift_code_ai_credits", "breakpoints": true },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1789801200002,
+      "tag": "0138_ai_tier_catalog_and_model_choice",
+      "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1789801200003,
+      "tag": "0139_school_timetable_registrar_ownership",
+      "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1789801200004,
+      "tag": "0140_school_timetable_scheduler_revisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1789801200005,
+      "tag": "0141_school_timetable_scheduler_lock_backstop",
+      "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1789801200006,
+      "tag": "0142_school_subject_calculation_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1789801200007,
+      "tag": "0143_combined_lesson_declarations",
+      "breakpoints": true
+    },
+    {
+      "idx": 153,
+      "version": "7",
+      "when": 1789801200008,
+      "tag": "0144_combined_assignment_integrity_backstop",
+      "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1789801200009,
+      "tag": "0145_combined_dependency_integrity_backstop",
+      "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1789801200010,
+      "tag": "0146_school_curriculum_expectations",
+      "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1789801200011,
+      "tag": "0147_billing_scope_isolation",
+      "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1789801200012,
+      "tag": "0148_ai_analysis_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 158,
+      "version": "7",
+      "when": 1789801200013,
+      "tag": "0149_ai_analysis_metric_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 159,
+      "version": "7",
+      "when": 1789801200014,
+      "tag": "0150_ai_ask_before_saving_safe_default",
+      "breakpoints": true
+    },
+    { "idx": 160, "version": "7", "when": 1789801200015, "tag": "0151_ai_feedback_reasons", "breakpoints": true },
+    {
+      "idx": 161,
+      "version": "7",
+      "when": 1789801200016,
+      "tag": "0152_ai_adaptive_runtime_routing",
+      "breakpoints": true
+    },
+    {
+      "idx": 162,
+      "version": "7",
+      "when": 1789801200017,
+      "tag": "0153_ai_image_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 163,
+      "version": "7",
+      "when": 1789801200018,
+      "tag": "0154_ai_usage_operation_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1789801200019,
+      "tag": "0155_ai_run_resume_checkpoint",
+      "breakpoints": true
+    },
+    {
+      "idx": 165,
+      "version": "7",
+      "when": 1789801200020,
+      "tag": "0156_ai_chat_search_document",
+      "breakpoints": true
+    },
+    {
+      "idx": 166,
+      "version": "7",
+      "when": 1789801200021,
+      "tag": "0157_ai_chat_search_setting",
+      "breakpoints": true
+    },
+    {
+      "idx": 167,
+      "version": "7",
+      "when": 1789801200022,
+      "tag": "0158_ai_web_search_price",
+      "breakpoints": true
+    },
+    { "idx": 168, "version": "7", "when": 1789801200023, "tag": "0159_ai_user_model_auto_cost", "breakpoints": true },
+    {
+      "idx": 169,
+      "version": "7",
+      "when": 1789801200024,
+      "tag": "0160_ai_execution_budget_snapshot",
+      "breakpoints": true
+    },
+    { "idx": 170, "version": "7", "when": 1789913340000, "tag": "0161_material_prompt_markdown", "breakpoints": true },
+    { "idx": 171, "version": "7", "when": 1789913340001, "tag": "0162_material_max_access_level", "breakpoints": true },
+    {
+      "idx": 172,
+      "version": "7",
+      "when": 1789913340002,
+      "tag": "0163_ai_run_causal_stop_reasons",
+      "breakpoints": true
+    },
+    { "idx": 173, "version": "7", "when": 1790020000000, "tag": "0164_ai_run_segments", "breakpoints": true },
+    { "idx": 174, "version": "7", "when": 1790240000000, "tag": "0165_exam_studio_foundation", "breakpoints": true },
+    { "idx": 175, "version": "7", "when": 1790240000001, "tag": "0166_exam_guest_audit_actor", "breakpoints": true },
+    { "idx": 176, "version": "7", "when": 1790240000002, "tag": "0167_exam_import_idempotency", "breakpoints": true },
+    { "idx": 177, "version": "7", "when": 1790240000003, "tag": "0168_exam_omr_link", "breakpoints": true },
+    { "idx": 178, "version": "7", "when": 1790240000004, "tag": "0169_exam_ai_usage_work_item", "breakpoints": true },
+    {
+      "idx": 179,
+      "version": "7",
+      "when": 1790240000005,
+      "tag": "0170_exam_delivery_guest_fields",
+      "breakpoints": true
+    },
+    { "idx": 180, "version": "7", "when": 1790240000006, "tag": "0171_exam_answer_length", "breakpoints": true },
+    { "idx": 181, "version": "7", "when": 1790240000007, "tag": "0172_exam_grade_timeout_policy", "breakpoints": true },
+    { "idx": 182, "version": "7", "when": 1790240000008, "tag": "0173_exam_question_media", "breakpoints": true },
+    { "idx": 183, "version": "7", "when": 1790240000009, "tag": "0174_exam_delivery_link_seal", "breakpoints": true },
+    { "idx": 184, "version": "7", "when": 1790240000010, "tag": "0175_exam_grading_recipe", "breakpoints": true },
+    { "idx": 185, "version": "7", "when": 1790240000011, "tag": "0176_exam_grading_trial", "breakpoints": true },
+    { "idx": 186, "version": "7", "when": 1790240000012, "tag": "0177_exam_grading_design", "breakpoints": true },
+    { "idx": 187, "version": "7", "when": 1790240000013, "tag": "0178_exam_check_case_hidden", "breakpoints": true },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1790240000014,
+      "tag": "0179_exam_delivery_mode_regrade",
+      "breakpoints": true
+    },
+    { "idx": 189, "version": "7", "when": 1790240000015, "tag": "0180_exam_draft_trash", "breakpoints": true },
+    { "idx": 190, "version": "7", "when": 1790240000016, "tag": "0181_exam_shuffle", "breakpoints": true },
+    { "idx": 191, "version": "7", "when": 1790240000017, "tag": "0182_exam_package_entitlements", "breakpoints": true },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1790240000018,
+      "tag": "0183_exam_school_snapshot_completeness",
+      "breakpoints": true
+    },
+    { "idx": 193, "version": "7", "when": 1790240000019, "tag": "0184_exam_studio_redesign", "breakpoints": true },
+    { "idx": 194, "version": "7", "when": 1790240000020, "tag": "0185_exam_polish", "breakpoints": true },
+    { "idx": 195, "version": "7", "when": 1790726400000, "tag": "0186_ai_chat_effort_title", "breakpoints": true },
+    {
+      "idx": 196,
+      "version": "7",
+      "when": 1790812800000,
+      "tag": "0187_exam_resilience_protection",
+      "breakpoints": true
+    },
+    { "idx": 197, "version": "7", "when": 1790985600000, "tag": "0188_school_shared_workflow", "breakpoints": true },
+    {
+      "idx": 198,
+      "version": "7",
+      "when": 1790985600001,
+      "tag": "0189_evaluation_provisioning_runtime_grant",
+      "breakpoints": true
+    },
+    { "idx": 199, "version": "7", "when": 1791079200000, "tag": "0190_better_auth_stable", "breakpoints": true },
+    { "idx": 200, "version": "7", "when": 1791079200001, "tag": "0191_school_branding", "breakpoints": true },
+    { "idx": 201, "version": "7", "when": 1791079200002, "tag": "0192_school_domain", "breakpoints": true },
+    { "idx": 202, "version": "7", "when": 1791079200003, "tag": "0193_school_auth_handoff", "breakpoints": true },
+    { "idx": 203, "version": "7", "when": 1791079200004, "tag": "0194_school_host_rls", "breakpoints": true },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1791079200005,
+      "tag": "0195_school_domain_reconciliation",
+      "breakpoints": true
+    },
+    {
+      "idx": 205,
+      "version": "7",
+      "when": 1791079200006,
+      "tag": "0196_school_domain_system_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 206,
+      "version": "7",
+      "when": 1791079200007,
+      "tag": "0197_school_domain_workflow_lease",
+      "breakpoints": true
+    },
+    { "idx": 207, "version": "7", "when": 1791079200008, "tag": "0198_offering_foundation", "breakpoints": true },
+    { "idx": 208, "version": "7", "when": 1791079200009, "tag": "0199_offering_schedule", "breakpoints": true },
+    { "idx": 209, "version": "7", "when": 1791079200010, "tag": "0200_offering_registration", "breakpoints": true },
+    { "idx": 210, "version": "7", "when": 1791079200011, "tag": "0201_offering_enum_values", "breakpoints": true },
+    { "idx": 211, "version": "7", "when": 1791079200012, "tag": "0202_offering_attendance", "breakpoints": true },
+    { "idx": 212, "version": "7", "when": 1791079200013, "tag": "0203_offering_gradebook", "breakpoints": true },
+    { "idx": 213, "version": "7", "when": 1791079200014, "tag": "0204_offering_submission_guard", "breakpoints": true },
+    { "idx": 214, "version": "7", "when": 1791079200015, "tag": "0205_offering_score_lock", "breakpoints": true },
+    {
+      "idx": 215,
+      "version": "7",
+      "when": 1791079200016,
+      "tag": "0206_offering_waitlist_compaction",
+      "breakpoints": true
+    },
+    { "idx": 216, "version": "7", "when": 1791079200017, "tag": "0207_offering_form_config", "breakpoints": true },
+    { "idx": 217, "version": "7", "when": 1791079200018, "tag": "0208_offering_shared_grading", "breakpoints": true },
+    { "idx": 218, "version": "7", "when": 1791079200019, "tag": "0209_offering_fix_round_lock", "breakpoints": true },
+    { "idx": 219, "version": "7", "when": 1791079200020, "tag": "0210_exam_omr_class_sheet", "breakpoints": true },
+    { "idx": 220, "version": "7", "when": 1791079200021, "tag": "0211_rls_fk_lookup_indexes", "breakpoints": true },
+    { "idx": 221, "version": "7", "when": 1791079200022, "tag": "0212_rls_index_friendly_policies", "breakpoints": true },
+    { "idx": 222, "version": "7", "when": 1791079200023, "tag": "0213_rls_per_row_cost", "breakpoints": true },
+    { "idx": 223, "version": "7", "when": 1791079200024, "tag": "0214_assessment_due_date", "breakpoints": true },
+    { "idx": 224, "version": "7", "when": 1791079200025, "tag": "0215_exam_theme_packs_capability", "breakpoints": true },
+    { "idx": 225, "version": "7", "when": 1791079200026, "tag": "0216_exam_reactions", "breakpoints": true },
+    { "idx": 226, "version": "7", "when": 1791079200027, "tag": "0217_exam_reaction_library", "breakpoints": true },
+    { "idx": 227, "version": "7", "when": 1791079200028, "tag": "0218_exam_theme_catalog", "breakpoints": true },
+    { "idx": 228, "version": "7", "when": 1791079200029, "tag": "0219_exam_decor_admin_controls", "breakpoints": true },
+    { "idx": 229, "version": "7", "when": 1791079200030, "tag": "0220_exam_popup_stickers", "breakpoints": true },
+    { "idx": 230, "version": "7", "when": 1791079200031, "tag": "0221_teacher_reaction_tray", "breakpoints": true },
+    { "idx": 231, "version": "7", "when": 1791079200032, "tag": "0222_exam_popup_memes", "breakpoints": true },
+    { "idx": 232, "version": "7", "when": 1791079200033, "tag": "0223_exam_live_game", "breakpoints": true },
+    { "idx": 233, "version": "7", "when": 1791079200034, "tag": "0224_game_avatars_music", "breakpoints": true },
+    { "idx": 234, "version": "7", "when": 1791783600000, "tag": "0225_game_host_rounds", "breakpoints": true },
+    { "idx": 235, "version": "7", "when": 1791783600001, "tag": "0226_game_music_cues", "breakpoints": true },
+    { "idx": 236, "version": "7", "when": 1791897326182, "tag": "0236_teaching_plan_review", "breakpoints": true },
+    { "idx": 237, "version": "7", "when": 1791943143155, "tag": "0237_teaching_plan_rubrics", "breakpoints": true },
+    { "idx": 238, "version": "7", "when": 1791990000000, "tag": "0238_teaching_plan_review_routes", "breakpoints": true },
+    { "idx": 239, "version": "7", "when": 1791990000001, "tag": "0239_teaching_plan_cycles", "breakpoints": true },
+    { "idx": 240, "version": "7", "when": 1791990000002, "tag": "0240_teaching_plan_reminders", "breakpoints": true },
+    { "idx": 241, "version": "7", "when": 1791990000003, "tag": "0241_teaching_plan_review_deadlines", "breakpoints": true },
+    { "idx": 242, "version": "7", "when": 1791990000004, "tag": "0242_teaching_plan_review_reminders", "breakpoints": true },
+    { "idx": 243, "version": "7", "when": 1791990000005, "tag": "0243_teaching_plan_email", "breakpoints": true },
+    { "idx": 244, "version": "7", "when": 1791990000006, "tag": "0244_teaching_plan_reminder_emails", "breakpoints": true },
+    { "idx": 245, "version": "7", "when": 1791990000007, "tag": "0245_teaching_plan_route_presets", "breakpoints": true },
+    { "idx": 246, "version": "7", "when": 1792113600000, "tag": "0227_additional_feature_quotas", "breakpoints": true },
+    { "idx": 247, "version": "7", "when": 1792175626020, "tag": "0246_teaching_plan_assignment_links", "breakpoints": true },
+    { "idx": 248, "version": "7", "when": 1792300000000, "tag": "0247_teaching_plan_request_attachments", "breakpoints": true },
+    { "idx": 249, "version": "7", "when": 1792300000001, "tag": "0248_teaching_plan_school_policy", "breakpoints": true },
+    { "idx": 250, "version": "7", "when": 1792304000000, "tag": "0249_teaching_plan_paged_directory", "breakpoints": true },
+    { "idx": 251, "version": "7", "when": 1792308000000, "tag": "0250_teaching_plan_storage", "breakpoints": true },
+    { "idx": 252, "version": "7", "when": 1792312000000, "tag": "0251_staff_positions", "breakpoints": true },
+    { "idx": 253, "version": "7", "when": 1792312000001, "tag": "0252_teaching_plan_cycle_targets", "breakpoints": true },
+    { "idx": 254, "version": "7", "when": 1792400000000, "tag": "0253_admin_school_settings", "breakpoints": true },
+    { "idx": 255, "version": "7", "when": 1792500000000, "tag": "0254_game_raid", "breakpoints": true },
+    { "idx": 256, "version": "7", "when": 1792600000000, "tag": "0255_classwork", "breakpoints": true },
+    { "idx": 257, "version": "7", "when": 1792600000001, "tag": "0256_classwork_notification_events", "breakpoints": true },
+    { "idx": 258, "version": "7", "when": 1792700000000, "tag": "0257_email_broadcast_newsletter", "breakpoints": true },
+    { "idx": 259, "version": "7", "when": 1792800000000, "tag": "0258_demo_live_mode", "breakpoints": true },
+    { "idx": 260, "version": "7", "when": 1792900000000, "tag": "0259_student_card_studio", "breakpoints": true },
+    { "idx": 261, "version": "7", "when": 1793000000000, "tag": "0260_self_hosted_school_edition", "breakpoints": true }
+  ]
+}

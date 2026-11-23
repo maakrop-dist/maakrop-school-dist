@@ -1,0 +1,1 @@
+module.exports=[427699,(a,b,c)=>{b.exports=a.x("events",()=>require("events"))}];

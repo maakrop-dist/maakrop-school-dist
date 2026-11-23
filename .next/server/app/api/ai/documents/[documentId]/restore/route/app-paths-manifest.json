@@ -1,0 +1,3 @@
+{
+  "/api/ai/documents/[documentId]/restore/route": "app/api/ai/documents/[documentId]/restore/route.js"
+}

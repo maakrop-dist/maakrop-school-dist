@@ -1,0 +1,14 @@
+{
+  "name": "maakrop-self-hosted-school",
+  "version": "1.109.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node scripts/setup-server.mjs",
+    "migrate": "node scripts/self-hosted-migrate.mjs",
+    "update": "node scripts/update-self-hosted.mjs"
+  }
+}

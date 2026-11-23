@@ -1,0 +1,1 @@
+module.exports=[699364,a=>{"use strict";var b=a.i(572131),c=a.i(405050);let d=(0,c.createServerReference)("40df525393843747fb2d77ae1b10083e564e49d0f4",c.callServer,void 0,c.findSourceMapURL,"markPlatformInboxReadAction");a.s(["MarkPlatformInboxReadOnMount",0,function({id:a}){return(0,b.useEffect)(()=>{d(a)},[a]),null}],699364)}];

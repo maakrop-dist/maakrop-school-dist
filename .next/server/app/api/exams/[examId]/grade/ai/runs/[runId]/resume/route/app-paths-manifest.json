@@ -1,0 +1,3 @@
+{
+  "/api/exams/[examId]/grade/ai/runs/[runId]/resume/route": "app/api/exams/[examId]/grade/ai/runs/[runId]/resume/route.js"
+}

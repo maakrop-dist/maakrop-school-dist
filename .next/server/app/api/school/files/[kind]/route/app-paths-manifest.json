@@ -1,0 +1,3 @@
+{
+  "/api/school/files/[kind]/route": "app/api/school/files/[kind]/route.js"
+}

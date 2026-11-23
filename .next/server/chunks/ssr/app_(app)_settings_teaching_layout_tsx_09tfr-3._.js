@@ -1,0 +1,1 @@
+module.exports=[241698,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ตั้งค่าการสอน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},510602,function(a){a.n(a.i(241698))}];

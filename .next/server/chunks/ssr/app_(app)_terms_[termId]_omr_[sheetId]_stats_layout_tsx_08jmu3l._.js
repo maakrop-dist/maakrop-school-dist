@@ -1,0 +1,1 @@
+module.exports=[522298,a=>a.a(async(b,c)=>{try{var d=a.i(965766),e=b([d]);async function f({params:a}){let{termId:b,sheetId:c}=await a;return(0,d.omrSheetPageMetadata)(b,c,"สถิติกระดาษคำตอบ")}[d]=e.then?(await e)():e,a.s(["default",0,function({children:a}){return a},"generateMetadata",0,f]),c()}catch(a){c(a)}},!1),713811,function(a){a.n(a.i(522298))}];

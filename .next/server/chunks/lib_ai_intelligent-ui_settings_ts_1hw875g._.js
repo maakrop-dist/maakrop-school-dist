@@ -1,0 +1,1 @@
+module.exports=[293860,n=>n.a(async(i,a)=>{try{var e=n.i(16177),t=i([e]);async function c(){return!0===(await (0,e.readAiEconomicsSettings)()).inlineUiEnabled}[e]=t.then?(await t)():t,n.s(["intelligentUiEnabled",0,c]),a()}catch(n){a(n)}},!1)];

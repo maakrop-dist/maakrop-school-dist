@@ -1,0 +1,16 @@
+{
+  "node": {
+    "40c7d4bcab1f17575680d3f964f612499042e3ba96": {
+      "workers": {
+        "app/legal/[type]/v/[version]/page": {
+          "moduleId": 460620,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setDisplayTimeZone",
+      "filename": "i18n/actions.ts"
+    }
+  },
+  "edge": {}
+}

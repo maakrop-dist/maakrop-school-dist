@@ -1,0 +1,1 @@
+module.exports=[969234,a=>{"use strict";var b=a.i(907997),c=a.i(76585);a.s(["default",0,function(){return(0,b.jsx)(c.SchoolTeachersNavSkeleton,{})}])},801456,function(a){a.n(a.i(969234))}];

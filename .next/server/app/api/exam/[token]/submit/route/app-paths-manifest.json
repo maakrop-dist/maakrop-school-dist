@@ -1,0 +1,3 @@
+{
+  "/api/exam/[token]/submit/route": "app/api/exam/[token]/submit/route.js"
+}

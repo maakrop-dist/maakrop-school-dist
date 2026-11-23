@@ -1,0 +1,3 @@
+{
+  "/api/exams/[examId]/results/export/route": "app/api/exams/[examId]/results/export/route.js"
+}

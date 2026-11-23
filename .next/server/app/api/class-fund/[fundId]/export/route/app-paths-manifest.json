@@ -1,0 +1,3 @@
+{
+  "/api/class-fund/[fundId]/export/route": "app/api/class-fund/[fundId]/export/route.js"
+}

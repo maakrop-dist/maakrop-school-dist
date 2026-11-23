@@ -1,0 +1,1 @@
+module.exports=[743616,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ความพร้อมภาคเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},771071,function(a){a.n(a.i(743616))}];

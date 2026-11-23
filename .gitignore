@@ -1,0 +1,9 @@
+# Maakrop Self-Hosted School Edition — Prebuilt Distribution Repository
+# Keep compiled .next/ and standalone node_modules/ tracked so schools can run `node server.js` directly.
+.env
+.env.*
+!.env.example
+/storage/
+*.log
+.DS_Store
+Thumbs.db

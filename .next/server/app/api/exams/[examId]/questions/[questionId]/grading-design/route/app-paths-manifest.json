@@ -1,0 +1,3 @@
+{
+  "/api/exams/[examId]/questions/[questionId]/grading-design/route": "app/api/exams/[examId]/questions/[questionId]/grading-design/route.js"
+}

@@ -1,0 +1,1 @@
+module.exports=[287868,a=>{"use strict";var b=a.i(907997),c=a.i(493262),d=a.i(476834),e=a.i(334638);async function f({children:a}){return(0,b.jsx)(c.NextIntlClientProvider,{messages:(0,e.pickMessages)(await (0,d.getMessages)(),["Exams","ExamPopup"]),children:a})}a.s(["default",0,f])},613175,function(a){a.n(a.i(287868))}];

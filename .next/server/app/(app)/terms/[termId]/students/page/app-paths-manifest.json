@@ -1,0 +1,3 @@
+{
+  "/(app)/terms/[termId]/students/page": "app/(app)/terms/[termId]/students/page.js"
+}

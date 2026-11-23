@@ -1,0 +1,1 @@
+module.exports=[801128,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("สถิติการเข้าเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},284736,function(a){a.n(a.i(801128))}];

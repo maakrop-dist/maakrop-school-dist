@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/storage/local/route.js")
+R.c("server/chunks/lib_storage_local_ts_0u0om4p._.js")
+R.c("server/chunks/_1m8vdi1._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@opentelemetry_api_index_1flpc8x.js")
+R.c("server/chunks/[root-of-the-server]__16pk2_u._.js")
+R.c("server/chunks/_1rpkee9._.js")
+R.c("server/chunks/_1cx4aqa._.js")
+R.c("server/chunks/node_modules_1_08ttm._.js")
+R.c("server/chunks/[root-of-the-server]__12uj088._.js")
+R.c("server/chunks/node_modules_drizzle-orm_0nvwif9._.js")
+R.c("server/chunks/_next-internal_server_app_api_storage_local_route_actions_0aeq5_d.js")
+R.m(301118)
+module.exports=R.m(301118).exports

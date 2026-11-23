@@ -1,0 +1,2726 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>คู่มือการติดตั้ง ตั้งค่า และเริ่มใช้งานฉบับสมบูรณ์ — Maakrop Self-Hosted School Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       Maakrop Design System Tokens (Warm Paper Neutrals + Maakrop Indigo)
+       อบอุ่น อ่านสบาย ไม่มีเงาหนัก ใช้เส้นและโทนสีแบ่งลำดับชั้นชัดเจน
+       ========================================================================= */
+    :root {
+      --primary: #3b4fd8;
+      --primary-deep: #332db2;
+      --primary-soft: #e7eafb;
+      --primary-softer: #f1f3fd;
+      --primary-line: #c7cff5;
+      --on-primary: #ffffff;
+
+      --bg: #f4f3ef;
+      --surface: #ffffff;
+      --surface-2: #faf9f6;
+      --surface-3: #f1efea;
+      --text: #20222a;
+      --text-2: #525563;
+      --text-3: #7c808f;
+      --border: #e6e3dc;
+      --border-2: #d6d2c9;
+      --line: #efede8;
+
+      --ok: #2e8b57;
+      --ok-bg: #edf8f1;
+      --ok-line: #bfe5ce;
+      --late: #b87914;
+      --late-bg: #fdf6e7;
+      --late-line: #f2d9a4;
+      --leave: #2d74b8;
+      --leave-bg: #edf5fc;
+      --leave-line: #bdd8f0;
+      --absent: #c44549;
+      --absent-bg: #fdf0f0;
+      --absent-line: #f3c4c6;
+
+      --r-sm: 7px;
+      --r-md: 13px;
+      --r-lg: 18px;
+      --font: "IBM Plex Sans Thai", "Sarabun", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--primary-deep); }
+
+    /* ---- Page Shell ---- */
+    .shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* ---- Sidebar ---- */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .brand-box {
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand-logo { height: 26px; width: auto; display: block; }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-softer);
+      border: 1px solid var(--primary-line);
+      color: var(--primary-deep);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .nav-section { display: flex; flex-direction: column; gap: 3px; }
+    .nav-chapter {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-chapter:hover { background: var(--surface-2); color: var(--primary-deep); }
+    .nav-chapter.active { background: var(--primary-softer); color: var(--primary-deep); }
+    .nav-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-3);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-chapter.active .nav-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-sub {
+      padding: 4px 10px 4px 41px;
+      text-decoration: none;
+      font-size: 12.5px;
+      color: var(--text-2);
+      border-radius: var(--r-sm);
+    }
+    .nav-sub:hover { background: var(--surface-2); color: var(--text); }
+    .nav-sub.active { color: var(--primary-deep); font-weight: 600; }
+
+    .sidebar-support {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .sidebar-support strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 13px; }
+    .sidebar-support a { font-weight: 600; word-break: break-all; }
+
+    /* ---- Main Container ---- */
+    .main {
+      padding: 34px clamp(20px, 4.5vw, 60px) 100px;
+      max-width: 1020px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ---- Hero Banner ---- */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .hero-top {
+      background: linear-gradient(145deg, #27339a 0%, #3b4fd8 58%, #5869eb 100%);
+      color: #ffffff;
+      padding: 34px 36px 30px;
+    }
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .hero-logo-white { height: 28px; width: auto; display: block; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .hero-top h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 33px);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+    .hero-top p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 740px;
+      font-size: 15.5px;
+    }
+    .hero-body { padding: 24px 30px 28px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 14px 16px;
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .hero-card:hover { border-color: var(--primary); background: var(--primary-softer); }
+    .hero-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .hero-card strong { font-size: 14.5px; line-height: 1.35; }
+    .hero-card span { font-size: 12.5px; color: var(--text-2); line-height: 1.48; }
+
+    /* ---- Chapter Section Separation (Very clear visual boundaries!) ---- */
+    .chapter {
+      margin-top: 56px;
+      scroll-margin-top: 24px;
+    }
+    .chapter-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--r-lg);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .chapter-badge-box {
+      min-width: 64px;
+      padding: 10px 8px;
+      border-radius: var(--r-md);
+      background: var(--primary-softer);
+      border: 1px solid var(--primary-line);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .chapter-badge-box small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .chapter-badge-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 22px;
+      line-height: 1.15;
+      color: var(--primary-deep);
+    }
+    .chapter-banner h2 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 2.4vw, 26px);
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .chapter-banner p {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 14.5px;
+    }
+
+    h3 {
+      margin: 30px 0 12px;
+      font-size: 18.5px;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      scroll-margin-top: 20px;
+    }
+    h3 .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    h4 { margin: 0 0 8px; font-size: 16px; color: var(--text); line-height: 1.4; }
+    p { margin: 0 0 13px; color: var(--text); }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 7px; }
+
+    /* ---- Cards, Grids & Callouts (Flat borders + warm tones, zero nested bordered cards) ---- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      margin: 16px 0 22px;
+    }
+    .well {
+      background: var(--surface-2);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+
+    .callout {
+      display: flex;
+      gap: 12px;
+      padding: 15px 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin: 16px 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .callout svg { width: 19px; height: 19px; flex-shrink: 0; margin-top: 3px; }
+    .callout.info { background: var(--primary-softer); border-color: var(--primary-line); color: #24307c; }
+    .callout.ok { background: var(--ok-bg); border-color: var(--ok-line); color: #1d5b38; }
+    .callout.warn { background: var(--late-bg); border-color: var(--late-line); color: #784c07; }
+    .callout.danger { background: var(--absent-bg); border-color: var(--absent-line); color: #872629; }
+
+    /* ---- Action Links & Badges ---- */
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--r-sm);
+      background: var(--primary-softer);
+      border: 1px solid var(--primary-line);
+      color: var(--primary-deep);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .ext-link:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-deep); }
+    .ext-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+    .badge.warn { background: var(--late-bg); color: var(--late); border: 1px solid var(--late-line); }
+    .badge.info { background: var(--primary-softer); color: var(--primary-deep); border: 1px solid var(--primary-line); }
+    .badge.neutral { background: var(--surface-3); color: var(--text-2); border: 1px solid var(--border-2); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--surface-3);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* ---- Code Blocks ---- */
+    .code-wrap {
+      margin: 12px 0 16px;
+      border-radius: var(--r-md);
+      background: #1c1f2e;
+      color: #edf0f7;
+      border: 1px solid #2d3147;
+      overflow: hidden;
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #262a3d;
+      font-size: 12px;
+      color: #b4bcd0;
+      font-family: var(--font-mono);
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #434966;
+      background: #1c1f2e;
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: var(--font);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #363c57; }
+    .code-wrap pre {
+      margin: 0;
+      padding: 15px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .code-wrap pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    /* ---- Tables ---- */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      margin: 14px 0 22px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 600; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ---- Tabs ---- */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0 14px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-2);
+      background: var(--surface);
+      color: var(--text-2);
+      font-family: var(--font);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary-deep); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ---- Stepper ---- */
+    .steps { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 22px; }
+    .step {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 16px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-softer);
+      color: var(--primary-deep);
+      border: 1px solid var(--primary-line);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* ---- Diagrams ---- */
+    .diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px 18px 16px;
+      margin: 20px 0 24px;
+    }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* ---- Service Key Cards ---- */
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      margin: 16px 0;
+    }
+    .service-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .service-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-softer);
+      color: var(--primary-deep);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .service-impact {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .service-impact strong { color: var(--text); }
+
+    /* ---- FAQ / Troubleshooting ---- */
+    .trouble-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .trouble-q {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .trouble-q svg { width: 19px; height: 19px; color: var(--absent); flex-shrink: 0; margin-top: 3px; }
+    .trouble-a { padding-left: 29px; font-size: 14.5px; color: var(--text-2); }
+    .trouble-a p:last-child, .trouble-a ul:last-child { margin-bottom: 0; }
+
+    /* ---- Support Footer Box ---- */
+    .support-box {
+      background: linear-gradient(145deg, #27339a 0%, #3b4fd8 100%);
+      color: #ffffff;
+      border-radius: var(--r-lg);
+      padding: 28px 30px;
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .support-box h3 { color: #ffffff; margin: 0 0 6px; font-size: 20px; }
+    .support-box p { color: rgba(255, 255, 255, 0.88); margin: 0; font-size: 14.5px; max-width: 580px; }
+    .support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--r-md);
+      background: #ffffff;
+      color: var(--primary-deep);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .support-btn:hover { background: var(--primary-softer); color: var(--primary-deep); }
+
+    /* ---- Mobile Header ---- */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-nav { display: flex; gap: 6px; overflow-x: auto; }
+    .mobile-nav a {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-bar { display: flex; }
+      .main { padding: 20px 16px 72px; }
+      .hero-top { padding: 24px 20px; }
+      .hero-body { padding: 18px 20px; }
+      .chapter-banner { flex-direction: column; gap: 12px; padding: 20px; }
+      .step { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 13.5px; }
+      .sidebar, .mobile-bar, .copy-btn, .tabs { display: none !important; }
+      .tab-panel { display: block !important; }
+      .shell { display: block; }
+      .main { max-width: 100%; padding: 0; }
+      .chapter { page-break-before: always; }
+      .chapter:first-of-type { page-break-before: auto; }
+      .card, .step, .diagram, .service-card, .trouble-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-bar">
+    <svg style="height:20px;width:auto;flex-shrink:0" viewBox="0 0 819.44 176.79" aria-label="Maakrop">
+      <g fill="#332db2">
+        <path d="M164.64,86.37v48.07h-33.15v-42.36c0-11.6-4.24-21.18-16.39-21.18s-16.21,9.58-16.21,21.18v42.36h-33.15v-42.36c0-11.6-4.05-21.18-16.21-21.18s-16.39,9.58-16.39,21.18v42.36H0v-48.07c0-25.6,15.29-47.7,46.96-47.7,17.31,0,29.83,6.81,35.54,18.05,6.08-11.23,19.34-18.05,35.17-18.05,31.68,0,46.96,22.1,46.96,47.7Z"/>
+        <path d="M179.35,88.21c0-26.7,21.92-48.8,50.64-48.8s50.64,20.63,50.64,48.8v46.22h-31.31v-6.81c-5.89,6.08-14.18,9.58-24.86,9.58-26.89,0-45.12-22.1-45.12-48.99ZM247.49,88.4c0-9.76-7-17.86-17.5-17.86s-17.5,8.1-17.5,17.86,7,17.68,17.5,17.68,17.5-8.1,17.5-17.68Z"/>
+        <path d="M295.36,88.21c0-26.7,21.92-48.8,50.64-48.8s50.64,20.63,50.64,48.8v46.22h-31.31v-6.81c-5.89,6.08-14.18,9.58-24.86,9.58-26.89,0-45.12-22.1-45.12-48.99ZM363.5,88.4c0-9.76-7-17.86-17.5-17.86s-17.5,8.1-17.5,17.86,7,17.68,17.5,17.68,17.5-8.1,17.5-17.68Z"/>
+        <path d="M418.74,134.44V0h33.15v76.06h6.45c.74-1.47,1.47-2.95,2.58-4.24l21.92-29.46h39.23l-35.54,45.67,35.36,46.41h-38.86l-22.1-30.39c-.92-1.29-1.84-2.76-2.39-4.05h-6.63v34.44h-33.15Z"/>
+        <path d="M532.17,134.44v-51.01c0-24.49,14-44.02,44.01-44.02,6.26,0,13.08,1.1,17.68,3.13v31.86c-4.42-2.4-9.94-3.68-14.55-3.68-8.66,0-14,4.97-14,13.81v49.91h-33.15Z"/>
+        <path d="M718.15,176.79v-88.58c0-28.18,21.18-48.62,50.64-48.62s50.65,21.91,50.65,48.62c0,29.46-19.52,48.99-48.8,48.99-6.81,0-13.63-2.03-19.34-5.16v44.75h-33.15ZM786.29,88.4c0-9.76-7-17.68-17.5-17.68s-17.49,7.92-17.49,17.68,7,17.68,17.49,17.68,17.5-8.1,17.5-17.68Z"/>
+        <path d="M654.73,39.48c-26.16,0-47.45,21.29-47.45,47.45s21.29,47.45,47.45,47.45,47.45-21.29,47.45-47.45-21.29-47.45-47.45-47.45ZM654.73,130.04c-11.15,0-21.3-4.23-28.95-11.17.14-1.54.39-3.06.76-4.56,1.37-5.56,4.06-10.76,7.36-15.41-1.19-1.7-1.89-3.72-2.13-5.81-2.09.47-4.18.95-6.26,1.42-.65.15-.93-.86-.28-1.01,2.15-.49,4.31-.98,6.46-1.46,0-.24-.02-.48-.02-.72,0-.83.09-1.65.23-2.46-1.87-.05-3.75.09-5.6.43-.66.12-.93-.89-.28-1.01,2.02-.37,4.05-.52,6.08-.45.54-2.37,1.52-4.65,2.68-6.77.11-.21.27-.42.36-.64.08-.21.06-.41.05-.65-.01-.45-.02-.89-.01-1.34,0-1,.05-2.01.12-3.01.15-1.94.43-3.87.84-5.77.34-1.6.68-3.51,1.98-4.65,1.13-1,2.66-1.13,3.88-.2,1.27.99,1.97,2.63,2.73,4l2.74,4.93c4.58-1.2,9.52-1.02,13.84.99,1.1-1.72,2.35-3.35,3.77-4.82.77-.81,1.59-1.57,2.45-2.28.84-.69,1.71-1.41,2.76-1.75,1.76-.57,3.4.25,4.02,1.98.29.83.35,1.73.43,2.6.1,1.12.16,2.24.19,3.37.06,2.25-.02,4.5-.23,6.74-.05.56-.11,1.12-.18,1.68-.04.29-.06.39.04.63.11.25.24.5.35.75.41.93.74,1.9.99,2.88.22.86.39,1.73.52,2.61,1.91-.26,3.84-.39,5.77-.36.67,0,.67,1.05,0,1.05-1.89-.02-3.76.1-5.62.35.1.82.18,1.65.23,2.47.01.17.02.34.03.51,1.62.14,3.23.28,4.85.42.66.06.67,1.1,0,1.05-1.61-.14-3.21-.28-4.82-.42.01,1.53-.13,3.08-.56,4.55-.39,1.3-1.06,2.56-1.97,3.59,3.91,3.74,6.63,8.72,7.88,13.98.26,1.11.45,2.24.57,3.37-7.54,6.46-17.32,10.36-28.02,10.36Z"/>
+      </g>
+    </svg>
+    <nav class="mobile-nav" aria-label="สารบัญบท">
+      <a href="#ch1">บท 1</a>
+      <a href="#ch2">บท 2</a>
+      <a href="#ch3">บท 3</a>
+      <a href="#ch4">บท 4</a>
+      <a href="#ch5">บท 5</a>
+      <a href="#ch6">บท 6</a>
+    </nav>
+  </div>
+
+  <div class="shell">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar" aria-label="สารบัญคู่มือ">
+      <div class="brand-box">
+        <svg class="brand-logo" viewBox="0 0 819.44 176.79" role="img" aria-label="Maakrop">
+          <g fill="#332db2">
+            <path d="M164.64,86.37v48.07h-33.15v-42.36c0-11.6-4.24-21.18-16.39-21.18s-16.21,9.58-16.21,21.18v42.36h-33.15v-42.36c0-11.6-4.05-21.18-16.21-21.18s-16.39,9.58-16.39,21.18v42.36H0v-48.07c0-25.6,15.29-47.7,46.96-47.7,17.31,0,29.83,6.81,35.54,18.05,6.08-11.23,19.34-18.05,35.17-18.05,31.68,0,46.96,22.1,46.96,47.7Z"/>
+            <path d="M179.35,88.21c0-26.7,21.92-48.8,50.64-48.8s50.64,20.63,50.64,48.8v46.22h-31.31v-6.81c-5.89,6.08-14.18,9.58-24.86,9.58-26.89,0-45.12-22.1-45.12-48.99ZM247.49,88.4c0-9.76-7-17.86-17.5-17.86s-17.5,8.1-17.5,17.86,7,17.68,17.5,17.68,17.5-8.1,17.5-17.68Z"/>
+            <path d="M295.36,88.21c0-26.7,21.92-48.8,50.64-48.8s50.64,20.63,50.64,48.8v46.22h-31.31v-6.81c-5.89,6.08-14.18,9.58-24.86,9.58-26.89,0-45.12-22.1-45.12-48.99ZM363.5,88.4c0-9.76-7-17.86-17.5-17.86s-17.5,8.1-17.5,17.86,7,17.68,17.5,17.68,17.5-8.1,17.5-17.68Z"/>
+            <path d="M418.74,134.44V0h33.15v76.06h6.45c.74-1.47,1.47-2.95,2.58-4.24l21.92-29.46h39.23l-35.54,45.67,35.36,46.41h-38.86l-22.1-30.39c-.92-1.29-1.84-2.76-2.39-4.05h-6.63v34.44h-33.15Z"/>
+            <path d="M532.17,134.44v-51.01c0-24.49,14-44.02,44.01-44.02,6.26,0,13.08,1.1,17.68,3.13v31.86c-4.42-2.4-9.94-3.68-14.55-3.68-8.66,0-14,4.97-14,13.81v49.91h-33.15Z"/>
+            <path d="M718.15,176.79v-88.58c0-28.18,21.18-48.62,50.64-48.62s50.65,21.91,50.65,48.62c0,29.46-19.52,48.99-48.8,48.99-6.81,0-13.63-2.03-19.34-5.16v44.75h-33.15ZM786.29,88.4c0-9.76-7-17.68-17.5-17.68s-17.49,7.92-17.49,17.68,7,17.68,17.49,17.68,17.5-8.1,17.5-17.68Z"/>
+            <path d="M654.73,39.48c-26.16,0-47.45,21.29-47.45,47.45s21.29,47.45,47.45,47.45,47.45-21.29,47.45-47.45-21.29-47.45-47.45-47.45ZM654.73,130.04c-11.15,0-21.3-4.23-28.95-11.17.14-1.54.39-3.06.76-4.56,1.37-5.56,4.06-10.76,7.36-15.41-1.19-1.7-1.89-3.72-2.13-5.81-2.09.47-4.18.95-6.26,1.42-.65.15-.93-.86-.28-1.01,2.15-.49,4.31-.98,6.46-1.46,0-.24-.02-.48-.02-.72,0-.83.09-1.65.23-2.46-1.87-.05-3.75.09-5.6.43-.66.12-.93-.89-.28-1.01,2.02-.37,4.05-.52,6.08-.45.54-2.37,1.52-4.65,2.68-6.77.11-.21.27-.42.36-.64.08-.21.06-.41.05-.65-.01-.45-.02-.89-.01-1.34,0-1,.05-2.01.12-3.01.15-1.94.43-3.87.84-5.77.34-1.6.68-3.51,1.98-4.65,1.13-1,2.66-1.13,3.88-.2,1.27.99,1.97,2.63,2.73,4l2.74,4.93c4.58-1.2,9.52-1.02,13.84.99,1.1-1.72,2.35-3.35,3.77-4.82.77-.81,1.59-1.57,2.45-2.28.84-.69,1.71-1.41,2.76-1.75,1.76-.57,3.4.25,4.02,1.98.29.83.35,1.73.43,2.6.1,1.12.16,2.24.19,3.37.06,2.25-.02,4.5-.23,6.74-.05.56-.11,1.12-.18,1.68-.04.29-.06.39.04.63.11.25.24.5.35.75.41.93.74,1.9.99,2.88.22.86.39,1.73.52,2.61,1.91-.26,3.84-.39,5.77-.36.67,0,.67,1.05,0,1.05-1.89-.02-3.76.1-5.62.35.1.82.18,1.65.23,2.47.01.17.02.34.03.51,1.62.14,3.23.28,4.85.42.66.06.67,1.1,0,1.05-1.61-.14-3.21-.28-4.82-.42.01,1.53-.13,3.08-.56,4.55-.39,1.3-1.06,2.56-1.97,3.59,3.91,3.74,6.63,8.72,7.88,13.98.26,1.11.45,2.24.57,3.37-7.54,6.46-17.32,10.36-28.02,10.36Z"/>
+          </g>
+        </svg>
+        <span class="brand-tag">Self-Hosted School Edition</span>
+      </div>
+
+      <nav class="nav-section">
+        <a class="nav-chapter" href="#ch1"><span class="nav-num">01</span>ทำความเข้าใจและเตรียมพร้อม</a>
+        <a class="nav-sub" href="#ch1-compare">เลือกแบบ Server หรือ Vercel</a>
+        <a class="nav-sub" href="#ch1-prereq">สิ่งที่ต้องเตรียมพร้อมลิงก์</a>
+      </nav>
+
+      <nav class="nav-section">
+        <a class="nav-chapter" href="#ch2"><span class="nav-num">02</span>คู่มือการติดตั้งทีละขั้นตอน</a>
+        <a class="nav-sub" href="#ch2-db">สร้างฐานข้อมูล PostgreSQL / Neon</a>
+        <a class="nav-sub" href="#ch2-install">ติดตั้ง (Server โรงเรียน / Vercel)</a>
+        <a class="nav-sub" href="#ch2-update">วิธีอัปเดตเวอร์ชันในอนาคต</a>
+      </nav>
+
+      <nav class="nav-section">
+        <a class="nav-chapter" href="#ch3"><span class="nav-num">03</span>ตั้งค่าครั้งแรก (/setup)</a>
+        <a class="nav-sub" href="#ch3-steps">4 ขั้นตอน Setup Wizard</a>
+        <a class="nav-sub" href="#ch3-landing">หน้าแรก &amp; การสมัครสมาชิก</a>
+        <a class="nav-sub" href="#ch3-reconfig">กลับมาตั้งค่าภายหลัง &amp; ความโปร่งใส</a>
+      </nav>
+
+      <nav class="nav-section">
+        <a class="nav-chapter" href="#ch4"><span class="nav-num">04</span>คีย์บริการเสริมทั้งหมด (9 บริการ)</a>
+        <a class="nav-sub" href="#ch4-summary">ตารางสรุปคีย์ทั้งหมด &amp; ห้องนิรภัย</a>
+        <a class="nav-sub" href="#ch4-storage">4.1 Storage (Local / R2 / S3 / MinIO)</a>
+        <a class="nav-sub" href="#ch4-email">4.2 ระบบส่งอีเมล (Resend + DNS)</a>
+        <a class="nav-sub" href="#ch4-ai">4.3 ผู้ช่วย AI ทั้ง 4 ค่าย &amp; คุมงบ</a>
+        <a class="nav-sub" href="#ch4-google">4.4 เข้าสู่ระบบด้วย Google OAuth</a>
+        <a class="nav-sub" href="#ch4-realtime-map">4.5 Ably Realtime &amp; 4.6 Mapbox</a>
+      </nav>
+
+      <nav class="nav-section">
+        <a class="nav-chapter" href="#ch5"><span class="nav-num">05</span>เริ่มใช้งานสำหรับงานทะเบียน</a>
+        <a class="nav-sub" href="#ch5-concepts">เข้าใจเรื่องเทอม &amp; ห้อง 3 แบบ</a>
+        <a class="nav-sub" href="#ch5-steps">8 ขั้นตอนจาก 0 จนครูสอนได้จริง</a>
+        <a class="nav-sub" href="#ch5-ownership">การส่งงาน ปพ.5 &amp; คู่มือบนเว็บ</a>
+      </nav>
+
+      <nav class="nav-section">
+        <a class="nav-chapter" href="#ch6"><span class="nav-num">06</span>แก้ปัญหาที่พบบ่อย &amp; ติดต่อเรา</a>
+        <a class="nav-sub" href="#ch6-faq">ตารางแก้ปัญหา 10 อาการยอดฮิต</a>
+        <a class="nav-sub" href="#ch6-support">ติดต่อฝ่ายสนับสนุน</a>
+      </nav>
+
+      <div class="sidebar-support">
+        <strong>ต้องการความช่วยเหลือ?</strong>
+        ติดต่อทีมสนับสนุน Maakrop ได้ที่<br/>
+        <a href="mailto:support@maakrop.com">support@maakrop.com</a>
+      </div>
+    </aside>
+
+    <!-- Main Document -->
+    <main class="main">
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div class="hero-top">
+          <div class="hero-top-row">
+            <svg class="hero-logo-white" viewBox="0 0 819.44 176.79" role="img" aria-label="Maakrop">
+              <g fill="#ffffff">
+                <path d="M164.64,86.37v48.07h-33.15v-42.36c0-11.6-4.24-21.18-16.39-21.18s-16.21,9.58-16.21,21.18v42.36h-33.15v-42.36c0-11.6-4.05-21.18-16.21-21.18s-16.39,9.58-16.39,21.18v42.36H0v-48.07c0-25.6,15.29-47.7,46.96-47.7,17.31,0,29.83,6.81,35.54,18.05,6.08-11.23,19.34-18.05,35.17-18.05,31.68,0,46.96,22.1,46.96,47.7Z"/>
+                <path d="M179.35,88.21c0-26.7,21.92-48.8,50.64-48.8s50.64,20.63,50.64,48.8v46.22h-31.31v-6.81c-5.89,6.08-14.18,9.58-24.86,9.58-26.89,0-45.12-22.1-45.12-48.99ZM247.49,88.4c0-9.76-7-17.86-17.5-17.86s-17.5,8.1-17.5,17.86,7,17.68,17.5,17.68,17.5-8.1,17.5-17.68Z"/>
+                <path d="M295.36,88.21c0-26.7,21.92-48.8,50.64-48.8s50.64,20.63,50.64,48.8v46.22h-31.31v-6.81c-5.89,6.08-14.18,9.58-24.86,9.58-26.89,0-45.12-22.1-45.12-48.99ZM363.5,88.4c0-9.76-7-17.86-17.5-17.86s-17.5,8.1-17.5,17.86,7,17.68,17.5,17.68,17.5-8.1,17.5-17.68Z"/>
+                <path d="M418.74,134.44V0h33.15v76.06h6.45c.74-1.47,1.47-2.95,2.58-4.24l21.92-29.46h39.23l-35.54,45.67,35.36,46.41h-38.86l-22.1-30.39c-.92-1.29-1.84-2.76-2.39-4.05h-6.63v34.44h-33.15Z"/>
+                <path d="M532.17,134.44v-51.01c0-24.49,14-44.02,44.01-44.02,6.26,0,13.08,1.1,17.68,3.13v31.86c-4.42-2.4-9.94-3.68-14.55-3.68-8.66,0-14,4.97-14,13.81v49.91h-33.15Z"/>
+                <path d="M718.15,176.79v-88.58c0-28.18,21.18-48.62,50.64-48.62s50.65,21.91,50.65,48.62c0,29.46-19.52,48.99-48.8,48.99-6.81,0-13.63-2.03-19.34-5.16v44.75h-33.15ZM786.29,88.4c0-9.76-7-17.68-17.5-17.68s-17.49,7.92-17.49,17.68,7,17.68,17.49,17.68,17.5-8.1,17.5-17.68Z"/>
+                <path d="M654.73,39.48c-26.16,0-47.45,21.29-47.45,47.45s21.29,47.45,47.45,47.45,47.45-21.29,47.45-47.45-21.29-47.45-47.45-47.45ZM654.73,130.04c-11.15,0-21.3-4.23-28.95-11.17.14-1.54.39-3.06.76-4.56,1.37-5.56,4.06-10.76,7.36-15.41-1.19-1.7-1.89-3.72-2.13-5.81-2.09.47-4.18.95-6.26,1.42-.65.15-.93-.86-.28-1.01,2.15-.49,4.31-.98,6.46-1.46,0-.24-.02-.48-.02-.72,0-.83.09-1.65.23-2.46-1.87-.05-3.75.09-5.6.43-.66.12-.93-.89-.28-1.01,2.02-.37,4.05-.52,6.08-.45.54-2.37,1.52-4.65,2.68-6.77.11-.21.27-.42.36-.64.08-.21.06-.41.05-.65-.01-.45-.02-.89-.01-1.34,0-1,.05-2.01.12-3.01.15-1.94.43-3.87.84-5.77.34-1.6.68-3.51,1.98-4.65,1.13-1,2.66-1.13,3.88-.2,1.27.99,1.97,2.63,2.73,4l2.74,4.93c4.58-1.2,9.52-1.02,13.84.99,1.1-1.72,2.35-3.35,3.77-4.82.77-.81,1.59-1.57,2.45-2.28.84-.69,1.71-1.41,2.76-1.75,1.76-.57,3.4.25,4.02,1.98.29.83.35,1.73.43,2.6.1,1.12.16,2.24.19,3.37.06,2.25-.02,4.5-.23,6.74-.05.56-.11,1.12-.18,1.68-.04.29-.06.39.04.63.11.25.24.5.35.75.41.93.74,1.9.99,2.88.22.86.39,1.73.52,2.61,1.91-.26,3.84-.39,5.77-.36.67,0,.67,1.05,0,1.05-1.89-.02-3.76.1-5.62.35.1.82.18,1.65.23,2.47.01.17.02.34.03.51,1.62.14,3.23.28,4.85.42.66.06.67,1.1,0,1.05-1.61-.14-3.21-.28-4.82-.42.01,1.53-.13,3.08-.56,4.55-.39,1.3-1.06,2.56-1.97,3.59,3.91,3.74,6.63,8.72,7.88,13.98.26,1.11.45,2.24.57,3.37-7.54,6.46-17.32,10.36-28.02,10.36Z"/>
+              </g>
+            </svg>
+            <span class="hero-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Self-Hosted School Edition · ไม่ต้องใช้ Docker
+            </span>
+          </div>
+          <h1>คู่มือการติดตั้ง ตั้งค่า และเริ่มใช้งานฉบับจับมือทำ</h1>
+          <p>
+            เขียนขึ้นเพื่อให้ครูหรือเจ้าหน้าที่โรงเรียนที่ <strong>ไม่เคยติดตั้งเซิร์ฟเวอร์มาก่อน</strong> สามารถทำตามทีละขั้นจนเปิดเว็บโรงเรียน ใส่คีย์บริการเสริม นำเข้ารายชื่อนักเรียน และจัดตารางสอนให้ครูใช้งานจริงได้ครบจบในเอกสารเดียว
+          </p>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-grid">
+            <a class="hero-card" href="#ch1">
+              <span class="hero-card-kicker">CHAPTER 01</span>
+              <strong>เตรียมความพร้อม</strong>
+              <span>เลือกวิธีโฮสต์ (Server หรือ Vercel) และลิงก์สมัครบริการพื้นฐาน</span>
+            </a>
+            <a class="hero-card" href="#ch2">
+              <span class="hero-card-kicker">CHAPTER 02</span>
+              <strong>ติดตั้งระบบทีละขั้น</strong>
+              <span>สร้างฐานข้อมูล ตั้งค่า .env เปิดเซิร์ฟเวอร์ และวิธีอัปเดต</span>
+            </a>
+            <a class="hero-card" href="#ch3">
+              <span class="hero-card-kicker">CHAPTER 03</span>
+              <strong>Setup Wizard (/setup)</strong>
+              <span>ยอมรับเงื่อนไข วาง License Key ปรับหน้าแรก และสร้างแอดมิน</span>
+            </a>
+            <a class="hero-card" href="#ch4">
+              <span class="hero-card-kicker">CHAPTER 04</span>
+              <strong>คีย์บริการเสริม (API Keys)</strong>
+              <span>วิธีคลิกขอคีย์ Storage, Email, AI, Google, Ably และ Mapbox</span>
+            </a>
+            <a class="hero-card" href="#ch5">
+              <span class="hero-card-kicker">CHAPTER 05</span>
+              <strong>เริ่มใช้งานสำหรับธุรการ</strong>
+              <span>เข้าใจเรื่องเทอม ห้องเรียนหลัก นำเข้านักเรียน และจัดตารางสอน</span>
+            </a>
+            <a class="hero-card" href="#ch6">
+              <span class="hero-card-kicker">CHAPTER 06</span>
+              <strong>แก้ปัญหา &amp; ติดต่อเรา</strong>
+              <span>วิธีแก้ปัญหาที่พบบ่อย 10 ข้อ และช่องทาง support@maakrop.com</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 1: PREPARATION & OVERVIEW                                   -->
+      <!-- =================================================================== -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-banner">
+          <div class="chapter-badge-box"><small>บทที่</small><strong>01</strong></div>
+          <div>
+            <h2>ทำความเข้าใจระบบและเตรียมความพร้อมก่อนติดตั้ง</h2>
+            <p>รู้จักองค์ประกอบทั้ง 3 ส่วนของ Maakrop Self-Hosted และเลือกรูปแบบการโฮสต์ที่เหมาะกับโรงเรียนของคุณมากที่สุด</p>
+          </div>
+        </div>
+
+        <p>
+          ระบบ <strong>Maakrop Self-Hosted School Edition</strong> ทำงานเหมือนเว็บไซต์โรงเรียนที่ตั้งอยู่บนเครื่องหรือบัญชีคลาวด์ของโรงเรียนเองโดยสมบูรณ์
+          ประกอบด้วย <strong>3 ส่วนหลัก</strong> ที่ทำงานร่วมกัน ดังแผนภาพด้านล่างครับ:
+        </p>
+
+        <!-- SVG 1: 3 Core Building Blocks -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 220" role="img" aria-label="แผนภาพ 3 องค์ประกอบหลักของระบบ Maakrop Self-Hosted">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c808f"/>
+              </marker>
+            </defs>
+            <!-- Pillar 1: Web App -->
+            <rect x="14" y="18" width="256" height="176" rx="14" fill="#faf9f6" stroke="#3b4fd8" stroke-width="1.6"/>
+            <rect x="32" y="34" width="66" height="22" rx="11" fill="#e7eafb"/>
+            <text x="65" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">ส่วนที่ 1</text>
+            <text x="32" y="80" font-size="14.5" font-weight="700" fill="#20222a">ตัวโปรแกรมเว็บแอป</text>
+            <text x="32" y="102" font-size="12" fill="#525563">ไฟล์ชุดติดตั้ง Maakrop (server.js)</text>
+            <text x="32" y="122" font-size="12" fill="#525563">รันบน Node.js 20+ หรือ Vercel</text>
+            <rect x="32" y="142" width="220" height="34" rx="8" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="142" y="163" text-anchor="middle" font-size="11.5" font-weight="600" fill="#332db2">หน้าเว็บที่ครูและนักเรียนเปิดใช้งาน</text>
+
+            <line x1="270" y1="106" x2="298" y2="106" stroke="#7c808f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+            <!-- Pillar 2: PostgreSQL -->
+            <rect x="302" y="18" width="256" height="176" rx="14" fill="#faf9f6" stroke="#2e8b57" stroke-width="1.6"/>
+            <rect x="320" y="34" width="66" height="22" rx="11" fill="#edf8f1"/>
+            <text x="353" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#2e8b57">ส่วนที่ 2</text>
+            <text x="320" y="80" font-size="14.5" font-weight="700" fill="#20222a">ฐานข้อมูล PostgreSQL</text>
+            <text x="320" y="102" font-size="12" fill="#525563">เก็บชื่อนักเรียน เช็กชื่อ คะแนน ตาราง</text>
+            <text x="320" y="122" font-size="12" fill="#525563">และเก็บ API Keys แบบเข้ารหัสลับ</text>
+            <rect x="320" y="142" width="220" height="34" rx="8" fill="#edf8f1" stroke="#bfe5ce"/>
+            <text x="430" y="163" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d5b38">เป็นของโรงเรียน 100% (Zero-DB-Access)</text>
+
+            <line x1="558" y1="106" x2="586" y2="106" stroke="#7c808f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+            <!-- Pillar 3: File Storage -->
+            <rect x="590" y="18" width="256" height="176" rx="14" fill="#faf9f6" stroke="#b87914" stroke-width="1.6"/>
+            <rect x="608" y="34" width="66" height="22" rx="11" fill="#fdf6e7"/>
+            <text x="641" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#b87914">ส่วนที่ 3</text>
+            <text x="608" y="80" font-size="14.5" font-weight="700" fill="#20222a">ที่เก็บไฟล์และรูปภาพ</text>
+            <text x="608" y="102" font-size="12" fill="#525563">รูปนักเรียน บัตร ใบลา แผนการสอน</text>
+            <text x="608" y="122" font-size="12" fill="#525563">เก็บลงดิสก์เครื่อง หรือ Cloudflare R2</text>
+            <rect x="608" y="142" width="220" height="34" rx="8" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="718" y="163" text-anchor="middle" font-size="11.5" font-weight="600" fill="#784c07">เปิด–ปิดและเปลี่ยนได้ภายหลังที่ /setup</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 1: องค์ประกอบ 3 ส่วนของ Maakrop Self-Hosted — ผู้พัฒนาไม่สามารถเข้าถึงฐานข้อมูลของโรงเรียนได้</div>
+        </div>
+
+        <h3 id="ch1-compare"><span class="dot"></span>เลือกวิธีติดตั้งแบบไหนดี? (เปรียบเทียบให้เลือกง่ายใน 1 นาที)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อเปรียบเทียบ</th>
+                <th>แบบ A: เซิร์ฟเวอร์โรงเรียน (Windows / Linux)</th>
+                <th>แบบ B: โฮสต์บน Vercel Cloud</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>เหมาะกับใคร</strong></td>
+                <td>โรงเรียนที่มีคอมพิวเตอร์เซิร์ฟเวอร์ หรือเช่า VPS (เช่น Windows Server / Ubuntu) อยู่แล้ว</td>
+                <td>โรงเรียนที่ <strong>ไม่มีเครื่องเซิร์ฟเวอร์</strong> และไม่อยากดูแลเรื่องไฟดับ/เน็ตโรงเรียนล่ม</td>
+              </tr>
+              <tr>
+                <td><strong>ความยากง่าย</strong></td>
+                <td>ปานกลาง (รันคำสั่ง 2 บรรทัดบนเครื่อง แต่ต้องตั้งค่าโดเมน/HTTPS เอง)</td>
+                <td>ง่ายมาก (คลิกเชื่อมต่อผ่านเว็บ ได้ลิงก์ <code>https://</code> ฟรีอัตโนมัติ)</td>
+              </tr>
+              <tr>
+                <td><strong>ที่เก็บรูปนักเรียน</strong></td>
+                <td>ใช้ <strong>Local Disk</strong> เก็บบนฮาร์ดดิสก์เครื่องโรงเรียนได้ฟรีทันที ไม่จำกัดพื้นที่</td>
+                <td>แนะนำใช้ <strong>Cloudflare R2</strong> (ฟรี 10 GB/เดือน ไม่มีค่า Bandwidth)</td>
+              </tr>
+              <tr>
+                <td><strong>ฐานข้อมูล PostgreSQL</strong></td>
+                <td>ติดตั้งบนเครื่องโรงเรียนเอง หรือเชื่อมกับ Neon / Supabase ก็ได้</td>
+                <td>ใช้ <strong>Neon</strong> หรือ <strong>Supabase</strong> (สมัครฟรีและใช้งานง่ายมาก)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch1-prereq"><span class="dot"></span>รายการสิ่งที่ต้องเตรียม (คลิกลิงก์เพื่อดาวน์โหลดหรือสมัครได้เลย)</h3>
+        <div class="grid-2">
+          <div class="card" style="margin:0">
+            <h4>สำหรับแบบ A (เซิร์ฟเวอร์โรงเรียน)</h4>
+            <ul>
+              <li>
+                <strong>Node.js เวอร์ชัน 20 หรือ 22 (LTS)</strong><br/>
+                <a class="ext-link" href="https://nodejs.org/th" target="_blank" rel="noopener noreferrer">
+                  ดาวน์โหลด Node.js (nodejs.org)
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </li>
+              <li>
+                <strong>PostgreSQL เวอร์ชัน 15 ขึ้นไป</strong> (ลงในเครื่อง หรือใช้ Neon ฟรี)<br/>
+                <a class="ext-link" href="https://www.postgresql.org/download/" target="_blank" rel="noopener noreferrer">
+                  ดาวน์โหลด PostgreSQL
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                <a class="ext-link" href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">
+                  หรือใช้ Neon ฟรี
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </li>
+              <li><strong>License Key</strong> ที่ได้รับจากทีมงาน Maakrop</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin:0">
+            <h4>สำหรับแบบ B (Vercel Cloud)</h4>
+            <ul>
+              <li>
+                <strong>บัญชี GitHub</strong> (สำหรับเก็บชุดไฟล์ของโรงเรียนแบบ Private)<br/>
+                <a class="ext-link" href="https://github.com/signup" target="_blank" rel="noopener noreferrer">
+                  เปิด GitHub
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </li>
+              <li>
+                <strong>บัญชี Vercel</strong> (สำหรับเปิดเว็บไซต์โรงเรียน)<br/>
+                <a class="ext-link" href="https://vercel.com/new" target="_blank" rel="noopener noreferrer">
+                  เปิด Vercel Dashboard
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </li>
+              <li>
+                <strong>บัญชี Neon (PostgreSQL ฟรี)</strong><br/>
+                <a class="ext-link" href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">
+                  เปิด Neon Console
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </li>
+              <li><strong>License Key</strong> ที่ได้รับจากทีมงาน Maakrop</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 2: STEP-BY-STEP INSTALLATION                                -->
+      <!-- =================================================================== -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-banner">
+          <div class="chapter-badge-box"><small>บทที่</small><strong>02</strong></div>
+          <div>
+            <h2>คู่มือการติดตั้งระบบอย่างละเอียด (จับมือทำทีละขั้น)</h2>
+            <p>เริ่มตั้งแต่สร้างฐานข้อมูล การนำโค้ดขึ้นระบบ การกรอกค่าเริ่มต้น ไปจนถึงเปิดเว็บไซต์โรงเรียนให้เข้าใช้งานได้จริง</p>
+          </div>
+        </div>
+
+        <h3 id="ch2-db"><span class="dot"></span>ขั้นเตรียมฐานข้อมูล: วิธีสร้างฐานข้อมูล PostgreSQL ฟรีบน Neon (แนะนำสำหรับมือใหม่)</h3>
+        <p>
+          หากโรงเรียนยังไม่มีเซิร์ฟเวอร์ PostgreSQL แนะนำให้ใช้ <strong>Neon</strong> (ฐานข้อมูล PostgreSQL บนคลาวด์ที่ใช้งานง่ายและมีแผนฟรีเพียงพอสำหรับโรงเรียนขนาดเล็ก–กลาง) ทำตาม 4 ขั้นตอนนี้ใช้เวลาไม่ถึง 3 นาทีครับ:
+        </p>
+
+        <!-- SVG 2: Neon Connection String Skeleton -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 156" role="img" aria-label="แผนภาพขั้นตอนการสร้างฐานข้อมูลบน Neon และคัดลอก Connection String">
+            <rect x="12" y="16" width="194" height="122" rx="10" fill="#faf9f6" stroke="#e6e3dc" stroke-width="1.4"/>
+            <text x="26" y="42" font-size="11.5" font-weight="700" fill="#3b4fd8">1. สมัครและสร้าง Project</text>
+            <text x="26" y="64" font-size="11.5" fill="#20222a">ไปที่ console.neon.tech</text>
+            <text x="26" y="84" font-size="11" fill="#525563">ตั้งชื่อ: maakrop-school</text>
+            <text x="26" y="102" font-size="11" fill="#525563">เลือก Region: Singapore</text>
+            <text x="26" y="120" font-size="10.5" fill="#2e8b57">(ใกล้ไทย ทำงานเร็วสุด)</text>
+
+            <line x1="206" y1="77" x2="226" y2="77" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="230" y="16" width="194" height="122" rx="10" fill="#faf9f6" stroke="#e6e3dc" stroke-width="1.4"/>
+            <text x="244" y="42" font-size="11.5" font-weight="700" fill="#3b4fd8">2. กดปุ่ม Connect</text>
+            <text x="244" y="64" font-size="11.5" fill="#20222a">ในหน้า Dashboard ของโปรเจกต์</text>
+            <text x="244" y="84" font-size="11" fill="#525563">เลือก Connection string</text>
+            <rect x="244" y="96" width="164" height="28" rx="6" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="326" y="114" text-anchor="middle" font-family="monospace" font-size="10" fill="#332db2">postgresql://user:pass@...</text>
+
+            <line x1="424" y1="77" x2="444" y2="77" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="448" y="16" width="194" height="122" rx="10" fill="#faf9f6" stroke="#e6e3dc" stroke-width="1.4"/>
+            <text x="462" y="42" font-size="11.5" font-weight="700" fill="#3b4fd8">3. (แนะนำ) สร้าง Role RLS</text>
+            <text x="462" y="64" font-size="11.5" fill="#20222a">เปิดแท็บ SQL Editor ใน Neon</text>
+            <text x="462" y="84" font-size="11" fill="#525563">วางไฟล์ init-self-hosted-</text>
+            <text x="462" y="102" font-size="11" fill="#525563">db-roles.sql แล้วกด Run</text>
+            <text x="462" y="120" font-size="10.5" fill="#7c808f">(สร้าง app_rls + maakrop_service)</text>
+
+            <line x1="642" y1="77" x2="662" y2="77" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="666" y="16" width="182" height="122" rx="10" fill="#edf8f1" stroke="#bfe5ce" stroke-width="1.4"/>
+            <text x="680" y="42" font-size="11.5" font-weight="700" fill="#1d5b38">4. พร้อมนำไปใส่ระบบ</text>
+            <text x="680" y="66" font-size="11.5" fill="#20222a">จะได้ลิงก์ฐานข้อมูลเก็บไว้ใช้</text>
+            <text x="680" y="86" font-size="11" fill="#1d5b38">• DATABASE_URL</text>
+            <text x="680" y="104" font-size="11" fill="#1d5b38">• DATABASE_URL_SERVICE</text>
+            <text x="680" y="122" font-size="10.5" fill="#2e8b57">(เก็บไว้เป็นความลับ ห้ามแชร์)</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 2: ขั้นตอนสร้างฐานข้อมูล PostgreSQL บน Neon (ใช้ได้ทั้งแบบติดตั้งบนเครื่องโรงเรียนและแบบ Vercel)</div>
+        </div>
+
+        <p>
+          <a class="ext-link" href="https://console.neon.tech" target="_blank" rel="noopener noreferrer">
+            คลิกเปิด Neon Console (สร้างฐานข้อมูลฟรี)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a class="ext-link" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">
+            หรือใช้ Supabase Dashboard
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </p>
+
+        <h3 id="ch2-install"><span class="dot"></span>เลือกแท็บตามวิธีที่คุณต้องการติดตั้ง</h3>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="tab-server">เส้นทาง A: ติดตั้งบนเซิร์ฟเวอร์โรงเรียน (Windows / Linux)</button>
+          <button class="tab-btn" type="button" data-tab="tab-vercel">เส้นทาง B: โฮสต์บน Vercel Cloud</button>
+        </div>
+
+        <!-- TAB A: SCHOOL SERVER -->
+        <div class="tab-panel active" id="tab-server">
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>ติดตั้ง Node.js และตรวจสอบความพร้อม</h4>
+                <p>ดาวน์โหลดและติดตั้ง <strong>Node.js 22 LTS</strong> จาก <a href="https://nodejs.org/th" target="_blank" rel="noopener noreferrer">nodejs.org/th</a> (กด Next ไปเรื่อย ๆ จนเสร็จ) จากนั้นเปิดโปรแกรม <strong>Command Prompt / PowerShell</strong> (Windows) หรือ <strong>Terminal</strong> (Linux) แล้วพิมพ์คำสั่งนี้เพื่อตรวจว่าพร้อมแล้ว:</p>
+                <div class="code-wrap">
+                  <div class="code-bar"><span>ตรวจสอบเวอร์ชัน Node.js (ต้องเป็น v20.x หรือ v22.x ขึ้นไป)</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                  <pre><code>node -v</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>นำไฟล์ชุดติดตั้งวางในโฟลเดอร์ถาวรของเซิร์ฟเวอร์</h4>
+                <p>คัดลอกหรือแตกไฟล์ชุดติดตั้ง <code>maakrop-school-dist</code> ไปวางไว้ในโฟลเดอร์ที่ชัดเจน (หลีกเลี่ยงชื่อโฟลเดอร์ภาษาไทยหรือมีเว้นวรรค) เช่น:</p>
+                <ul>
+                  <li><strong>Windows:</strong> <code>C:\maakrop</code></li>
+                  <li><strong>Linux (Ubuntu/Debian):</strong> <code>/opt/maakrop</code></li>
+                </ul>
+                <p>แล้วเปิด Terminal เข้าไปในโฟลเดอร์นั้น (เช่นพิมพ์ <code>cd C:\maakrop</code>)</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>รันตัวช่วยตั้งค่าเริ่มต้นอัตโนมัติ (<code>setup-server.mjs</code>)</h4>
+                <p>พิมพ์คำสั่งด้านล่าง ตัวช่วยจะถามคำถามสั้น ๆ เพียง 3 ข้อ จากนั้นจะสุ่มกุญแจเข้ารหัส <code>MAAKROP_MASTER_KEY</code>, สร้างไฟล์ <code>.env</code> และสร้างตารางในฐานข้อมูลทั้งหมดให้อัตโนมัติ:</p>
+                <div class="code-wrap">
+                  <div class="code-bar"><span>Terminal (ภายในโฟลเดอร์ C:\maakrop หรือ /opt/maakrop)</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                  <pre><code>node scripts/setup-server.mjs</code></pre>
+                </div>
+
+                <!-- SVG 3: Interactive Terminal Preview Skeleton -->
+                <div class="diagram" style="margin:14px 0">
+                  <svg viewBox="0 0 800 185" role="img" aria-label="ตัวอย่างหน้าจอคำถามใน Terminal เมื่อรัน setup-server.mjs">
+                    <rect x="6" y="6" width="788" height="173" rx="10" fill="#1c1f2e" stroke="#2d3147" stroke-width="1.5"/>
+                    <circle cx="24" cy="24" r="5" fill="#e16d70"/>
+                    <circle cx="40" cy="24" r="5" fill="#e5a63e"/>
+                    <circle cx="56" cy="24" r="5" fill="#50b87a"/>
+                    <text x="74" y="28" font-family="monospace" font-size="11" fill="#94a3b8">Terminal — node scripts/setup-server.mjs</text>
+                    <line x1="6" y1="40" x2="794" y2="40" stroke="#2d3147"/>
+
+                    <text x="22" y="64" font-family="monospace" font-size="12" fill="#93c5fd">1) School Website URL [http://localhost:3000]:</text>
+                    <text x="372" y="64" font-family="monospace" font-size="12" fill="#86efac">https://maakrop.school.ac.th</text>
+                    <text x="22" y="88" font-family="monospace" font-size="12" fill="#93c5fd">2) PostgreSQL DATABASE_URL:</text>
+                    <text x="234" y="88" font-family="monospace" font-size="12" fill="#86efac">postgresql://user:pass@host/maakrop?sslmode=require</text>
+                    <text x="22" y="112" font-family="monospace" font-size="12" fill="#93c5fd">3) DATABASE_URL_SERVICE (กด Enter ข้ามได้เพื่อใช้ค่าเดียวกับข้อ 2):</text>
+                    <text x="540" y="112" font-family="monospace" font-size="12" fill="#cbd5e1">[Enter]</text>
+                    <text x="22" y="140" font-family="monospace" font-size="12" fill="#fde68a">✓ Setup Token (จดค่านี้ไปใส่หน้า /setup): a4f9c2e18b70d3e4...</text>
+                    <text x="22" y="162" font-family="monospace" font-size="12" fill="#86efac">✓ Run database migrations now? (Y/n): Y  →  สร้างตารางทั้งหมดเรียบร้อย</text>
+                  </svg>
+                </div>
+
+                <div class="callout warn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  <div>
+                    <strong>สิ่งสำคัญมากหลังรันเสร็จ:</strong> ให้คัดลอกไฟล์ <code>.env</code> (ซึ่งมีค่า <code>MAAKROP_MASTER_KEY</code>) สำรองเก็บไว้ในที่ปลอดภัย หากไฟล์นี้หายในอนาคตจะไม่สามารถถอดรหัสคีย์บริการที่บันทึกไว้ในฐานข้อมูลได้
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <h4>เปิดรันเซิร์ฟเวอร์และตั้งให้ทำงานอัตโนมัติ 24 ชั่วโมง (PM2)</h4>
+                <p>เริ่มต้นทดสอบเปิดเว็บด้วยคำสั่ง <code>node server.js</code> หรือใช้ <strong>PM2</strong> (โปรแกรมดูแลเซิร์ฟเวอร์ Node.js ที่เปิดระบบใหม่อัตโนมัติหากไฟดับหรือรีสตาร์ทเครื่อง):</p>
+                <div class="code-wrap">
+                  <div class="code-bar"><span>เปิดระบบและตั้งให้รันถาวรด้วย PM2</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                  <pre><code># วิธีที่ 1: ทดสอบเปิดทันที (เปิดเบราว์เซอร์ไปที่ http://localhost:3000 ระบบจะพาเข้าหน้าตั้งค่าครั้งแรกให้อัตโนมัติ)
+node server.js
+
+# วิธีที่ 2: รันถาวรตลอด 24 ชม. ด้วย PM2 (แนะนำสำหรับใช้งานจริง)
+npm install -g pm2
+pm2 start server.js --name maakrop
+pm2 save</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">5</div>
+              <div>
+                <h4>เชื่อมต่อโดเมนของโรงเรียนให้เป็น <code>https://</code> (ปลอดภัยและใช้งานจากภายนอกได้)</h4>
+                <p>โดยค่าเริ่มต้น Maakrop จะทำงานที่พอร์ต <code>3000</code> บนเครื่องเซิร์ฟเวอร์ หากต้องการให้ครูและนักเรียนเข้าผ่านโดเมนจริง เช่น <code>https://maakrop.school.ac.th</code> เลือกวิธีใดวิธีหนึ่งได้ดังนี้:</p>
+                <ul>
+                  <li>
+                    <strong>วิธีที่ง่ายที่สุด (ไม่ต้องเปิด Port Router / ไม่ต้องขอ Public IP):</strong> ใช้ <strong>Cloudflare Tunnel (ฟรี)</strong> ชี้โดเมนโรงเรียนมาที่ <code>http://localhost:3000</code> ได้ใบรับรอง SSL (<code>https://</code>) อัตโนมัติ<br/>
+                    <a class="ext-link" href="https://one.dash.cloudflare.com" target="_blank" rel="noopener noreferrer">
+                      เปิด Cloudflare Zero Trust (Tunnel ฟรี)
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                  </li>
+                  <li><strong>วิธีมาตรฐานสำหรับเซิร์ฟเวอร์ที่มี Public IP:</strong> ใช้ <strong>Caddy</strong> หรือ <strong>Nginx + Certbot</strong> ทำ Reverse Proxy ส่งทราฟฟิกพอร์ต 443 → <code>http://127.0.0.1:3000</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: VERCEL CLOUD -->
+        <div class="tab-panel" id="tab-vercel">
+          <div class="callout info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>
+              <strong>ข้อควรรู้สำหรับ Vercel:</strong> ชุดติดตั้ง Self-Hosted ถูกคอมไพล์ล็อกโหมด <code>self_hosted</code> มาเรียบร้อยแล้ว จึง <strong>ไม่ต้องใส่ตัวแปร <code>MAAKROP_EDITION</code></strong> ใน Vercel แต่เนื่องจาก Vercel ไม่มีฮาร์ดดิสก์ถาวร หลังติดตั้งเสร็จให้ตั้งค่า <strong>Cloudflare R2</strong> (ฟรี 10 GB/เดือน) หรือ <strong>AWS S3</strong> (ระบบเดียวกับที่ Maakrop Cloud ใช้งานจริง) ในบทที่ 4 สำหรับเก็บรูปและไฟล์ครับ
+            </div>
+          </div>
+
+          <!-- SVG: GitHub Fork -> Vercel Auto-Deploy & 1-Click Sync Update -->
+          <div class="diagram" style="margin:14px 0 18px">
+            <svg viewBox="0 0 860 144" role="img" aria-label="แผนภาพการ Fork Repository บน GitHub เพื่อ Deploy บน Vercel และกด Sync fork อัปเดตได้ทันที">
+              <rect x="10" y="16" width="192" height="110" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.4"/>
+              <text x="26" y="42" font-size="12.5" font-weight="700" fill="#20222a">1. Repo ต้นทาง Maakrop</text>
+              <text x="26" y="61" font-family="monospace" font-size="10.5" fill="#3b4fd8">maakrop-school-dist</text>
+              <text x="26" y="83" font-size="11" fill="#525563">Private Repository ทางการ</text>
+              <text x="26" y="100" font-size="11" fill="#525563">ทีมงานอัปเดตเวอร์ชันใหม่ที่นี่</text>
+
+              <line x1="202" y1="71" x2="232" y2="71" stroke="#3b4fd8" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <text x="217" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#3b4fd8">Fork</text>
+
+              <rect x="236" y="16" width="212" height="110" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.6"/>
+              <text x="252" y="42" font-size="12.5" font-weight="700" fill="#332db2">2. Private Fork ของโรงเรียน</text>
+              <text x="252" y="61" font-family="monospace" font-size="10.5" fill="#3b4fd8">school-org/maakrop-dist</text>
+              <text x="252" y="83" font-size="11" fill="#20222a">อยู่บนบัญชี GitHub โรงเรียน</text>
+              <text x="252" y="101" font-size="11" font-weight="700" fill="#332db2">มีอัปเดตใหม่กด "Sync fork" ได้เลย</text>
+
+              <line x1="448" y1="71" x2="478" y2="71" stroke="#3b4fd8" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <text x="463" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#3b4fd8">Import</text>
+
+              <rect x="482" y="16" width="184" height="110" rx="12" fill="#faf9f6" stroke="#2e8b57" stroke-width="1.5"/>
+              <text x="498" y="42" font-size="12.5" font-weight="700" fill="#1d5b38">3. Vercel Cloud</text>
+              <text x="498" y="61" font-size="11" fill="#525563">เชื่อม GitHub อัตโนมัติ</text>
+              <text x="498" y="81" font-size="11" fill="#525563">ทุกครั้งที่กด Sync fork</text>
+              <text x="498" y="99" font-size="11" font-weight="700" fill="#1d5b38">Vercel Deploy ใหม่ให้อัตโนมัติ</text>
+
+              <line x1="666" y1="71" x2="696" y2="71" stroke="#2e8b57" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+              <rect x="700" y="16" width="150" height="110" rx="12" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.5"/>
+              <text x="716" y="42" font-size="12.5" font-weight="700" fill="#1d5b38">4. เว็บโรงเรียน</text>
+              <text x="716" y="64" font-family="monospace" font-size="10" fill="#1d5b38">maakrop.</text>
+              <text x="716" y="79" font-family="monospace" font-size="10" fill="#1d5b38">school.ac.th</text>
+              <text x="716" y="102" font-size="10.5" fill="#2e8b57">ข้อมูลใน Neon อยู่ครบ</text>
+            </svg>
+            <div class="diagram-caption">แผนภาพการเชื่อมต่อแบบ Fork → Vercel: วิธีที่ง่ายที่สุดสำหรับโรงเรียน และกดอัปเดตเวอร์ชันใหม่ได้ในคลิกเดียว</div>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>กด Fork ชุดติดตั้งเข้าบัญชี GitHub ของโรงเรียน (แนะนำที่สุดสำหรับ Vercel)</h4>
+                <p>หากทีมงาน Maakrop ได้เชิญบัญชี GitHub ของโรงเรียนเข้าสู่ Private Repository ชุดติดตั้ง (<code>maakrop-school-dist</code>) แล้ว <strong>แนะนำให้ใช้วิธี Fork แทนการดาวน์โหลดไฟล์ไปอัปโหลดเอง</strong> เพราะสะดวกและรับอัปเดตในอนาคตได้ทันที:</p>
+                <ol>
+                  <li>เปิดลิงก์ Private Repository ชุดติดตั้งที่ได้รับสิทธิ์ → กดปุ่ม <strong>Fork</strong> ที่มุมขวาบนของหน้า GitHub</li>
+                  <li>เลือก Owner เป็นบัญชี GitHub ของโรงเรียน → กด <strong>Create fork</strong> (Repository ที่ Fork ออกมาจะเป็น <strong>Private</strong> โดยอัตโนมัติ — <em>ห้ามเปลี่ยนเป็น Public ตามเงื่อนไขห้ามแจกจ่ายซอฟต์แวร์</em>)</li>
+                  <li><strong>กรณีไม่ได้ Fork (ได้รับเป็นไฟล์ <code>.tar.gz</code>):</strong> สร้าง Private Repo ใหม่บน GitHub แล้วแตกไฟล์ Push ขึ้นไปแทนได้เช่นกัน</li>
+                </ol>
+                <p>
+                  <a class="ext-link" href="https://github.com/new" target="_blank" rel="noopener noreferrer">
+                    หรือสร้าง Private Repo ใหม่บน GitHub (กรณีอัปโหลดเอง)
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>เชื่อมต่อ GitHub และ Import โปรเจกต์จาก Repo ที่ Fork ไว้เข้า Vercel</h4>
+                <p>เปิดหน้าสร้างโปรเจกต์ใหม่ของ Vercel → เลือกบัญชี GitHub ของโรงเรียน → ค้นหาชื่อ Private Repo ที่เพิ่ง <strong>Fork</strong> ไว้แล้วกด <strong>Import</strong>:</p>
+                <p>
+                  <a class="ext-link" href="https://vercel.com/new" target="_blank" rel="noopener noreferrer">
+                    คลิกเปิดหน้า Import โปรเจกต์บน Vercel
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>กรอก Environment Variables (เพียง 4 ค่าหลัก + 1 ค่าเสริม)</h4>
+                <p>ก่อนกด Deploy ให้คลิกเปิดหัวข้อ <strong>Environment Variables</strong> บนหน้า Vercel แล้วเพิ่มตัวแปรต่อไปนี้ทีละแถว:</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Name (ชื่อตัวแปร)</th><th>Value (ค่าที่ต้องใส่)</th><th>ความจำเป็น</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td><code>DATABASE_URL</code></td>
+                        <td>Connection String ที่คัดลอกจาก Neon / Supabase</td>
+                        <td><span class="badge ok">จำเป็น</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>DATABASE_URL_SERVICE</code></td>
+                        <td>Connection String ของ role <code>maakrop_service</code> (หรือใช้ค่าเดียวกับ <code>DATABASE_URL</code>)</td>
+                        <td><span class="badge ok">จำเป็น</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>NEXT_PUBLIC_APP_URL</code></td>
+                        <td>URL เว็บโรงเรียน เช่น <code>https://maakrop.school.ac.th</code> (หรือ URL ของ Vercel เช่น <code>https://my-school.vercel.app</code>)</td>
+                        <td><span class="badge ok">จำเป็น</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>MAAKROP_MASTER_KEY</code></td>
+                        <td>รหัสสุ่ม 64 ตัวอักษร hex (สร้างได้จากคำสั่งด้านล่างนี้ แล้วจดเก็บไว้ให้ดี)</td>
+                        <td><span class="badge ok">จำเป็น</span></td>
+                      </tr>
+                      <tr>
+                        <td><code>MAAKROP_SETUP_TOKEN</code></td>
+                        <td>รหัสผ่านสั้น ๆ ที่ตั้งเอง (เช่น <code>school-setup-2569</code>) สำหรับล็อกหน้า <code>/setup</code> ก่อนตั้งค่าเสร็จ</td>
+                        <td><span class="badge info">แนะนำ</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="code-wrap">
+                  <div class="code-bar"><span>คำสั่งสุ่ม MAAKROP_MASTER_KEY ความยาว 64 หลัก (รันบนเครื่องใดก็ได้ที่มี Node.js)</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                  <pre><code>node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <h4>รัน Migration สร้างตารางฐานข้อมูล และกด Deploy</h4>
+                <p>รันคำสั่งสร้างตารางลงฐานข้อมูล Neon ของคุณ 1 ครั้ง (รันจากเครื่องของคุณเองโดยชี้ไปที่ <code>DATABASE_URL</code> ของ Neon ได้เลย):</p>
+                <div class="code-wrap">
+                  <div class="code-bar"><span>PowerShell (Windows) — สร้างตารางลง Neon 1 ครั้ง</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                  <pre><code>$env:DATABASE_URL="ใส่_Connection_String_ของ_Neon_ที่นี่"
+node scripts/self-hosted-migrate.mjs</code></pre>
+                </div>
+                <p>จากนั้นกดปุ่ม <strong>Deploy</strong> บนหน้า Vercel รอประมาณ 1–2 นาที เมื่อขึ้นสถานะ Ready ให้คลิกเปิดหน้าเว็บของคุณ (เช่น <code>https://your-site.vercel.app</code>) ได้เลย — <strong>ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติทันที</strong> แล้วทำตาม <strong>บทที่ 3</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="ch2-update"><span class="dot"></span>วิธีอัปเดตเวอร์ชันในอนาคต (ไม่ต้องโฮสต์ใหม่ ข้อมูลไม่หาย)</h3>
+        <div class="grid-2">
+          <div class="card" style="margin:0">
+            <h4>กรณีโฮสต์บน Vercel (แนะนำแบบ Fork — กดซิงก์ใน 1 คลิก)</h4>
+            <ol style="font-size:14.5px;margin-bottom:10px">
+              <li>เปิดหน้า Private Fork Repository ของโรงเรียนบน GitHub</li>
+              <li>กดปุ่ม <strong>Sync fork</strong> → กด <strong>Update branch</strong> เพื่อดึงเวอร์ชันล่าสุดจากต้นทางทันที</li>
+              <li>Vercel จะตรวจพบการอัปเดตและสั่ง <strong>Redeploy ทับโดเมนเดิมอัตโนมัติ</strong> (ข้อมูลใน Neon, Environment Variables และรูปใน R2/S3 อยู่ครบ 100%)</li>
+              <li>หากประกาศอัปเดตระบุว่ามีตารางฐานข้อมูลใหม่ ให้รัน <code>node scripts/self-hosted-migrate.mjs</code> (ชี้ไปที่ <code>DATABASE_URL</code> ของ Neon) เพิ่มอีก 1 ครั้ง</li>
+            </ol>
+          </div>
+          <div class="card" style="margin:0">
+            <h4>กรณีโฮสต์บนเซิร์ฟเวอร์โรงเรียน (Windows / Linux)</h4>
+            <p style="font-size:14px">ฐานข้อมูล, ไฟล์ <code>.env</code> และโฟลเดอร์ <code>storage/</code> จะไม่ถูกแตะต้องหรือสูญหาย:</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>อัปเดตบนเซิร์ฟเวอร์โรงเรียน</span><button class="copy-btn" type="button">คัดลอก</button></div>
+              <pre><code>node scripts/update-self-hosted.mjs --from ./maakrop-school-dist-new
+pm2 reload maakrop</code></pre>
+            </div>
+            <p style="margin-bottom:0;font-size:13.5px;color:var(--text-2)">
+              สคริปต์จะตรวจลายเซ็น <code>release-manifest.json</code>, สำรองเวอร์ชันเก่า, คัดลอกไฟล์ใหม่ทับ และรัน Migration เฉพาะตารางที่อัปเดตใหม่ให้อัตโนมัติ
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 3: FIRST-RUN SETUP WIZARD (/setup)                          -->
+      <!-- =================================================================== -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-banner">
+          <div class="chapter-badge-box"><small>บทที่</small><strong>03</strong></div>
+          <div>
+            <h2>คู่มือการตั้งค่าครั้งแรก (Setup Wizard)</h2>
+            <p>เมื่อเปิดหน้าเว็บโรงเรียนเป็นครั้งแรก (เช่น <code>https://โดเมนโรงเรียน</code> หรือ <code>http://localhost:3000</code>) <strong>ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติทันที</strong> ทำตาม 4 ขั้นตอนบนหน้าจอก็พร้อมใช้งาน</p>
+          </div>
+        </div>
+
+        <div class="callout ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <div>
+            <strong>ใช้งานครั้งแรก vs กลับมาแก้ไขภายหลัง:</strong> ในครั้งแรกแค่เปิดหน้าเว็บหลักของโรงเรียนระบบจะเด้งเข้าหน้าตั้งค่าให้เองโดยอัตโนมัติ (ไม่ต้องพิมพ์ URL พิเศษ) แต่ <strong>หลังจากตั้งค่าเสร็จแล้ว</strong> หน้าตั้งค่าจะถูกล็อกไม่ให้บุคคลทั่วไปเข้าถึง — ผู้ดูแลระบบสามารถล็อกอินแล้วกลับมาแก้ไขคีย์บริการเสริม, หน้าแรกโรงเรียน, นโยบาย PDPA หรือเปลี่ยน License Key ได้ตลอดเวลาที่เมนู <strong>ผู้ดูแลระบบ (<code>/admin/system</code>)</strong> หรือเข้าที่ <strong><code>/setup</code></strong>
+          </div>
+        </div>
+
+        <!-- SVG 4: 4-Step Setup Flow -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 132" role="img" aria-label="แผนภาพ 4 ขั้นตอนในหน้า Setup Wizard">
+            <rect x="8" y="14" width="194" height="102" rx="12" fill="#faf9f6" stroke="#3b4fd8" stroke-width="1.5"/>
+            <rect x="22" y="28" width="58" height="20" rx="10" fill="#e7eafb"/>
+            <text x="51" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">ขั้นที่ 1</text>
+            <text x="22" y="69" font-size="13" font-weight="700" fill="#20222a">ตรวจระบบ &amp; EULA</text>
+            <text x="22" y="88" font-size="11" fill="#525563">เช็ก DB + Master Key</text>
+            <text x="22" y="104" font-size="11" fill="#525563">ยอมรับเงื่อนไข 10 ข้อ</text>
+
+            <line x1="202" y1="65" x2="222" y2="65" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <rect x="226" y="14" width="194" height="102" rx="12" fill="#faf9f6" stroke="#3b4fd8" stroke-width="1.5"/>
+            <rect x="240" y="28" width="58" height="20" rx="10" fill="#e7eafb"/>
+            <text x="269" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">ขั้นที่ 2</text>
+            <text x="240" y="69" font-size="13" font-weight="700" fill="#20222a">วาง License Key</text>
+            <text x="240" y="88" font-size="11" fill="#525563">วางรหัสที่ได้รับจากทีมงาน</text>
+            <text x="240" y="104" font-size="11" fill="#525563">ตรวจชื่อโรงเรียน &amp; สิทธิ์</text>
+
+            <line x1="420" y1="65" x2="440" y2="65" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <rect x="444" y="14" width="194" height="102" rx="12" fill="#faf9f6" stroke="#3b4fd8" stroke-width="1.5"/>
+            <rect x="458" y="28" width="58" height="20" rx="10" fill="#e7eafb"/>
+            <text x="487" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">ขั้นที่ 3</text>
+            <text x="458" y="69" font-size="13" font-weight="700" fill="#20222a">หน้าแรก &amp; บัญชี</text>
+            <text x="458" y="88" font-size="11" fill="#525563">เลือกหน้า Landing 3 แบบ</text>
+            <text x="458" y="104" font-size="11" fill="#525563">กำหนดสิทธิ์สมัครสมาชิก</text>
+
+            <line x1="638" y1="65" x2="658" y2="65" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <rect x="662" y="14" width="190" height="102" rx="12" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.5"/>
+            <rect x="676" y="28" width="58" height="20" rx="10" fill="#bfe5ce"/>
+            <text x="705" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#1d5b38">ขั้นที่ 4</text>
+            <text x="676" y="69" font-size="13" font-weight="700" fill="#1d5b38">สร้างแอดมิน &amp; เสร็จ</text>
+            <text x="676" y="88" font-size="11" fill="#2e8b57">สร้างบัญชีแอดมินคนแรก</text>
+            <text x="676" y="104" font-size="11" fill="#2e8b57">Seed โมเดล AI อัตโนมัติ</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 3: ภาพรวม 4 ขั้นตอนของ Setup Wizard (ใช้เวลาทำประมาณ 5 นาที)</div>
+        </div>
+
+        <div class="steps" id="ch3-steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>ตรวจความพร้อม (Preflight Check) และยอมรับเงื่อนไข 10 ข้อ</h4>
+              <ul>
+                <li>ระบบจะแสดงสถานะการเชื่อมต่อฐานข้อมูล PostgreSQL และกุญแจ <code>MAAKROP_MASTER_KEY</code> (ทั้งคู่ต้องขึ้นสถานะพร้อมใช้งานสีเขียว)</li>
+                <li>หากตอนติดตั้งได้ตั้ง <code>MAAKROP_SETUP_TOKEN</code> ไว้ ให้กรอก Token นั้นลงในช่องยืนยันสิทธิ์ติดตั้ง</li>
+                <li>อ่านและติ๊กยอมรับ <strong>คำชี้แจงและเงื่อนไขการใช้งานซอฟต์แวร์ 10 ข้อ</strong> (ครอบคลุมสิทธิ์ใช้งานภายในโรงเรียน, ห้ามดัดแปลง/แจกจ่ายต่อ, ความเป็นส่วนตัว Zero-DB-Access และความรับผิดชอบค่าโฮสต์/บริการเสริมของโรงเรียน)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>วาง License Key เพื่อยืนยันตัวตนโรงเรียน</h4>
+              <p>คัดลอกรหัส <strong>License Key</strong> ที่ได้รับจากทีมงาน Maakrop ทั้งหมด (เป็นข้อความต่อเนื่องโดยไม่มีช่องว่างเกินหน้า–หลัง) มาวางในช่องแล้วกดปุ่ม <strong>ตรวจสอบคีย์</strong> ระบบจะตรวจสอบสิทธิ์ใช้งานและแสดงข้อมูลโรงเรียนให้ตรวจสอบทันที:</p>
+              <ul>
+                <li><strong>ชื่อโรงเรียนและรหัสสถานศึกษา:</strong> ระบบจะสร้างชื่อโรงเรียนให้ตรงตามใบอนุญาตโดยอัตโนมัติ</li>
+                <li><strong>อายุการใช้งาน:</strong> แสดงว่าเป็นสิทธิ์ใช้งานแบบถาวร หรือแบบรายปี/รายเทอมพร้อมวันหมดอายุ</li>
+                <li><strong>ขอบเขตการใช้งาน:</strong> แสดงสิทธิ์การใช้งานของโรงเรียนตามแพ็กเกจที่ได้รับ</li>
+                <li><strong>เครดิตผู้พัฒนา:</strong> สำหรับเวอร์ชันสนับสนุนฟรี ระบบจะแสดงข้อความ <em>"สนับสนุนโดย Maakrop"</em> อย่างสุภาพไว้ที่มุมล่างของหน้าใช้งาน</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step" id="ch3-landing">
+            <div class="step-num">3</div>
+            <div>
+              <h4>ตั้งค่าหน้าแรกของโรงเรียน และนโยบายการสมัครสมาชิก</h4>
+              <p>เพื่อให้เว็บไซต์แสดงอัตลักษณ์ของโรงเรียนแทนหน้าแบรนด์เดิม คุณสามารถเลือกหน้าแรก (<code>/</code>) ได้ 3 รูปแบบ:</p>
+
+              <!-- SVG 5: 3 Landing Page Skeletons -->
+              <div class="diagram" style="margin:14px 0">
+                <svg viewBox="0 0 820 198" role="img" aria-label="ตัวอย่างโครงสร้างหน้าแรกของโรงเรียน 3 โหมด">
+                  <!-- Option 1 -->
+                  <rect x="8" y="10" width="256" height="178" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.3"/>
+                  <text x="22" y="34" font-size="12.5" font-weight="700" fill="#20222a">1. หน้าเข้าสู่ระบบทันที</text>
+                  <text x="22" y="50" font-family="monospace" font-size="10.5" fill="#7c808f">login_only</text>
+                  <rect x="66" y="62" width="140" height="112" rx="9" fill="#ffffff" stroke="#d6d2c9"/>
+                  <circle cx="136" cy="84" r="10" fill="#e7eafb"/>
+                  <rect x="86" y="102" width="100" height="13" rx="4" fill="#f1efea"/>
+                  <rect x="86" y="121" width="100" height="13" rx="4" fill="#f1efea"/>
+                  <rect x="86" y="142" width="100" height="19" rx="5" fill="#3b4fd8"/>
+                  <text x="136" y="155" text-anchor="middle" font-size="10" font-weight="600" fill="#ffffff">เข้าสู่ระบบ</text>
+
+                  <!-- Option 2 -->
+                  <rect x="282" y="10" width="256" height="178" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.6"/>
+                  <text x="296" y="34" font-size="12.5" font-weight="700" fill="#332db2">2. เทมเพลตโรงเรียน (แนะนำ)</text>
+                  <text x="296" y="50" font-family="monospace" font-size="10.5" fill="#3b4fd8">school_template</text>
+                  <rect x="296" y="60" width="228" height="22" rx="5" fill="#ffffff" stroke="#c7cff5"/>
+                  <circle cx="308" cy="71" r="5" fill="#3b4fd8"/>
+                  <rect x="466" y="65" width="50" height="12" rx="4" fill="#3b4fd8"/>
+                  <rect x="296" y="88" width="228" height="44" rx="7" fill="#ffffff" stroke="#c7cff5"/>
+                  <rect x="310" y="99" width="125" height="8" rx="3" fill="#332db2" opacity="0.8"/>
+                  <rect x="310" y="113" width="165" height="6" rx="3" fill="#7c808f" opacity="0.5"/>
+                  <rect x="296" y="139" width="110" height="36" rx="6" fill="#ffffff" stroke="#e6e3dc"/>
+                  <rect x="414" y="139" width="110" height="36" rx="6" fill="#ffffff" stroke="#e6e3dc"/>
+
+                  <!-- Option 3 -->
+                  <rect x="556" y="10" width="256" height="178" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.3"/>
+                  <text x="570" y="34" font-size="12.5" font-weight="700" fill="#20222a">3. เขียน HTML เอง</text>
+                  <text x="570" y="50" font-family="monospace" font-size="10.5" fill="#7c808f">custom_html</text>
+                  <rect x="570" y="60" width="228" height="76" rx="7" fill="#1c1f2e"/>
+                  <text x="582" y="81" font-family="monospace" font-size="10.5" fill="#93c5fd">&lt;section class="hero"&gt;</text>
+                  <text x="592" y="98" font-family="monospace" font-size="10.5" fill="#edf0f7">&lt;h1&gt;โรงเรียนของเรา&lt;/h1&gt;</text>
+                  <text x="592" y="115" font-family="monospace" font-size="10.5" fill="#86efac">&lt;a href="/login"&gt;เข้าสู่ระบบ&lt;/a&gt;</text>
+                  <text x="582" y="130" font-family="monospace" font-size="10.5" fill="#93c5fd">&lt;/section&gt;</text>
+                  <rect x="570" y="143" width="228" height="32" rx="6" fill="#edf8f1" stroke="#bfe5ce"/>
+                  <text x="684" y="163" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d5b38">คัดกรอง XSS อัตโนมัติ (ตัด script/iframe)</text>
+                </svg>
+              </div>
+
+              <h4>เลือกนโยบายการสมัครสมาชิก (แนะนำ <code>registrar_only</code>)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>โหมด</th><th>ความหมาย</th><th>เหมาะกับโรงเรียนแบบไหน</th></tr></thead>
+                  <tbody>
+                    <tr>
+                      <td><code>registrar_only</code> <span class="badge ok">แนะนำที่สุด</span></td>
+                      <td>ปิดหน้าสมัครสมาชิกเองทั้งหมด — มีเฉพาะหน้าเข้าสู่ระบบ ธุรการเป็นผู้สร้างบัญชีให้ครูและนักเรียน</td>
+                      <td>เหมาะกับโรงเรียน 95% เพราะควบคุมรายชื่อได้ตรงกับงานทะเบียน ไม่มีคนนอกแอบสมัคร</td>
+                    </tr>
+                    <tr>
+                      <td><code>invite_only</code></td>
+                      <td>สมัครได้เฉพาะผู้ที่กดลิงก์เชิญที่ธุรการส่งให้</td>
+                      <td>เหมาะกับโรงเรียนที่อยากให้ครูตั้งรหัสผ่านเองผ่านลิงก์เชิญ</td>
+                    </tr>
+                    <tr>
+                      <td><code>open</code></td>
+                      <td>เปิดให้ทุกคนสมัครบัญชีใหม่ได้ที่หน้า <code>/signup</code></td>
+                      <td>ใช้เฉพาะเมื่อติดตั้งในเครือข่ายภายในที่ปิดกั้นจากอินเทอร์เน็ตภายนอก</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>
+              <h4>สร้างบัญชีแอดมินคนแรก และภาคเรียนเริ่มต้น</h4>
+              <p>กรอกชื่อ–นามสกุล อีเมล รหัสผ่าน (อย่างน้อย 8 ตัวอักษร) และปีการศึกษา/ภาคเรียนเริ่มต้น (เช่น <code>1/2569</code>) เมื่อกดเสร็จสิ้น ระบบจะ:</p>
+              <ul>
+                <li>สร้างบัญชีผู้ดูแลระบบสูงสุด (<code>platform_admin</code>) พร้อมสิทธิ์ <strong>งานทะเบียน / ธุรการ</strong> ให้อัตโนมัติ</li>
+                <li>สร้างโรงเรียนหลักและตั้งภาคเรียนเริ่มต้นเป็นภาคเรียนปัจจุบัน</li>
+                <li>นำเข้า <strong>โมเดล AI ค่าเริ่มต้น (25 โมเดล) และเส้นทาง AI ตรวจข้อสอบ</strong> ลงฐานข้อมูลให้พร้อมใช้ทันทีที่ใส่คีย์ AI</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="ch3-reconfig"><span class="dot"></span>การกลับมาแก้ไขการตั้งค่าภายหลัง, นโยบายของโรงเรียน และความโปร่งใสข้อมูล</h3>
+        <div class="grid-3">
+          <div class="card" style="margin:0">
+            <h4>หน้า <code>/setup</code> (โหมดตั้งค่าใหม่)</h4>
+            <p style="margin-bottom:0;font-size:14px;color:var(--text-2)">
+              หลังติดตั้งเสร็จ เฉพาะบัญชี <code>platform_admin</code> ที่ล็อกอินแล้วเท่านั้นที่จะเข้า <code>/setup</code> ได้ เพื่อกลับมาใส่คีย์บริการเสริม เปลี่ยน License Key เมื่อต่ออายุ หรือปรับหน้าแรกของโรงเรียนได้ตลอดเวลา (บุคคลอื่นที่พิมพ์ <code>/setup</code> จะได้หน้า 404)
+            </p>
+          </div>
+          <div class="card" style="margin:0">
+            <h4>หน้า <code>/admin/legal</code> (นโยบาย PDPA ของโรงเรียน)</h4>
+            <p style="margin-bottom:0;font-size:14px;color:var(--text-2)">
+              หน้า <code>/legal/privacy</code>, <code>/legal/terms</code> และ <code>/legal/cookies</code> จะเริ่มจาก <strong>เทมเพลตสถานศึกษาที่เป็นกลาง</strong> (ไม่ใช่ข้อความของ Maakrop Cloud) แอดมินสามารถเข้าไปกรอกชื่อ DPO ช่องทางติดต่อ และเผยแพร่ฉบับจริงของโรงเรียนได้ที่ <code>/admin/legal</code>
+            </p>
+          </div>
+          <div class="card" style="margin:0">
+            <h4>หน้า <code>/admin/system</code> (ศูนย์ตรวจสอบระบบ)</h4>
+            <p style="margin-bottom:0;font-size:14px;color:var(--text-2)">
+              แสดงสถานะ License Key, ผลตรวจสุขภาพระบบ และ <strong>บันทึกความโปร่งใสการเชื่อมต่อภายนอก (Outbound Transparency Log)</strong> เพื่อยืนยันว่าไม่มีข้อมูลนักเรียนหรือข้อมูลโรงเรียนถูกส่งออกไปยังผู้พัฒนา
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 4: EXTERNAL SERVICE KEYS (ALL 9 INTEGRATIONS)               -->
+      <!-- =================================================================== -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-banner">
+          <div class="chapter-badge-box"><small>บทที่</small><strong>04</strong></div>
+          <div>
+            <h2>คู่มือการขอและนำคีย์บริการเสริมทั้งหมดมาใส่ (ครบทั้ง 9 บริการ)</h2>
+            <p>อธิบายละเอียดทุกบริการเสริม — เอามาจากเว็บไหน กดเมนูอะไร ต้องกรอกช่องไหนบ้างในหน้า <code>/setup</code> (หรือ <code>/admin/system</code>) และถ้ายังไม่ใส่จะมีผลต่อฟีเจอร์ใดบ้าง</p>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>ไม่จำเป็นต้องใส่ครบทุกคีย์ตั้งแต่วันแรก:</strong> แม้ยังไม่ใส่คีย์บริการเสริมใด ๆ เลย ระบบหลักของ Maakrop (จัดการนักเรียน, เช็กชื่อ, บันทึกคะแนน, ตัดเกรด, ปพ.5, ตารางสอน) ยังใช้งานได้เต็มรูปแบบ 100% คุณสามารถทยอยกลับมาเพิ่มหรือเปิด–ปิดคีย์ภายหลังได้ตลอดเวลาที่หน้า <code>/setup</code> (แท็บ <strong>คีย์และบริการเชื่อมต่อ</strong>) หรือ <code>/admin/system</code> โดยไม่ต้องแก้ไฟล์ <code>.env</code> และไม่ต้องรีสตาร์ทเซิร์ฟเวอร์
+          </div>
+        </div>
+
+        <!-- SVG: 3-Group Service Ecosystem Overview -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 228" role="img" aria-label="แผนภาพแบ่งกลุ่มบริการเสริม 3 กลุ่มในระบบ Maakrop">
+            <!-- Group A: Core -->
+            <rect x="10" y="14" width="268" height="198" rx="12" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.5"/>
+            <rect x="24" y="28" width="118" height="22" rx="11" fill="#bfe5ce"/>
+            <text x="83" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#1d5b38">กลุ่มที่ 1 · บริการพื้นฐาน</text>
+            <text x="24" y="72" font-size="13.5" font-weight="700" fill="#1d5b38">แนะนำตั้งค่าเป็นอย่างแรก</text>
+            <rect x="24" y="84" width="240" height="52" rx="8" fill="#ffffff" stroke="#bfe5ce"/>
+            <text x="36" y="104" font-size="12" font-weight="700" fill="#20222a">1. Storage (ที่เก็บไฟล์/รูปภาพ)</text>
+            <text x="36" y="122" font-size="11" fill="#525563">Local Disk / Cloudflare R2 / AWS S3 / MinIO</text>
+            <rect x="24" y="144" width="240" height="52" rx="8" fill="#ffffff" stroke="#bfe5ce"/>
+            <text x="36" y="164" font-size="12" font-weight="700" fill="#20222a">2. Email (Resend)</text>
+            <text x="36" y="182" font-size="11" fill="#525563">ส่งลิงก์ลืมรหัสผ่าน, ยืนยันอีเมล, เชิญครู</text>
+
+            <!-- Group B: AI -->
+            <rect x="296" y="14" width="268" height="198" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.5"/>
+            <rect x="310" y="28" width="128" height="22" rx="11" fill="#e7eafb"/>
+            <text x="374" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">กลุ่มที่ 2 · ผู้ช่วย AI</text>
+            <text x="310" y="72" font-size="13.5" font-weight="700" fill="#332db2">เลือกใส่เพียง 1 ค่ายหรือหลายค่าย</text>
+            <rect x="310" y="84" width="240" height="26" rx="6" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="322" y="101" font-size="11.5" font-weight="700" fill="#332db2">3. Vercel AI Gateway (1 คีย์ครบทุกค่าย)</text>
+            <rect x="310" y="116" width="240" height="24" rx="6" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="322" y="132" font-size="11.5" fill="#20222a">4. Google Gemini API (AI Studio)</text>
+            <rect x="310" y="146" width="240" height="24" rx="6" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="322" y="162" font-size="11.5" fill="#20222a">5. OpenAI API (GPT &amp; ถอดเสียง)</text>
+            <rect x="310" y="176" width="240" height="24" rx="6" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="322" y="192" font-size="11.5" fill="#20222a">6. Anthropic Claude API</text>
+
+            <!-- Group C: Optional -->
+            <rect x="582" y="14" width="268" height="198" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.5"/>
+            <rect x="596" y="28" width="126" height="22" rx="11" fill="#f1efea"/>
+            <text x="659" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#525563">กลุ่มที่ 3 · เสริมพิเศษ</text>
+            <text x="596" y="72" font-size="13.5" font-weight="700" fill="#20222a">ข้ามได้ มีระบบทดแทนในตัว</text>
+            <rect x="596" y="84" width="240" height="34" rx="7" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="608" y="105" font-size="11.5" font-weight="600" fill="#20222a">7. Google OAuth (ล็อกอินด้วย Google)</text>
+            <rect x="596" y="124" width="240" height="34" rx="7" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="608" y="145" font-size="11.5" font-weight="600" fill="#20222a">8. Ably (เกมตอบคำถามสด Realtime)</text>
+            <rect x="596" y="164" width="240" height="34" rx="7" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="608" y="185" font-size="11.5" font-weight="600" fill="#20222a">9. Mapbox (แผนที่เยี่ยมบ้านความละเอียดสูง)</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 4: ภาพรวมบริการเสริมทั้ง 9 รายการที่รองรับในหน้า /setup และ /admin/system</div>
+        </div>
+
+        <h3 id="ch4-summary"><span class="dot"></span>ตารางสรุปคีย์ทั้งหมด 9 บริการ (ดูภาพรวมก่อนลงมือทำ)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>บริการ</th>
+                <th>ชื่อคีย์ในหน้า <code>/setup</code></th>
+                <th>ตัวอย่างรูปแบบคีย์</th>
+                <th>โควตาฟรี / ค่าใช้จ่าย</th>
+                <th>ความจำเป็น</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#ch4-storage"><strong>1. Storage</strong></a><br/><span style="font-size:12px;color:var(--text-3)">Local / R2 / S3 / MinIO</span></td>
+                <td><code>AWS_ACCESS_KEY_ID</code><br/><code>AWS_SECRET_ACCESS_KEY</code><br/><span style="font-size:12px;color:var(--text-3)">+ Endpoint, Bucket, Region</span></td>
+                <td><em>ไม่ต้องใช้คีย์ถ้าเลือก Local Disk</em><br/>S3/R2 เป็นชุดตัวอักษรยาว</td>
+                <td>Local Disk ฟรี · Cloudflare R2 ฟรี 10 GB/เดือน</td>
+                <td><span class="badge ok">แนะนำมาก</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-email"><strong>2. Resend Email</strong></a><br/><span style="font-size:12px;color:var(--text-3)">ส่งอีเมลอัตโนมัติ</span></td>
+                <td><code>RESEND_API_KEY</code><br/><span style="font-size:12px;color:var(--text-3)">+ อีเมลผู้ส่ง (From)</span></td>
+                <td><code>re_xxxxxxxx...</code></td>
+                <td>ฟรี 3,000 ฉบับ/เดือน (100 ฉบับ/วัน)</td>
+                <td><span class="badge info">แนะนำ</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-ai-gateway"><strong>3. Vercel AI Gateway</strong></a><br/><span style="font-size:12px;color:var(--text-3)">AI รวมทุกค่ายในคีย์เดียว</span></td>
+                <td><code>AI_GATEWAY_API_KEY</code></td>
+                <td><code>vck_xxxxxxxx...</code></td>
+                <td>จ่ายตามการใช้งานจริง (ตั้งเพดานงบได้)</td>
+                <td><span class="badge info">แนะนำสำหรับ AI</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-ai-google"><strong>4. Google Gemini</strong></a><br/><span style="font-size:12px;color:var(--text-3)">AI จาก Google AI Studio</span></td>
+                <td><code>GOOGLE_GENERATIVE_AI_API_KEY</code></td>
+                <td><code>AIzaSyxxxxxxxx...</code></td>
+                <td>มี Free Tier ทดลองได้ / Pay-as-you-go ราคาประหยัด</td>
+                <td><span class="badge neutral">เสริม (AI)</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-ai-openai"><strong>5. OpenAI</strong></a><br/><span style="font-size:12px;color:var(--text-3)">GPT &amp; ถอดเสียงสอน</span></td>
+                <td><code>OPENAI_API_KEY</code></td>
+                <td><code>sk-proj-xxxxxxxx...</code></td>
+                <td>เติมเครดิตตามจริง (ตั้ง Monthly Limit ได้)</td>
+                <td><span class="badge neutral">เสริม (AI)</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-ai-anthropic"><strong>6. Anthropic Claude</strong></a><br/><span style="font-size:12px;color:var(--text-3)">Claude ภาษาไทยเด่น</span></td>
+                <td><code>ANTHROPIC_API_KEY</code></td>
+                <td><code>sk-ant-api03-xxxx...</code></td>
+                <td>เติมเครดิตตามจริง (ตั้ง Spend Limit ได้)</td>
+                <td><span class="badge neutral">เสริม (AI)</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-google"><strong>7. Google OAuth</strong></a><br/><span style="font-size:12px;color:var(--text-3)">ล็อกอินด้วยบัญชี Google</span></td>
+                <td><code>GOOGLE_CLIENT_ID</code><br/><code>GOOGLE_CLIENT_SECRET</code></td>
+                <td><code>...apps.googleusercontent.com</code><br/><code>GOCSPX-xxxxxxxx...</code></td>
+                <td>ฟรี 100% (ใช้กับ Google Workspace โรงเรียนได้)</td>
+                <td><span class="badge neutral">เสริม · ข้ามได้</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-ably"><strong>8. Ably Realtime</strong></a><br/><span style="font-size:12px;color:var(--text-3)">เกมตอบคำถามสด</span></td>
+                <td><code>ABLY_API_KEY</code></td>
+                <td><code>AppId.KeyId:Secret...</code></td>
+                <td>ฟรี 6,000,000 ข้อความ/เดือน</td>
+                <td><span class="badge neutral">เสริม · ข้ามได้</span></td>
+              </tr>
+              <tr>
+                <td><a href="#ch4-mapbox"><strong>9. Mapbox</strong></a><br/><span style="font-size:12px;color:var(--text-3)">แผนที่เยี่ยมบ้าน</span></td>
+                <td><code>MAPBOX_TOKEN</code></td>
+                <td><code>pk.eyJ1Ijoi...</code></td>
+                <td>ฟรี 50,000 โหลดแผนที่/เดือน (ไม่ใส่ใช้ OSM ฟรี)</td>
+                <td><span class="badge neutral">เสริม · ข้ามได้</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ch4-vault"><span class="dot"></span>หลักการเก็บคีย์อย่างปลอดภัย (AES-256-GCM) และสวิตช์เปิด–ปิดรายคีย์</h3>
+
+        <!-- SVG: Secret Vault + Toggle Component Wireframe -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 206" role="img" aria-label="แผนภาพการเข้ารหัสคีย์ด้วย AES-256-GCM และสวิตช์เปิดปิดรายคีย์">
+            <rect x="12" y="18" width="222" height="170" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.4"/>
+            <text x="28" y="42" font-size="12.5" font-weight="700" fill="#20222a">ห้องนิรภัยคีย์ของโรงเรียน</text>
+            <rect x="28" y="56" width="190" height="48" rx="8" fill="#fdf6e7" stroke="#f2d9a4"/>
+            <text x="40" y="76" font-family="monospace" font-size="10.5" font-weight="700" fill="#784c07">MAAKROP_MASTER_KEY</text>
+            <text x="40" y="94" font-size="10.5" fill="#b87914">อยู่ในไฟล์ .env (แยกจากฐานข้อมูล)</text>
+            <rect x="28" y="114" width="190" height="60" rx="8" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="40" y="135" font-size="11.5" font-weight="700" fill="#20222a">เข้ารหัส AES-256-GCM</text>
+            <text x="40" y="152" font-size="10.5" fill="#525563">ก่อนบันทึกลงตารางฐานข้อมูล</text>
+            <text x="40" y="166" font-family="monospace" font-size="10" fill="#3b4fd8">system_secret_config</text>
+
+            <line x1="234" y1="103" x2="262" y2="103" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <rect x="266" y="14" width="582" height="178" rx="12" fill="#ffffff" stroke="#3b4fd8" stroke-width="1.5"/>
+            <text x="286" y="40" font-size="13" font-weight="700" fill="#332db2">คอมโพเนนต์จัดการคีย์ใน /setup (เปิด–ปิดพักชั่วคราวได้โดยไม่ต้องลบคีย์)</text>
+
+            <!-- Active key row -->
+            <rect x="286" y="56" width="542" height="54" rx="9" fill="#faf9f6" stroke="#e6e3dc"/>
+            <circle cx="304" cy="83" r="5" fill="#50b87a"/>
+            <text x="318" y="78" font-size="12" font-weight="700" fill="#20222a">GOOGLE_GENERATIVE_AI_API_KEY</text>
+            <text x="318" y="96" font-family="monospace" font-size="10.5" fill="#525563">สถานะ: เปิดใช้งานอยู่ · คีย์ที่บันทึก: ••••••••4f9a</text>
+            <rect x="652" y="72" width="42" height="22" rx="11" fill="#50b87a"/>
+            <circle cx="683" cy="83" r="8" fill="#ffffff"/>
+            <rect x="706" y="70" width="108" height="26" rx="7" fill="#ffffff" stroke="#d6d2c9"/>
+            <text x="760" y="87" text-anchor="middle" font-size="11" font-weight="600" fill="#20222a">แก้คีย์ / บันทึก</text>
+
+            <!-- Paused key row -->
+            <rect x="286" y="122" width="542" height="54" rx="9" fill="#faf9f6" stroke="#e6e3dc"/>
+            <circle cx="304" cy="149" r="5" fill="#e5a63e"/>
+            <text x="318" y="144" font-size="12" font-weight="700" fill="#20222a">RESEND_API_KEY</text>
+            <text x="318" y="162" font-family="monospace" font-size="10.5" fill="#784c07">สถานะ: บันทึกคีย์แล้ว (ปิดชั่วคราว) · กลับมาเปิดได้ทันที</text>
+            <rect x="652" y="138" width="42" height="22" rx="11" fill="#d6d2c9"/>
+            <circle cx="663" cy="149" r="8" fill="#ffffff"/>
+            <rect x="706" y="136" width="108" height="26" rx="7" fill="#ffffff" stroke="#d6d2c9"/>
+            <text x="760" y="153" text-anchor="middle" font-size="11" font-weight="600" fill="#20222a">ทดสอบการเชื่อมต่อ</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 5: ทุกคีย์ถูกเข้ารหัสก่อนบันทึก และแอดมินสลับสวิตช์ปิดพักชั่วคราว (เช่น ปิด AI ช่วงปิดเทอม) ได้โดยไม่ต้องลบคีย์เดิม</div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4.1 STORAGE                                                       -->
+        <!-- ================================================================= -->
+        <h3 id="ch4-storage"><span class="dot"></span>4.1 พื้นที่จัดเก็บไฟล์และรูปภาพ (Storage: Local Disk / Cloudflare R2 / AWS S3 / MinIO)</h3>
+
+        <!-- SVG: Storage Local vs S3/R2 Architecture -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 190" role="img" aria-label="แผนภาพเปรียบเทียบการเก็บไฟล์แบบ Local Disk กับ Cloudflare R2 หรือ AWS S3">
+            <!-- Left: Local Disk -->
+            <rect x="12" y="14" width="398" height="162" rx="12" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.4"/>
+            <text x="28" y="38" font-size="13" font-weight="700" fill="#1d5b38">แบบที่ 1: Local Disk Storage (เฉพาะเซิร์ฟเวอร์โรงเรียน)</text>
+            <rect x="28" y="54" width="150" height="58" rx="8" fill="#ffffff" stroke="#bfe5ce"/>
+            <text x="103" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20222a">Maakrop Server</text>
+            <text x="103" y="97" text-anchor="middle" font-size="10.5" fill="#525563">node server.js</text>
+            <line x1="178" y1="83" x2="218" y2="83" stroke="#2e8b57" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <rect x="222" y="54" width="172" height="58" rx="8" fill="#ffffff" stroke="#bfe5ce"/>
+            <text x="308" y="79" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1d5b38">./storage/</text>
+            <text x="308" y="97" text-anchor="middle" font-size="10.5" fill="#525563">โฟลเดอร์บนดิสก์เครื่องโรงเรียน</text>
+            <text x="28" y="138" font-size="11.5" fill="#1d5b38">• ฟรี 100% ไม่ต้องสมัครเว็บนอก ไม่ต้องใส่คีย์ใด ๆ</text>
+            <text x="28" y="158" font-size="11.5" fill="#784c07">• ห้ามใช้บน Vercel (เพราะ Vercel ไม่มีฮาร์ดดิสก์ถาวร)</text>
+
+            <!-- Right: S3 / R2 -->
+            <rect x="428" y="14" width="420" height="162" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.4"/>
+            <text x="444" y="38" font-size="13" font-weight="700" fill="#332db2">แบบที่ 2: Cloudflare R2 / AWS S3 / MinIO (แนะนำสำหรับ Vercel)</text>
+            <rect x="444" y="54" width="118" height="58" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="503" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#20222a">เบราว์เซอร์ครู</text>
+            <text x="503" y="96" text-anchor="middle" font-size="10" fill="#525563">อัปโหลด PUT</text>
+            <line x1="562" y1="83" x2="594" y2="83" stroke="#3b4fd8" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <rect x="598" y="54" width="106" height="58" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="651" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">Presigned</text>
+            <text x="651" y="96" text-anchor="middle" font-size="10" fill="#525563">ลิงก์อายุสั้น</text>
+            <line x1="704" y1="83" x2="736" y2="83" stroke="#3b4fd8" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <rect x="740" y="54" width="94" height="58" rx="8" fill="#ffffff" stroke="#3b4fd8"/>
+            <text x="787" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#332db2">Private</text>
+            <text x="787" y="96" text-anchor="middle" font-size="10" fill="#525563">R2 / S3 Bucket</text>
+            <text x="444" y="138" font-size="11.5" fill="#332db2">• ตั้ง Bucket เป็น Private ได้เลย (ปลอดภัย ไม่รั่วสู่สาธารณะ)</text>
+            <text x="444" y="158" font-size="11.5" fill="#525563">• ต้องตั้ง CORS Policy บน Bucket ให้รับ PUT จากโดเมนโรงเรียน</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 6: เลือก Local Disk ถ้าโฮสต์บนเครื่องโรงเรียน หรือเลือก Cloudflare R2 (ฟรี 10 GB/เดือน) ถ้าโฮสต์บน Vercel</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-head">
+            <div class="service-title">
+              <span class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+              วิธีตั้งค่า Storage ทีละขั้นตอน
+            </div>
+            <span class="badge ok">สำคัญสำหรับรูปและไฟล์</span>
+          </div>
+
+          <p><strong>กรณีที่ A — โฮสต์บนเซิร์ฟเวอร์โรงเรียน (Windows / Linux) ที่ต้องการวิธีง่ายที่สุด:</strong></p>
+          <ol>
+            <li>เข้าหน้า <code>/setup</code> → แท็บ <strong>คีย์และบริการเชื่อมต่อ</strong> → การ์ด <strong>พื้นที่จัดเก็บไฟล์และรูปภาพ (Storage)</strong></li>
+            <li>เลือกตัวเลือก <strong>เก็บในเครื่องเซิร์ฟเวอร์โรงเรียน (Local Disk — ไม่ต้องสมัคร S3)</strong></li>
+            <li>กดปุ่ม <strong>บันทึกคีย์</strong> แล้วกด <strong>ทดสอบการเชื่อมต่อ</strong> — เสร็จทันที! ไฟล์ทั้งหมดจะเก็บไว้ในโฟลเดอร์ <code>./storage/</code> บนเครื่องโรงเรียน (อย่าลืมสำรองโฟลเดอร์นี้พร้อมฐานข้อมูล)</li>
+          </ol>
+
+          <p style="margin-top:18px"><strong>กรณีที่ B — ใช้ Cloudflare R2 (ฟรี 10 GB/เดือน · แนะนำสำหรับ Vercel หรือโรงเรียนที่อยากเก็บรูปบนคลาวด์):</strong></p>
+          <p>
+            <a class="ext-link" href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer">
+              1) เปิด Cloudflare Dashboard
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="ext-link" href="https://developers.cloudflare.com/r2/api/s3/tokens/" target="_blank" rel="noopener noreferrer">
+              คู่มือสร้าง R2 API Token อย่างเป็นทางการ
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="ext-link" href="https://s3.console.aws.amazon.com" target="_blank" rel="noopener noreferrer">
+              หรือเปิด AWS S3 Console
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </p>
+          <ol>
+            <li>สมัคร/ล็อกอิน Cloudflare → เมนูด้านซ้ายเลือก <strong>R2 Object Storage</strong> → กด <strong>Create bucket</strong> → ตั้งชื่อ (ตัวพิมพ์เล็กทั้งหมด เช่น <code>school-maakrop-files</code>) → เลือก Location เป็น <strong>Asia-Pacific (APAC)</strong> → กดสร้าง</li>
+            <li>กลับหน้าภาพรวม R2 → กดลิงก์ <strong>Manage R2 API Tokens</strong> (มุมขวาบน) → กด <strong>Create API Token</strong></li>
+            <li>ตั้งชื่อ Token (เช่น <code>maakrop-app</code>) → ช่อง <strong>Permissions</strong> เลือก <strong>Object Read &amp; Write</strong> → ช่อง <strong>Specify bucket(s)</strong> เลือกเฉพาะ Bucket ที่สร้างในข้อ 1 → กด <strong>Create API Token</strong></li>
+            <li><strong>คัดลอกเก็บไว้ทันที</strong> (หน้านี้แสดงครั้งเดียว): จะได้ 3 ค่าคือ <code>Access Key ID</code>, <code>Secret Access Key</code> และ <code>Endpoint URL for S3 clients</code> (เช่น <code>https://a1b2c3d4.r2.cloudflarestorage.com</code>)</li>
+            <li><strong>ตั้งค่า CORS บน Bucket (สำคัญมาก ไม่งั้นอัปโหลดรูปจะ Error):</strong> คลิกเข้า Bucket ที่สร้างไว้ → แท็บ <strong>Settings</strong> → หัวข้อ <strong>CORS Policy</strong> → กด <strong>Add CORS policy</strong> แล้ววาง JSON ด้านล่าง (เปลี่ยนโดเมนเป็นโดเมนจริงของโรงเรียน):</li>
+          </ol>
+
+          <div class="code-wrap">
+            <div class="code-bar"><span>ตัวอย่าง CORS Policy JSON สำหรับวางใน Cloudflare R2 / AWS S3 Bucket Settings</span><button class="copy-btn" type="button">คัดลอก</button></div>
+            <pre><code>[
+  {
+    "AllowedOrigins": [
+      "https://maakrop.school.ac.th",
+      "http://localhost:3000"
+    ],
+    "AllowedMethods": ["GET", "PUT", "HEAD"],
+    "AllowedHeaders": ["content-type", "x-amz-server-side-encryption"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3600
+  }
+]</code></pre>
+          </div>
+
+          <p style="margin-top:18px"><strong>กรณีที่ C — ใช้ AWS S3 (ตัวเลือกเดียวกับที่ระบบ Maakrop Cloud ใช้งานจริง — เสถียรระดับองค์กร):</strong></p>
+          <p>
+            <a class="ext-link" href="https://s3.console.aws.amazon.com/s3/bucket/create" target="_blank" rel="noopener noreferrer">
+              1) เปิดหน้าสร้าง Bucket ใน AWS S3 Console
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="ext-link" href="https://us-east-1.console.aws.amazon.com/iam/home#/users" target="_blank" rel="noopener noreferrer">
+              2) เปิดหน้าสร้าง IAM User (รับ Access Key)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </p>
+          <ol>
+            <li>ใน AWS S3 Console กด <strong>Create bucket</strong> → เลือก AWS Region เป็น <strong>Asia Pacific (Singapore) <code>ap-southeast-1</code></strong> (ใกล้ประเทศไทยที่สุด) → ตั้งชื่อ Bucket (เช่น <code>school-maakrop-files</code>)</li>
+            <li>คงการติ๊กถูก <strong>Block all public access</strong> ไว้ทั้งหมด (ปลอดภัยที่สุด เพราะ Maakrop เรียกดูไฟล์ผ่าน Presigned URL อายุสั้นและเข้ารหัสไฟล์ <code>AES256</code> อัตโนมัติ) → กด <strong>Create bucket</strong></li>
+            <li>คลิกเข้า Bucket ที่สร้าง → แท็บ <strong>Permissions</strong> → เลื่อนลงหัวข้อ <strong>Cross-origin resource sharing (CORS)</strong> → กด <strong>Edit</strong> แล้ววาง CORS JSON ด้านบน (เปลี่ยนโดเมนเป็นโดเมนโรงเรียน) แล้วกด Save</li>
+            <li>ไปที่ <strong>AWS IAM → Users → Create user</strong> (ตั้งชื่อเช่น <code>maakrop-s3-user</code>) → แนบสิทธิ์การเข้าถึง S3 สำหรับ Bucket นี้ (เช่น <code>s3:GetObject</code>, <code>s3:PutObject</code>, <code>s3:DeleteObject</code>, <code>s3:ListBucket</code>)</li>
+            <li>คลิกเข้า User ที่สร้าง → แท็บ <strong>Security credentials</strong> → หัวข้อ <strong>Access keys</strong> กด <strong>Create access key</strong> → เลือก <em>Application running outside AWS</em> → คัดลอก <strong>Access key</strong> และ <strong>Secret access key</strong> มาวางในหน้า <code>/setup</code> (ปล่อยช่อง <code>Endpoint URL</code> ว่างไว้ และตั้ง <code>Region = ap-southeast-1</code>)</li>
+          </ol>
+
+          <h4>ตารางเทียบค่าที่ต้องกรอกในหน้า <code>/setup</code> (เลือกไดรเวอร์: Cloudflare R2 / AWS S3 / MinIO)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ชื่อช่องในหน้า <code>/setup</code></th>
+                  <th>Cloudflare R2 (ฟรี 10 GB)</th>
+                  <th>AWS S3 (มาตรฐานเดียวกับ Maakrop Cloud)</th>
+                  <th>MinIO (โฮสต์ในโรงเรียน)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Endpoint URL</strong></td>
+                  <td><code>https://&lt;account-id&gt;.r2.cloudflarestorage.com</code><br/><span style="font-size:12px;color:var(--text-3)">ห้ามใส่ชื่อ Bucket ต่อท้าย URL</span></td>
+                  <td><em>เว้นว่างไว้</em> (ระบบใช้ AWS endpoint ตาม Region เอง)</td>
+                  <td><code>https://minio.school.ac.th</code></td>
+                </tr>
+                <tr>
+                  <td><strong>ชื่อ Bucket</strong></td>
+                  <td><code>school-maakrop-files</code></td>
+                  <td><code>school-maakrop-files</code></td>
+                  <td><code>maakrop</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Region</strong></td>
+                  <td><code>auto</code></td>
+                  <td><code>ap-southeast-1</code> (สิงคโปร์)</td>
+                  <td><code>us-east-1</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Public Base URL</strong></td>
+                  <td><em>เว้นว่างได้</em> (ระบบใช้ลิงก์ปลอดภัย Presigned URL เอง)</td>
+                  <td><em>เว้นว่างได้</em></td>
+                  <td><em>เว้นว่างได้</em></td>
+                </tr>
+                <tr>
+                  <td><code>AWS_ACCESS_KEY_ID</code></td>
+                  <td>Access Key ID จาก R2 Token</td>
+                  <td>Access Key ID ของ IAM User</td>
+                  <td>Access Key ของ MinIO</td>
+                </tr>
+                <tr>
+                  <td><code>AWS_SECRET_ACCESS_KEY</code></td>
+                  <td>Secret Access Key จาก R2 Token</td>
+                  <td>Secret Access Key ของ IAM User</td>
+                  <td>Secret Key ของ MinIO</td>
+                </tr>
+                <tr>
+                  <td><strong>ใช้ Path-Style URL</strong></td>
+                  <td>ปิดไว้ (หรือเปิดก็ได้)</td>
+                  <td><strong>ปิดไว้</strong></td>
+                  <td><strong>ต้องเปิด (ON)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:14px;color:var(--text-2)">เมื่อกรอกครบแล้ว กดปุ่ม <strong>บันทึกคีย์</strong> จากนั้นกดปุ่ม <strong>ทดสอบการเชื่อมต่อ</strong> — ระบบจะลองอัปโหลด อ่าน และลบไฟล์ทดสอบขนาดเล็กเพื่อยืนยันว่าพร้อมใช้งานจริง</p>
+
+          <div class="service-impact">
+            <strong>หากไม่ได้เปิดใช้ Storage:</strong> จะไม่สามารถอัปโหลดรูปประจำตัวนักเรียน, โลโก้โรงเรียน, ไฟล์แนบการบ้าน (Classwork), คลังสื่อครู (Portfolio/Drive), พื้นหลังบัตรนักเรียน และรูปในประกาศโรงเรียนได้ (แต่ระบบเช็กชื่อ, คะแนน, ตัดเกรด และ ปพ.5 ยังใช้งานได้ปกติ)
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4.2 EMAIL (RESEND)                                                -->
+        <!-- ================================================================= -->
+        <h3 id="ch4-email"><span class="dot"></span>4.2 ระบบส่งอีเมลอัตโนมัติ (Resend + ยืนยันโดเมนโรงเรียน)</h3>
+
+        <div class="service-card">
+          <div class="service-head">
+            <div class="service-title">
+              <span class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              วิธีสมัครและเชื่อมต่อ Resend (ส่งฟรี 3,000 ฉบับ/เดือน)
+            </div>
+            <span class="badge info">แนะนำสำหรับลืมรหัสผ่าน &amp; เชิญครู</span>
+          </div>
+
+          <p>
+            <a class="ext-link" href="https://resend.com/signup" target="_blank" rel="noopener noreferrer">
+              1) สมัครบัญชี Resend ฟรี
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="ext-link" href="https://resend.com/domains" target="_blank" rel="noopener noreferrer">
+              2) หน้ายืนยันโดเมน (Domains)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="ext-link" href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer">
+              3) หน้าสร้าง API Key
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </p>
+
+          <ol>
+            <li><strong>ยืนยันโดเมนโรงเรียน (สำคัญ):</strong> ในเว็บ Resend เข้าเมนู <strong>Domains</strong> → กด <strong>Add Domain</strong> → กรอกโดเมนโรงเรียน เช่น <code>mail.school.ac.th</code> หรือ <code>school.ac.th</code> → เลือก Region เป็น <strong>Tokyo (ap-northeast-1)</strong></li>
+            <li>Resend จะให้รายการ DNS Record (ประเภท <code>TXT</code> และ <code>MX</code> สำหรับ DKIM/SPF) ให้นำค่าเหล่านั้นไปเพิ่มในหน้าจัดการ DNS ของโรงเรียน (เช่น Cloudflare DNS หรือผู้ดูแลโดเมน `.ac.th`) จากนั้นกลับมากด <strong>Verify DNS Records</strong> จนขึ้นสีเขียว <strong>Verified</strong></li>
+            <li><strong>สร้าง API Key:</strong> เข้าเมนู <strong>API Keys</strong> → กด <strong>Create API Key</strong> → ตั้งชื่อ (เช่น <code>maakrop-school</code>) → เลือก Permission เป็น <strong>Sending access</strong> → เลือก Domain ที่ยืนยันแล้ว → กด Add แล้วคัดลอกคีย์ที่ขึ้นต้นด้วย <code>re_...</code> เก็บไว้ทันที</li>
+            <li>นำค่ามาวางในหน้า <code>/setup</code> การ์ด <strong>ระบบส่งอีเมลอัตโนมัติ (Resend)</strong> ตามตารางด้านล่าง แล้วกด <strong>บันทึกคีย์</strong> และกด <strong>ทดสอบการเชื่อมต่อ</strong>:</li>
+          </ol>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ชื่อช่องในหน้า <code>/setup</code></th><th>ค่าที่ต้องกรอก</th><th>ตัวอย่าง</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><code>RESEND_API_KEY</code></td>
+                  <td>API Key จาก Resend (ขึ้นต้นด้วย <code>re_</code>)</td>
+                  <td><code>re_AbCdEf1234567890...</code></td>
+                </tr>
+                <tr>
+                  <td><strong>อีเมลผู้ส่งระบบ</strong></td>
+                  <td>อีเมลภายใต้โดเมนที่ยืนยัน Verified แล้ว (ใส่ชื่อผู้ส่งนำหน้าได้)</td>
+                  <td><code>noreply@school.ac.th</code></td>
+                </tr>
+                <tr>
+                  <td><strong>อีเมลฝ่ายช่วยเหลือ (ไม่บังคับ)</strong></td>
+                  <td>อีเมลสำหรับตอบกลับ/รับการติดต่อจากครูและนักเรียน</td>
+                  <td><code>support@school.ac.th</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout warn" style="margin:12px 0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <strong>ข้อควรระวังของ Resend:</strong> หากยังไม่ยืนยันโดเมนโรงเรียน (ใช้ <code>onboarding@resend.dev</code>) Resend จะอนุญาตให้ส่งอีเมลไปหาเฉพาะอีเมลเจ้าของบัญชี Resend เท่านั้น ไม่สามารถส่งให้ครูคนอื่นได้ ดังนั้นใช้งานจริงต้องยืนยันโดเมนโรงเรียนให้ขึ้น Verified ก่อนเสมอครับ
+            </div>
+          </div>
+
+          <div class="service-impact">
+            <strong>หากไม่ได้เปิดใช้ Email:</strong> ครูจะกด "ลืมรหัสผ่าน" ให้ส่งลิงก์ทางอีเมลเองไม่ได้ และระบบจะไม่ส่งอีเมลยืนยันตัวตน/เชิญครูอัตโนมัติ แต่ธุรการยังสามารถสร้างบัญชี รีเซ็ตรหัสผ่านให้ครู/นักเรียนเองจากหน้า <code>/school/accounts</code> และคัดลอกลิงก์เชิญส่งทาง LINE ได้ตามปกติ
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4.3 AI PROVIDERS (4 PROVIDERS + COST CONTROL)                     -->
+        <!-- ================================================================= -->
+        <h3 id="ch4-ai"><span class="dot"></span>4.3 บริการผู้ช่วย AI ทั้ง 4 ค่าย และการคุมงบใน <code>/admin/ai</code></h3>
+
+        <!-- SVG: AI Gateway vs Direct Keys -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 184" role="img" aria-label="แผนภาพเปรียบเทียบการใส่คีย์ Vercel AI Gateway 1 คีย์กับการใส่คีย์ตรงรายค่าย">
+            <!-- Left: Gateway -->
+            <rect x="12" y="14" width="402" height="156" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.6"/>
+            <rect x="26" y="26" width="128" height="20" rx="10" fill="#3b4fd8"/>
+            <text x="90" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">ทางเลือกที่ 1 · แนะนำที่สุด</text>
+            <text x="26" y="68" font-size="13.5" font-weight="700" fill="#332db2">ใส่คีย์ Vercel AI Gateway คีย์เดียว</text>
+            <rect x="26" y="80" width="176" height="44" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="114" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#332db2">AI_GATEWAY_API_KEY</text>
+            <text x="114" y="116" text-anchor="middle" font-size="10" fill="#525563">จัดการบิลและงบที่เดียว</text>
+            <line x1="202" y1="102" x2="228" y2="102" stroke="#3b4fd8" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <rect x="232" y="80" width="166" height="44" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="315" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#20222a">ครบทั้ง 25 โมเดลค่าเริ่มต้น</text>
+            <text x="315" y="115" text-anchor="middle" font-size="10" fill="#525563">Gemini + GPT + Claude</text>
+            <text x="26" y="150" font-size="11.5" fill="#332db2">เหมาะกับโรงเรียนที่อยากเริ่มใช้ทันทีทั้งแชต AI และตรวจข้อสอบอัตนัย</text>
+
+            <!-- Right: Direct Provider -->
+            <rect x="434" y="14" width="414" height="156" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.4"/>
+            <rect x="448" y="26" width="114" height="20" rx="10" fill="#f1efea"/>
+            <text x="505" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#525563">ทางเลือกที่ 2 · รายค่าย</text>
+            <text x="448" y="68" font-size="13.5" font-weight="700" fill="#20222a">ใส่คีย์ตรงของค่ายที่โรงเรียนต้องการ</text>
+            <rect x="448" y="80" width="122" height="44" rx="8" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="509" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#20222a">Google Gemini</text>
+            <text x="509" y="115" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#525563">AIza...</text>
+            <rect x="578" y="80" width="122" height="44" rx="8" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="639" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#20222a">OpenAI</text>
+            <text x="639" y="115" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#525563">sk-...</text>
+            <rect x="708" y="80" width="126" height="44" rx="8" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="771" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#20222a">Claude</text>
+            <text x="771" y="115" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#525563">sk-ant-...</text>
+            <text x="448" y="150" font-size="11.5" fill="#525563">หลังใส่คีย์ ให้ตั้งโมเดลที่ /admin/ai/models ให้ตรงกับค่ายที่เปิดไว้</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 7: เลือกเชื่อมต่อ AI ผ่าน Vercel AI Gateway คีย์เดียว หรือใส่คีย์ตรงรายค่าย (ใส่พร้อมกันหลายค่ายแล้วสลับเปิด–ปิดได้)</div>
+        </div>
+
+        <div class="grid-2">
+          <!-- AI 1: Vercel AI Gateway -->
+          <div class="service-card" id="ch4-ai-gateway" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">3. Vercel AI Gateway (แนะนำ)</div>
+              <span class="badge ok">1 คีย์ครบทุกค่าย</span>
+            </div>
+            <p>
+              <a class="ext-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">
+                เปิด Vercel Dashboard → AI Gateway
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>ล็อกอิน Vercel Dashboard → เลือกเมนู <strong>AI Gateway</strong></li>
+              <li>เข้าแท็บ <strong>API Keys</strong> → กด <strong>Create Key</strong> ตั้งชื่อเช่น <code>maakrop-school</code></li>
+              <li>(แนะนำ) ตั้งวงเงินสูงสุดต่อเดือนในหน้า <strong>Settings / Spend Management</strong></li>
+              <li>คัดลอกคีย์มาวางในช่อง <code>AI_GATEWAY_API_KEY</code> บนหน้า <code>/setup</code> แล้วกดบันทึก</li>
+            </ol>
+            <div class="service-impact" style="font-size:13px"><strong>ใช้ได้ทันที:</strong> เรียกใช้ได้ครบทั้ง 25 โมเดลแชตและเส้นทาง AI ตรวจข้อสอบอัตนัยที่ระบบตั้งค่าเริ่มต้นไว้ให้</div>
+          </div>
+
+          <!-- AI 2: Google Gemini -->
+          <div class="service-card" id="ch4-ai-google" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">4. Google Gemini API</div>
+              <span class="badge info">ประหยัด · ทดลองฟรีได้</span>
+            </div>
+            <p>
+              <a class="ext-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">
+                เปิด Google AI Studio (API Keys)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>เข้า Google AI Studio ด้วยบัญชี Google ของโรงเรียน</li>
+              <li>กดปุ่ม <strong>Create API key</strong> → เลือกหรือสร้าง Google Cloud Project ใหม่</li>
+              <li>คัดลอกคีย์ที่ขึ้นต้นด้วย <code>AIza...</code></li>
+              <li>วางในช่อง <code>GOOGLE_GENERATIVE_AI_API_KEY</code> บนหน้า <code>/setup</code> แล้วกดบันทึก</li>
+            </ol>
+            <div class="service-impact" style="font-size:13px"><strong>หมายเหตุ:</strong> เหมาะสำหรับโรงเรียนที่อยากเริ่มทดลองด้วย Free Tier หรือผูก Billing ของ Google Cloud เพื่อใช้รุ่น Gemini Flash ราคาประหยัด</div>
+          </div>
+
+          <!-- AI 3: OpenAI -->
+          <div class="service-card" id="ch4-ai-openai" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">5. OpenAI API (GPT &amp; ถอดเสียง)</div>
+              <span class="badge neutral">ค่าย GPT</span>
+            </div>
+            <p>
+              <a class="ext-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">
+                เปิด OpenAI API Keys
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>ล็อกอิน OpenAI Platform → เติมเครดิตเบื้องต้นที่เมนู <strong>Settings → Billing</strong></li>
+              <li>ไปที่ <strong>Settings → Limits</strong> ตั้ง <strong>Monthly Budget Limit</strong> เพื่อคุมงบโรงเรียน</li>
+              <li>เข้าเมนู <strong>API keys</strong> → กด <strong>Create new secret key</strong> (ได้รหัสขึ้นต้น <code>sk-...</code>)</li>
+              <li>วางในช่อง <code>OPENAI_API_KEY</code> บนหน้า <code>/setup</code> แล้วกดบันทึก</li>
+            </ol>
+            <div class="service-impact" style="font-size:13px"><strong>ถ้าไม่ใส่:</strong> โมเดลตระกูล GPT และระบบถอดเสียงบันทึกการสอนของ OpenAI จะไม่ทำงาน (ใช้ค่ายอื่นแทนได้)</div>
+          </div>
+
+          <!-- AI 4: Anthropic Claude -->
+          <div class="service-card" id="ch4-ai-anthropic" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">6. Anthropic Claude API</div>
+              <span class="badge neutral">ค่าย Claude</span>
+            </div>
+            <p>
+              <a class="ext-link" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">
+                เปิด Anthropic Console (API Keys)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>สมัครและเติมเครดิตที่เมนู <strong>Plans &amp; Billing</strong> พร้อมตั้ง Spend Limit</li>
+              <li>เข้าเมนู <strong>API Keys</strong> → กด <strong>Create Key</strong> ตั้งชื่อเช่น <code>maakrop-school</code></li>
+              <li>คัดลอกคีย์ที่ขึ้นต้นด้วย <code>sk-ant-...</code> (แสดงครั้งเดียว)</li>
+              <li>วางในช่อง <code>ANTHROPIC_API_KEY</code> บนหน้า <code>/setup</code> แล้วกดบันทึก</li>
+            </ol>
+            <div class="service-impact" style="font-size:13px"><strong>ถ้าไม่ใส่:</strong> โมเดลตระกูล Claude จะไม่ทำงาน (ใช้ Gemini หรือ GPT แทนได้)</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4>หลังใส่คีย์ AI แล้ว: การเลือกโมเดลและการคุมงบรายบัญชีที่ <code>/admin/ai</code></h4>
+          <p>ทุกบัญชีในเวอร์ชัน Self-Hosted ใช้งาน AI ได้ไม่จำกัดตามกำลังคีย์ของโรงเรียน แต่แอดมินระบบควบคุมค่าใช้จ่ายและปรับรุ่นโมเดลได้ตลอดเวลาในเมนู <strong><code>/admin/ai</code></strong>:</p>
+          <div class="grid-2" style="margin:10px 0 0">
+            <div class="well" style="margin:0">
+              <strong><code>/admin/ai/accounts</code> — ตั้งเพดานรายวัน / บล็อกรายบัญชี</strong><br/>
+              <span style="font-size:13.5px;color:var(--text-2)">ดูอันดับบัญชีที่ใช้ AI หนักสุด และกำหนดเพดานเครดิตรายวันเฉพาะบัญชี หรือปิดสิทธิ์ AI เฉพาะรายได้ทันทีเพื่อกันค่า API บานปลาย</span>
+            </div>
+            <div class="well" style="margin:0">
+              <strong><code>/admin/ai/models</code> &amp; <code>/admin/ai/exam-routes</code></strong><br/>
+              <span style="font-size:13.5px;color:var(--text-2)">เปิด–ปิดโมเดลให้ตรงกับค่ายที่คุณใส่คีย์ไว้ (สำคัญมากหากใส่เฉพาะ Gemini โดยไม่ใช้ AI Gateway), เลือกโมเดลตรวจข้อสอบอัตนัย และกดปิด AI ทั้งระบบฉุกเฉิน (Kill Switch) ได้ที่ <code>/admin/ai/settings</code></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4.4 GOOGLE OAUTH                                                  -->
+        <!-- ================================================================= -->
+        <h3 id="ch4-google"><span class="dot"></span>4.4 เข้าสู่ระบบด้วยบัญชี Google (Google OAuth / Google Workspace โรงเรียน)</h3>
+
+        <!-- SVG: Google OAuth Handshake Diagram -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 162" role="img" aria-label="แผนภาพการตั้งค่า Google OAuth ระหว่าง Maakrop และ Google Cloud Console">
+            <rect x="12" y="16" width="234" height="130" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.5"/>
+            <text x="28" y="42" font-size="13" font-weight="700" fill="#332db2">1. เว็บ Maakrop โรงเรียน</text>
+            <text x="28" y="64" font-size="11.5" fill="#525563">หน้า /setup จะสร้างลิงก์นี้ให้คัดลอก:</text>
+            <rect x="28" y="76" width="202" height="54" rx="7" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="38" y="96" font-family="monospace" font-size="10" font-weight="700" fill="#332db2">Redirect URI:</text>
+            <text x="38" y="114" font-family="monospace" font-size="9.5" fill="#20222a">https://โดเมน/api/auth/</text>
+            <text x="38" y="126" font-family="monospace" font-size="9.5" fill="#20222a">callback/google</text>
+
+            <line x1="246" y1="70" x2="298" y2="70" stroke="#3b4fd8" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <text x="272" y="62" text-anchor="middle" font-size="10" font-weight="600" fill="#3b4fd8">วางใน</text>
+
+            <rect x="302" y="16" width="256" height="130" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.5"/>
+            <text x="318" y="42" font-size="13" font-weight="700" fill="#20222a">2. Google Cloud Console</text>
+            <text x="318" y="62" font-size="11" fill="#525563">APIs &amp; Services → Credentials</text>
+            <rect x="318" y="74" width="224" height="58" rx="7" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="330" y="94" font-size="11" font-weight="700" fill="#20222a">OAuth 2.0 Client ID (Web App)</text>
+            <text x="330" y="111" font-size="10.5" fill="#525563">• วาง Origin = https://โดเมน</text>
+            <text x="330" y="125" font-size="10.5" fill="#525563">• วาง Redirect URI จากขั้น 1</text>
+
+            <line x1="558" y1="81" x2="610" y2="81" stroke="#2e8b57" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <text x="584" y="73" text-anchor="middle" font-size="10" font-weight="600" fill="#2e8b57">นำ 2 ค่า</text>
+
+            <rect x="614" y="16" width="234" height="130" rx="12" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.5"/>
+            <text x="630" y="42" font-size="13" font-weight="700" fill="#1d5b38">3. วางกลับใน /setup</text>
+            <rect x="630" y="56" width="202" height="34" rx="7" fill="#ffffff" stroke="#bfe5ce"/>
+            <text x="640" y="77" font-family="monospace" font-size="10.5" font-weight="700" fill="#1d5b38">GOOGLE_CLIENT_ID</text>
+            <rect x="630" y="98" width="202" height="34" rx="7" fill="#ffffff" stroke="#bfe5ce"/>
+            <text x="640" y="119" font-family="monospace" font-size="10.5" font-weight="700" fill="#1d5b38">GOOGLE_CLIENT_SECRET</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 8: จุดที่คนมักตั้งผิดคือ Redirect URI — ต้องตรงตัวอักษรทุกตัว (ใช้ปุ่ม "คัดลอกค่านี้" ในหน้า /setup จะแม่นยำ 100%)</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-head">
+            <div class="service-title">
+              <span class="service-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span>
+              7. วิธีสร้าง Google OAuth Client ID ทีละคลิก (ฟรี 100%)
+            </div>
+            <span class="badge neutral">เสริม · ข้ามได้</span>
+          </div>
+          <p>
+            <a class="ext-link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">
+              เปิด Google Cloud Console (Credentials)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+            <a class="ext-link" href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener noreferrer">
+              เปิดหน้าตั้งค่า Google Auth Platform (Consent Screen)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </p>
+          <ol>
+            <li>ล็อกอิน Google Cloud Console → กดเลือกโปรเจกต์ด้านบนซ้ายแล้วกด <strong>New Project</strong> (ตั้งชื่อเช่น <code>Maakrop School</code>)</li>
+            <li>ไปที่เมนู <strong>APIs &amp; Services → OAuth consent screen</strong> (หรือ <strong>Google Auth Platform → Branding / Audience</strong>):
+              <ul>
+                <li>กรอก <strong>App name</strong> เป็นชื่อโรงเรียน และ <strong>User support email</strong> เป็นอีเมลแอดมินโรงเรียน</li>
+                <li>ช่อง <strong>Audience / User Type</strong>: เลือก <strong>Internal</strong> (หากต้องการให้เข้าได้เฉพาะอีเมล <code>@school.ac.th</code> ใน Google Workspace ของโรงเรียน) หรือเลือก <strong>External</strong> (หากให้ใช้ <code>@gmail.com</code> ทั่วไปได้ด้วย — อย่าลืมกดปุ่ม <strong>Publish App</strong> เพื่อให้ออกโหมดทดสอบ)</li>
+              </ul>
+            </li>
+            <li>ไปที่เมนู <strong>APIs &amp; Services → Credentials</strong> → กดปุ่ม <strong>+ Create Credentials</strong> → เลือก <strong>OAuth client ID</strong></li>
+            <li>ช่อง <strong>Application type</strong> เลือก <strong>Web application</strong> → ตั้งชื่อเช่น <code>Maakrop Web</code></li>
+            <li>ช่อง <strong>Authorized JavaScript origins</strong> กด Add URI แล้วใส่ URL เว็บโรงเรียน (ไม่มีเครื่องหมาย <code>/</code> ท้าย) เช่น <code>https://maakrop.school.ac.th</code></li>
+            <li>ช่อง <strong>Authorized redirect URIs</strong> กด Add URI แล้ววางค่าที่คัดลอกจากหน้า <code>/setup</code> คือ:<br/><code>https://maakrop.school.ac.th/api/auth/callback/google</code></li>
+            <li>กดปุ่ม <strong>Create</strong> → คัดลอก <strong>Client ID</strong> (ลงท้าย <code>.apps.googleusercontent.com</code>) และ <strong>Client Secret</strong> (ขึ้นต้น <code>GOCSPX-...</code>) มาวางในช่อง <code>GOOGLE_CLIENT_ID</code> และ <code>GOOGLE_CLIENT_SECRET</code> บนหน้า <code>/setup</code> แล้วกด <strong>บันทึกคีย์</strong></li>
+          </ol>
+          <div class="service-impact">
+            <strong>หากไม่ได้เปิดใช้ Google OAuth:</strong> ปุ่ม "เข้าสู่ระบบด้วย Google" จะถูกซ่อนจากหน้าเข้าสู่ระบบ ครู นักเรียน และผู้ปกครองยังเข้าสู่ระบบด้วยอีเมลและรหัสผ่านได้ตามปกติทุกประการ
+          </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4.5 ABLY REALTIME & 4.6 MAPBOX                                    -->
+        <!-- ================================================================= -->
+        <h3 id="ch4-realtime-map"><span class="dot"></span>4.5 เกมตอบคำถามสด (Ably Realtime) และ 4.6 แผนที่เยี่ยมบ้าน (Mapbox)</h3>
+
+        <div class="grid-2">
+          <!-- Service 8: Ably -->
+          <div class="service-card" id="ch4-ably" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">8. Ably Realtime (เกมตอบคำถามสด)</div>
+              <span class="badge neutral">ฟรี 6 ล้านข้อความ/เดือน</span>
+            </div>
+            <p style="font-size:14px">ช่วยให้เกมตอบคำถามสดในห้องเรียน (Live Quiz Game) ส่งคะแนนและข้อคำถามขึ้นจอนักเรียนพร้อมกันในเสี้ยววินาทีแบบ Real-time Push</p>
+            <p>
+              <a class="ext-link" href="https://ably.com/accounts/any/apps" target="_blank" rel="noopener noreferrer">
+                เปิด Ably Dashboard (Apps)
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>สมัครบัญชีฟรีที่ Ably (แพ็กเกจ Free ไม่ต้องใส่บัตรเครดิต)</li>
+              <li>กด <strong>Create New App</strong> ตั้งชื่อเช่น <code>maakrop-live-quiz</code></li>
+              <li>เข้าไปใน App ที่สร้าง → เปิดแท็บ <strong>API Keys</strong></li>
+              <li>กดปุ่ม <strong>Copy</strong> ที่แถว <strong>Root</strong> (จะได้ข้อความรูปแบบ <code>AppId.KeyId:SecretKey</code>)</li>
+              <li>นำมาวางในช่อง <code>ABLY_API_KEY</code> บนหน้า <code>/setup</code> แล้วกด <strong>บันทึกคีย์</strong></li>
+            </ol>
+            <div class="service-impact" style="font-size:13px">
+              <strong>หากไม่ได้เปิดใช้ Ably:</strong> เกมตอบคำถามสดยังเล่นได้ตามปกติ โดยระบบจะสลับไปใช้การดึงสถานะแบบ Polling อัตโนมัติ (อาจหน่วงประมาณ 1–2 วินาที)
+            </div>
+          </div>
+
+          <!-- Service 9: Mapbox -->
+          <div class="service-card" id="ch4-mapbox" style="margin:0">
+            <div class="service-head">
+              <div class="service-title" style="font-size:16px">9. Mapbox (แผนที่เยี่ยมบ้านความละเอียดสูง)</div>
+              <span class="badge neutral">ฟรี 50,000 โหลด/เดือน</span>
+            </div>
+            <p style="font-size:14px">เพิ่มแผนที่ดาวเทียมและแผนที่ถนนความละเอียดสูงสำหรับงานเยี่ยมบ้านนักเรียน ปักหมุดพิกัดบ้าน และวางแผนเส้นทางเยี่ยมบ้านของครูที่ปรึกษา</p>
+            <p>
+              <a class="ext-link" href="https://account.mapbox.com/access-tokens/" target="_blank" rel="noopener noreferrer">
+                เปิดหน้า Mapbox Access Tokens
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </p>
+            <ol style="font-size:14px">
+              <li>สมัครบัญชี Mapbox → เข้าหน้า <strong>Access Tokens</strong></li>
+              <li>คัดลอก <strong>Default public token</strong> (ขึ้นต้นด้วย <code>pk.eyJ...</code>) หรือกด <strong>+ Create a token</strong></li>
+              <li>(แนะนำเพื่อความปลอดภัย) ใส่โดเมนโรงเรียนในช่อง <strong>URL restrictions</strong> ของ Token เช่น <code>https://maakrop.school.ac.th/*</code> เพื่อป้องกันเว็บอื่นแอบเอา Token ไปใช้</li>
+              <li>นำมาวางในช่อง <code>MAPBOX_TOKEN</code> บนหน้า <code>/setup</code> แล้วกด <strong>บันทึกคีย์</strong></li>
+            </ol>
+            <div class="service-impact" style="font-size:13px">
+              <strong>หากไม่ได้เปิดใช้ Mapbox:</strong> ระบบแผนที่เยี่ยมบ้านจะใช้ <strong>OpenStreetMap (OSM)</strong> ฟรีเป็นค่าเริ่มต้นแทนโดยอัตโนมัติ (ใช้งานปักหมุดได้ครบทุกฟีเจอร์)
+            </div>
+          </div>
+        </div>
+
+        <!-- Env Fallback Note for DevOps / Advanced Admins -->
+        <div class="card" style="margin-top:16px">
+          <h4>สำหรับผู้ดูแลระบบที่ต้องการใส่คีย์ผ่านไฟล์ <code>.env</code> หรือ Vercel Environment Variables แทนหน้าเว็บ</h4>
+          <p style="font-size:14.5px;color:var(--text-2);margin-bottom:10px">
+            แม้วิธีแนะนำที่สุดคือกรอกผ่านหน้าเว็บ <code>/setup</code> แต่ระบบก็รองรับการอ่านคีย์จากตัวแปรสภาพแวดล้อม (<code>.env</code> / Vercel) โดยใช้ชื่อตัวแปรตรงตามตารางด้านบน โดยมีลำดับความสำคัญดังนี้:
+          </p>
+          <ul style="font-size:14px;color:var(--text-2);margin-bottom:0">
+            <li><strong>1. คีย์ที่บันทึกในหน้า <code>/setup</code> (ฐานข้อมูล) มีความสำคัญสูงสุด:</strong> หากเคยบันทึกคีย์ใน <code>/setup</code> แล้วปิดสวิตช์เป็น <strong>OFF</strong> ระบบจะถือว่าปิดบริการนั้นทันที (ไม่กลับไปดึงค่าจาก <code>.env</code>)</li>
+            <li><strong>2. ค่าใน <code>.env</code> ใช้เป็นค่าสำรอง (Fallback):</strong> หากยังไม่เคยกรอกคีย์นั้นใน <code>/setup</code> ระบบจะแสดงป้าย <code>ใช้ค่าจาก .env</code> และนำค่านั้นมาใช้งานให้อัตโนมัติ (กรณี Storage ผ่าน <code>.env</code> ให้ตั้ง <code>S3_BUCKET</code>, <code>AWS_REGION</code>, <code>S3_ENDPOINT</code>, <code>S3_FORCE_PATH_STYLE</code>, <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 5: REGISTRAR GETTING STARTED                                -->
+      <!-- =================================================================== -->
+      <section class="chapter" id="ch5">
+        <div class="chapter-banner">
+          <div class="chapter-badge-box"><small>บทที่</small><strong>05</strong></div>
+          <div>
+            <h2>คู่มือเริ่มใช้งานเบื้องต้นสำหรับงานทะเบียน / ธุรการ</h2>
+            <p>ลำดับการเตรียมข้อมูลในคอนโซลธุรการ (<code>/school</code>) ที่ตรงกับเมนูจริงของระบบ เพื่อให้ครูทุกคนเปิดมาเจอตารางสอนและเริ่มเช็กชื่อได้ทันที</p>
+          </div>
+        </div>
+
+        <h3 id="ch5-concepts"><span class="dot"></span>2 เรื่องสำคัญที่ธุรการควรเข้าใจก่อนเริ่มกรอกข้อมูล</h3>
+
+        <h4>เรื่องที่ 1: ความแตกต่างของ "ห้อง 3 แบบ" ในระบบ Maakrop</h4>
+        <p>หลายคนมักสับสนว่าทำไมมีเมนูเกี่ยวกับห้องหลายชื่อ แผนภาพด้านล่างนี้อธิบายให้เห็นภาพชัดเจนในครั้งเดียวครับ:</p>
+
+        <!-- SVG 7: 3 Types of Rooms Explained -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 170" role="img" aria-label="แผนภาพเปรียบเทียบห้อง 3 แบบในระบบ Maakrop">
+            <!-- Type 1: Cohort -->
+            <rect x="12" y="14" width="264" height="142" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.5"/>
+            <text x="28" y="40" font-size="13.5" font-weight="700" fill="#332db2">1. ห้องเรียนหลัก (รุ่น)</text>
+            <text x="28" y="58" font-family="monospace" font-size="11" fill="#3b4fd8">/school/cohorts · ใช้ข้ามปี</text>
+            <text x="28" y="82" font-size="12" fill="#20222a">คือ "รุ่นนักเรียนที่อยู่ห้องเดียวกัน"</text>
+            <text x="28" y="101" font-size="11.5" fill="#525563">เช่น รุ่นเข้าเรียน ม.1/1 ปี 2569</text>
+            <text x="28" y="120" font-size="11.5" fill="#525563">พอขึ้นปี 2570 ป้ายชั้นจะเลื่อนเป็น</text>
+            <text x="28" y="138" font-size="11.5" font-weight="700" fill="#332db2">ม.2/1 โดยอัตโนมัติ (สร้างครั้งเดียว)</text>
+
+            <!-- Type 2: Classroom -->
+            <rect x="298" y="14" width="264" height="142" rx="12" fill="#faf9f6" stroke="#2e8b57" stroke-width="1.5"/>
+            <text x="314" y="40" font-size="13.5" font-weight="700" fill="#1d5b38">2. ห้องเรียนประจำเทอม</text>
+            <text x="314" y="58" font-family="monospace" font-size="11" fill="#2e8b57">/school/classrooms · แยกตามเทอม</text>
+            <text x="314" y="82" font-size="12" fill="#20222a">คือ "ห้องเรียนจริงในเทอมนั้น ๆ"</text>
+            <text x="314" y="101" font-size="11.5" fill="#525563">เช่น ห้อง ม.1/1 ประจำเทอม 1/2569</text>
+            <text x="314" y="120" font-size="11.5" fill="#525563">ใช้ผูกใบรายชื่อนักเรียน มอบหมายสอน</text>
+            <text x="314" y="138" font-size="11.5" font-weight="700" fill="#1d5b38">เช็กชื่อ และวางตารางสอนของเทอมนี้</text>
+
+            <!-- Type 3: Physical Room -->
+            <rect x="584" y="14" width="264" height="142" rx="12" fill="#faf9f6" stroke="#b87914" stroke-width="1.5"/>
+            <text x="600" y="40" font-size="13.5" font-weight="700" fill="#784c07">3. ห้อง &amp; อาคาร (กายภาพ)</text>
+            <text x="600" y="58" font-family="monospace" font-size="11" fill="#b87914">/school/rooms · ใช้ทุกเทอม</text>
+            <text x="600" y="82" font-size="12" fill="#20222a">คือ "สถานที่จริงในอาคารเรียน"</text>
+            <text x="600" y="101" font-size="11.5" fill="#525563">เช่น อาคาร 1 ห้อง 101, ห้องแล็บวิทย์,</text>
+            <text x="600" y="120" font-size="11.5" fill="#525563">ห้องคอมพิวเตอร์, โรงยิม</text>
+            <text x="600" y="138" font-size="11.5" font-weight="700" fill="#784c07">ไว้เช็กไม่ให้จัดตารางใช้ห้องชนกัน</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 9: ความแตกต่างระหว่าง "ห้องเรียนหลัก (รุ่น)", "ห้องเรียนประจำเทอม" และ "ห้อง &amp; อาคาร"</div>
+        </div>
+
+        <h4>เรื่องที่ 2: การแยก "ข้อมูลโครงสร้างโรงเรียน (ใช้ทุกเทอม)" กับ "งานประจำภาคเรียน"</h4>
+        <p>ในแถบเมนูฝั่งซ้ายของหน้าธุรการ (<code>/school</code>) ระบบแบ่งเมนูออกเป็น 2 กลุ่มใหญ่ชัดเจน (และมีตัวสลับ <strong>เทอมที่กำลังทำงาน</strong> ไว้ด้านบน):</p>
+
+        <!-- SVG 8: School Structure vs Term Workspace -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 280" role="img" aria-label="แผนภาพการแยกข้อมูลโครงสร้างโรงเรียนที่ใช้ทุกเทอมกับงานประจำภาคเรียน">
+            <!-- Top layer -->
+            <rect x="12" y="12" width="836" height="98" rx="12" fill="#f1f3fd" stroke="#c7cff5" stroke-width="1.5"/>
+            <text x="28" y="36" font-size="12.5" font-weight="700" fill="#332db2">กลุ่มโครงสร้างโรงเรียน · ตั้งครั้งเดียว ใช้ได้ทุกเทอม (ไม่หายเมื่อขึ้นเทอมใหม่)</text>
+            <rect x="28" y="48" width="152" height="46" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="104" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20222a">ปีการศึกษา</text>
+            <text x="104" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#3b4fd8">/school/terms</text>
+
+            <rect x="192" y="48" width="152" height="46" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="268" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20222a">คาบเรียน &amp; วันหยุด</text>
+            <text x="268" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#3b4fd8">/periods · /holidays</text>
+
+            <rect x="356" y="48" width="152" height="46" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="432" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20222a">ห้องเรียนหลัก (รุ่น)</text>
+            <text x="432" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#3b4fd8">/school/cohorts</text>
+
+            <rect x="520" y="48" width="152" height="46" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="596" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20222a">รายวิชา &amp; หลักสูตร</text>
+            <text x="596" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#3b4fd8">/subjects · /curriculum</text>
+
+            <rect x="684" y="48" width="148" height="46" rx="8" fill="#ffffff" stroke="#c7cff5"/>
+            <text x="758" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#20222a">ครูและบุคลากร</text>
+            <text x="758" y="84" text-anchor="middle" font-family="monospace" font-size="10" fill="#3b4fd8">/teachers · /accounts</text>
+
+            <line x1="430" y1="110" x2="430" y2="136" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <!-- Bottom layer -->
+            <rect x="12" y="140" width="836" height="128" rx="12" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.5"/>
+            <text x="28" y="164" font-size="12.5" font-weight="700" fill="#20222a">กลุ่มงานในภาคเรียนนี้ (แยกอิสระต่อเทอม เช่น 1/2569 และ 2/2569 · สลับดูย้อนหลังได้ตลอด)</text>
+
+            <rect x="28" y="180" width="184" height="72" rx="9" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="40" y="201" font-size="12" font-weight="700" fill="#20222a">1. ห้องเรียน &amp; นักเรียน</text>
+            <text x="40" y="219" font-size="11" fill="#525563">นำเข้า Excel/CSV + เรียงเลขที่</text>
+            <text x="40" y="238" font-family="monospace" font-size="10" fill="#3b4fd8">/classrooms · /students</text>
+
+            <line x1="212" y1="216" x2="232" y2="216" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="236" y="180" width="186" height="72" rx="9" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="248" y="201" font-size="12" font-weight="700" fill="#20222a">2. มอบหมายการสอน</text>
+            <text x="248" y="219" font-size="11" fill="#525563">ผูก ครู + วิชา + ห้อง + ครูประจำชั้น</text>
+            <text x="248" y="238" font-family="monospace" font-size="10" fill="#3b4fd8">/teaching · /homeroom</text>
+
+            <line x1="422" y1="216" x2="442" y2="216" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="446" y="180" width="186" height="72" rx="9" fill="#ffffff" stroke="#e6e3dc"/>
+            <text x="458" y="201" font-size="12" font-weight="700" fill="#20222a">3. จัดตารางเรียน</text>
+            <text x="458" y="219" font-size="11" fill="#525563">วางคาบสอน + ตรวจคาบชน</text>
+            <text x="458" y="238" font-family="monospace" font-size="10" fill="#3b4fd8">/school/scheduler</text>
+
+            <line x1="632" y1="216" x2="652" y2="216" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="656" y="180" width="176" height="72" rx="9" fill="#edf8f1" stroke="#bfe5ce"/>
+            <text x="668" y="201" font-size="12" font-weight="700" fill="#1d5b38">4. ตรวจรับ &amp; ปิดเทอม</text>
+            <text x="668" y="219" font-size="11" fill="#2e8b57">รับงานครู · ออก ปพ.5 · เลื่อนชั้น</text>
+            <text x="668" y="238" font-family="monospace" font-size="10" fill="#2e8b57">/submissions · /documents</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 10: โครงสร้างข้อมูลโรงเรียนและการแยกงานตามภาคเรียนในคอนโซลธุรการ (/school)</div>
+        </div>
+
+        <h3 id="ch5-steps"><span class="dot"></span>ลำดับการตั้งค่า 8 ขั้นตอนสำหรับโรงเรียนใหม่ (ทำตามข้อ 1 → 8)</h3>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h4>ตรวจ "ปีการศึกษา" และ "โครงสร้างเวลาเรียน"</h4>
+              <ul>
+                <li><strong>ปีการศึกษา (<code>/school/terms</code>):</strong> ตรวจว่าเทอมปัจจุบัน (เช่น <code>1/2569</code>) ถูกตั้งเป็น <em>ปัจจุบัน</em> และใส่วันเปิดภาคเรียน–ปิดภาคเรียนให้ครบ (ระบบใช้คำนวณร้อยละเวลาเรียน ปพ.5)</li>
+                <li><strong>คาบเรียน (<code>/school/periods</code>):</strong> ตั้งเวลาเริ่ม–เลิกของแต่ละคาบ (เช่น คาบ 1 เวลา 08:30–09:20)</li>
+                <li><strong>วันหยุด (<code>/school/holidays</code>) และชุดเกรด (<code>/school/grade-scale</code>):</strong> เพิ่มวันหยุดโรงเรียนและตรวจช่วงคะแนนเกรด 0–4</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h4>สร้าง "รายวิชา" และ "ห้อง &amp; อาคาร"</h4>
+              <ul>
+                <li><strong>รายวิชา (<code>/school/subjects</code>):</strong> เพิ่มรหัสวิชา ชื่อวิชา กลุ่มสาระ และหน่วยกิต (หรือจัดเป็นชุดหลักสูตรที่ <code>/school/curriculum</code> เพื่อให้ดึงไปใช้กับทุกระดับชั้นได้รวดเร็ว)</li>
+                <li><strong>ห้อง &amp; อาคาร (<code>/school/rooms</code>):</strong> เพิ่มห้องเรียนและห้องปฏิบัติการ (เช่น ห้องคอมฯ 1, ห้องวิทย์) เพื่อให้ระบบจัดตารางเรียนตรวจไม่ให้จัด 2 ห้องเรียนไปใช้ห้องเดียวกันในคาบเดียวกัน</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h4>สร้าง "ห้องเรียนหลัก (รุ่น)" และเปิด "ห้องเรียน" ประจำภาคเรียน</h4>
+              <p>ไปที่ <strong>ห้องเรียนหลัก (รุ่น) (<code>/school/cohorts</code>)</strong> เพื่อสร้างรุ่นห้องเรียนทั้งหมดของโรงเรียน (เช่น ป.1/1–ป.6/2 หรือ ม.1/1–ม.6/4) จากนั้นไปที่ <strong>ห้องเรียน (<code>/school/classrooms</code>)</strong> เพื่อเปิดห้องประจำภาคเรียนนี้ให้ผูกกับรุ่นที่สร้างไว้</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>
+              <h4>นำเข้ารายชื่อนักเรียนทั้งโรงเรียน (Excel / CSV)</h4>
+              <p>ไปที่ <strong>นักเรียน (<code>/school/students</code>)</strong> หรือเมนู <strong>นำเข้า / ส่งออกข้อมูล (<code>/school/data</code>)</strong> สามารถดาวน์โหลดไฟล์เทมเพลต Excel/CSV มากรอกรายชื่อนักเรียนทั้งโรงเรียนแล้วอัปโหลดเข้าทีเดียวได้ทันที</p>
+              <div class="callout ok">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <div><strong>แก้ไขรหัสนักเรียนหรือย้ายห้องได้ภายหลัง ประวัติไม่หาย:</strong> ระบบใช้รหัสภายในแบบ UUID เป็นตัวอ้างอิงหลัก หากภายหลังมีการเปลี่ยนเลขที่ ย้ายห้อง หรือแก้รหัสนักเรียนที่พิมพ์ผิด ประวัติการเช็กชื่อและคะแนนทั้งหมดจะยังอยู่กับตัวนักเรียนคนเดิมอย่างครบถ้วน</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">5</div>
+            <div>
+              <h4>เพิ่มบัญชี "ครูและบุคลากร" และ "บัญชีในเครือ"</h4>
+              <p>ไปที่ <strong>ครูและบุคลากร (<code>/school/teachers</code>)</strong> และ <strong>บัญชีในเครือ (<code>/school/accounts</code>)</strong> เพื่อสร้างบัญชีให้ครูทุกคน (สามารถนำเข้าพร้อมกันหลายคนได้) และกำหนดรหัสผ่านเริ่มต้น โดยระบบจะบังคับให้ครูตั้งรหัสผ่านใหม่ของตัวเองในครั้งแรกที่ล็อกอิน</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">6</div>
+            <div>
+              <h4>กำหนด "ครูประจำชั้น" และ "มอบหมายการสอน"</h4>
+              <ul>
+                <li><strong>ครูประจำชั้น (<code>/school/homeroom</code>):</strong> กำหนดครูที่ปรึกษาประจำแต่ละห้อง เพื่อให้ครูเช็กชื่อโฮมรูม ดูภาพรวมนักเรียนในห้อง และบันทึกการเยี่ยมบ้านได้</li>
+                <li><strong>มอบหมายการสอน (<code>/school/teaching</code>):</strong> เลือกว่าในเทอมนี้ <em>ครูคนใด สอนรายวิชาใด ให้กับห้องเรียนใด</em> (สำหรับวิชาเลือกเสรีหรือชุมนุมที่คละห้อง สามารถตั้งค่าได้ที่ <code>/school/offerings</code>) ทันทีที่บันทึก รายวิชานั้นจะขึ้นในหน้าจอของครูผู้สอนทันที</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">7</div>
+            <div>
+              <h4>จัด "ตารางเรียน" ทั้งโรงเรียน (<code>/school/scheduler</code>)</h4>
+              <p>นำรายวิชาที่มอบหมายแล้วมาวางลงในกริดวัน–คาบเรียน ระบบจะช่วยแจ้งเตือนอัตโนมัติหากวางคาบชนครูหรือชนห้องเรียน และมีตัวช่วยจัดตารางอัตโนมัติ เมื่อกดเผยแพร่ตารางสอนแล้ว <strong>ครูทุกคนจะเห็นตารางสอนประจำวันบนหน้า "วันนี้" และกดเข้าเช็กชื่อได้ทันที!</strong></p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">8</div>
+            <div>
+              <h4>ตั้งค่ารอบส่งงานและเปิดให้ครูเริ่มใช้งาน</h4>
+              <p>ไปที่ <strong>การส่งเกรด (<code>/school/grading</code>)</strong> เพื่อกำหนดวันสิ้นสุดการส่งคะแนนของภาคเรียนนี้ และประกาศแจ้งครูผ่านเมนู <strong>ประกาศ (<code>/school/announcements</code>)</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 id="ch5-ownership"><span class="dot"></span>วงจรการทำงานของครู การส่งทะเบียน และคู่มือการใช้งานบนเว็บ</h3>
+
+        <!-- SVG 9: Teacher Ownership & Submission Lifecycle -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 120" role="img" aria-label="แผนภาพวงจรความเป็นเจ้าของข้อมูลของครู การส่งงาน และการออกเอกสารราชการ">
+            <rect x="10" y="16" width="248" height="86" rx="12" fill="#f1f3fd" stroke="#3b4fd8" stroke-width="1.5"/>
+            <text x="26" y="42" font-size="12.5" font-weight="700" fill="#332db2">1. ระหว่างภาคเรียน (สิทธิ์เฉพาะครู)</text>
+            <text x="26" y="64" font-size="11.5" fill="#20222a">ครูเช็กชื่อ · กรอกคะแนนเก็บ · จัดสอบ</text>
+            <text x="26" y="84" font-size="11" fill="#525563">ข้อมูลยังไม่เปิดให้ธุรการ/ผู้ปกครองเห็นก่อนส่ง</text>
+
+            <line x1="258" y1="59" x2="292" y2="59" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <rect x="296" y="16" width="248" height="86" rx="12" fill="#fdf6e7" stroke="#b87914" stroke-width="1.5"/>
+            <text x="312" y="42" font-size="12.5" font-weight="700" fill="#784c07">2. ครูกด "ส่งงาน" (Submit &amp; Lock)</text>
+            <text x="312" y="64" font-size="11.5" fill="#784c07">ข้อมูลเช็กชื่อ/คะแนนถูกล็อกทันที</text>
+            <text x="312" y="84" font-size="11" fill="#b87914">แก้ไขย้อนหลังไม่ได้เว้นแต่ธุรการอนุมัติปลดล็อก</text>
+
+            <line x1="544" y1="59" x2="578" y2="59" stroke="#7c808f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+            <rect x="582" y="16" width="266" height="86" rx="12" fill="#edf8f1" stroke="#2e8b57" stroke-width="1.5"/>
+            <text x="598" y="42" font-size="12.5" font-weight="700" fill="#1d5b38">3. ธุรการตรวจรับ &amp; ออก ปพ.5</text>
+            <text x="598" y="64" font-size="11.5" fill="#1d5b38">ตรวจที่ /school/submissions (อ่านอย่างเดียว)</text>
+            <text x="598" y="84" font-size="11" fill="#2e8b57">ออก ปพ.5 / เอกสารราชการ และเลื่อนชั้นปลายปี</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 11: หลักความเป็นเจ้าของข้อมูลของครู (Teacher Data Ownership) และการตรวจรับแบบ Read-Only ตามหลัก PDPA</div>
+        </div>
+
+        <div class="callout info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <div>
+            <strong>อ่านคู่มือการใช้งานทุกฟีเจอร์อย่างละเอียดเพิ่มเติมได้ที่หน้าคู่มือบนเว็บ:</strong><br/>
+            สำหรับคู่มือเชิงลึกฝั่งครู, ธุรการ, นักเรียน และผู้ปกครอง (เช่น การเช็กชื่อออฟไลน์, การตั้งเกณฑ์คะแนน, การออกข้อสอบและตรวจ OMR/AI, การทำบัตรนักเรียนและเกียรติบัตร, การเยี่ยมบ้าน และการส่งงาน ปพ.5) สามารถเปิดอ่านได้ตลอดเวลาที่หน้า <strong><code>/help</code></strong> บนเว็บไซต์โรงเรียนของคุณ หรือที่ศูนย์ช่วยเหลือกลาง
+            <a href="https://maakrop.com/help" target="_blank" rel="noopener noreferrer"><strong>maakrop.com/help</strong></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- CHAPTER 6: TROUBLESHOOTING & SUPPORT                                -->
+      <!-- =================================================================== -->
+      <section class="chapter" id="ch6">
+        <div class="chapter-banner">
+          <div class="chapter-badge-box"><small>บทที่</small><strong>06</strong></div>
+          <div>
+            <h2>คู่มือการแก้ปัญหาที่พบบ่อย (Troubleshooting) และติดต่อฝ่ายสนับสนุน</h2>
+            <p>แนวทางตรวจสอบและแก้ไขปัญหาเบื้องต้นด้วยตนเอง พร้อมช่องทางติดต่อทีมงาน Maakrop</p>
+          </div>
+        </div>
+
+        <!-- SVG 10: Quick Diagnostic Flowchart -->
+        <div class="diagram">
+          <svg viewBox="0 0 860 144" role="img" aria-label="แผนภาพแนวทางตรวจสอบปัญหาเบื้องต้น 4 ขั้น">
+            <rect x="12" y="18" width="194" height="106" rx="11" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.4"/>
+            <text x="26" y="42" font-size="12" font-weight="700" fill="#20222a">1. เปิดเว็บไม่ขึ้น</text>
+            <text x="26" y="64" font-size="11" fill="#525563">ตรวจ pm2 status</text>
+            <text x="26" y="82" font-size="11" fill="#525563">เช็กพอร์ต 3000 ว่างไหม</text>
+            <text x="26" y="100" font-size="11" fill="#3b4fd8">ดู log: pm2 logs maakrop</text>
+
+            <line x1="206" y1="71" x2="226" y2="71" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="230" y="18" width="194" height="106" rx="11" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.4"/>
+            <text x="244" y="42" font-size="12" font-weight="700" fill="#20222a">2. หน้า /setup แจ้ง DB แดง</text>
+            <text x="244" y="64" font-size="11" fill="#525563">ตรวจ DATABASE_URL ใน .env</text>
+            <text x="244" y="82" font-size="11" fill="#525563">ใส่ ?sslmode=require (Neon)</text>
+            <text x="244" y="100" font-size="11" fill="#3b4fd8">รัน self-hosted-migrate.mjs</text>
+
+            <line x1="424" y1="71" x2="444" y2="71" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="448" y="18" width="194" height="106" rx="11" fill="#faf9f6" stroke="#d6d2c9" stroke-width="1.4"/>
+            <text x="462" y="42" font-size="12" font-weight="700" fill="#20222a">3. คีย์ License ไม่ผ่าน</text>
+            <text x="462" y="64" font-size="11" fill="#525563">เช็กโดเมนใน URL ตรงคีย์ไหม</text>
+            <text x="462" y="82" font-size="11" fill="#525563">เช็กวันเวลาของเซิร์ฟเวอร์</text>
+            <text x="462" y="100" font-size="11" fill="#3b4fd8">ห้ามมีช่องว่างติดตอนวางคีย์</text>
+
+            <line x1="642" y1="71" x2="662" y2="71" stroke="#7c808f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+            <rect x="666" y="18" width="182" height="106" rx="11" fill="#f1f3fd" stroke="#c7cff5" stroke-width="1.4"/>
+            <text x="680" y="42" font-size="12" font-weight="700" fill="#332db2">4. ตรวจหน้า Health</text>
+            <text x="680" y="64" font-size="11" fill="#20222a">เปิด /api/health</text>
+            <text x="680" y="82" font-size="11" fill="#525563">หรือ /admin/system</text>
+            <text x="680" y="100" font-size="11" fill="#332db2">ส่งผลให้ support@maakrop.com</text>
+          </svg>
+          <div class="diagram-caption">แผนภาพที่ 12: แนวทางการไล่ตรวจสอบปัญหาเบื้องต้น 4 จุดสำคัญ</div>
+        </div>
+
+        <h3 id="ch6-faq"><span class="dot"></span>วิธีแก้ปัญหาที่พบบ่อย 10 อาการ</h3>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            1. รัน node server.js แล้วขึ้น Error: listen EADDRINUSE :::3000
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> มีโปรแกรมอื่นหรือ Maakrop รอบก่อนเปิดใช้งานพอร์ต 3000 ค้างอยู่</p>
+            <p><strong>วิธีแก้:</strong> ปิดโปรเซสเดิมด้วย <code>pm2 delete maakrop</code> หรือเปลี่ยนพอร์ตใหม่ในไฟล์ <code>.env</code> โดยเพิ่มบรรทัด <code>PORT=3001</code> แล้วสั่งรันใหม่</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            2. หน้า /setup แจ้งว่า "เชื่อมต่อฐานข้อมูลไม่สำเร็จ" หรือ "relation does not exist"
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> ใส่ <code>DATABASE_URL</code> ผิด, ลืม <code>?sslmode=require</code> (สำหรับ Neon/Supabase) หรือยังไม่ได้รัน Migration สร้างตาราง</p>
+            <p><strong>วิธีแก้:</strong> ตรวจรหัสผ่านและชื่อฐานข้อมูลใน <code>.env</code> แล้วรัน <code>node scripts/self-hosted-migrate.mjs</code> ให้ขึ้นข้อความ <code>Complete</code> จากนั้นรีสตาร์ทเซิร์ฟเวอร์</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            3. วาง License Key แล้วแจ้ง "license_domain_mismatch" (โดเมนไม่ตรงกับคีย์)
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> URL ที่คุณเปิดใช้งานจริงไม่ตรงกับโดเมนที่ระบุไว้ใน License Key (เช่น คีย์ระบุ <code>maakrop.school.ac.th</code> แต่เปิดผ่าน IP <code>192.168.1.10</code>)</p>
+            <p><strong>วิธีแก้:</strong> เปิดเว็บผ่านโดเมนที่ถูกต้องตามคีย์ หรือส่งอีเมลแจ้งโดเมนใหม่ที่ <code>support@maakrop.com</code> เพื่อขอออกคีย์ปรับโดเมน</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            4. วาง License Key แล้วแจ้งว่าคีย์ไม่ถูกต้อง
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> คัดลอกข้อความคีย์มาไม่ครบ มีการขึ้นบรรทัดใหม่คั่นกลาง หรือเผลอลบ/แก้ไขตัวอักษรบางตัว</p>
+            <p><strong>วิธีแก้:</strong> คัดลอกข้อความ License Key ที่ได้รับจากทีมงานใหม่อีกครั้งทั้งก้อนให้เป็นบรรทัดเดียว ไม่มีเว้นวรรคหน้า–หลัง แล้ววางใหม่ (หากยังไม่ได้ให้ติดต่อ <a href="mailto:support@maakrop.com">support@maakrop.com</a>)</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            5. เข้าหน้า /setup หลังติดตั้งเสร็จแล้วขึ้น 404
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> หลังตั้งค่าเสร็จแล้ว ระบบจะป้องกันไม่ให้บุคคลทั่วไปเข้า <code>/setup</code> โดยจำกัดเฉพาะบัญชี <code>platform_admin</code> เท่านั้น</p>
+            <p><strong>วิธีแก้:</strong> ให้ล็อกอินด้วยบัญชีแอดมินคนแรกที่สร้างไว้ตอนติดตั้งก่อน แล้วจึงเข้า <code>/setup</code> หรือเข้าผ่านเมนู <strong>ตั้งค่าระบบและคีย์</strong> ในแผงแอดมิน</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            6. อัปโหลดรูปนักเรียนหรือไฟล์ไม่ได้
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> ยังไม่ได้เปิดใช้งาน Storage ในหน้า <code>/setup</code> หรือใช้โหมด Local Disk บน Vercel (ซึ่ง Vercel ไม่อนุญาตให้เขียนไฟล์ถาวรลงดิสก์)</p>
+            <p><strong>วิธีแก้:</strong> ถ้าอยู่บนเซิร์ฟเวอร์โรงเรียนให้เปิด <strong>Local Disk</strong> และเช็กว่าโฟลเดอร์ <code>./storage</code> มีสิทธิ์เขียนไฟล์ได้ ถ้าอยู่บน Vercel ให้เปลี่ยนไปใช้ <strong>Cloudflare R2 / S3</strong> แล้วกดปุ่มทดสอบการเชื่อมต่อใน <code>/setup</code></p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            7. ล็อกอิน Google ไม่สำเร็จ แจ้ง redirect_uri_mismatch
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> URL ที่ตั้งใน Google Cloud Console ไม่ตรงกับโดเมนจริงของโรงเรียน (เช่น ลืม <code>https://</code> หรือใส่ <code>/</code> เกินท้าย URL)</p>
+            <p><strong>วิธีแก้:</strong> ตรวจให้ตรงกันเป๊ะทุกตัวอักษรทั้ง <code>NEXT_PUBLIC_APP_URL</code> ใน <code>.env</code> และ Authorized Redirect URI ใน Google Cloud: <code>https://โดเมนโรงเรียน/api/auth/callback/google</code></p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            8. ใส่คีย์ AI แล้วแต่เรียกใช้งานผู้ช่วย AI ไม่ได้
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> สวิตช์ของคีย์ยังปิดอยู่, ยอดเงินในบัญชีผู้ให้บริการ AI หมด, หรือเปิดใช้โมเดลที่ไม่ตรงกับค่าย API Key ที่ใส่</p>
+            <p><strong>วิธีแก้:</strong> เช็กใน <code>/setup</code> ว่าสวิตช์คีย์ AI เปิดเป็นสีเขียวแล้ว จากนั้นไปที่ <code>/admin/ai/models</code> เพื่อตั้งค่าโมเดลให้ตรงกับค่ายที่มีคีย์ (เช่น ใช้ Gemini API Key ก็เลือกเปิดโมเดลของ Google Gemini)</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            9. ครูล็อกอินเข้ามาแล้วไม่เห็นห้องเรียนหรือรายวิชาที่ต้องสอน
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> ธุรการยังไม่ได้ผูก "มอบหมายการสอน" ให้ครูในภาคเรียนปัจจุบัน หรือเลือกภาคเรียนที่กำลังทำงานอยู่ไม่ตรงกัน</p>
+            <p><strong>วิธีแก้:</strong> ให้ธุรการตรวจใน <code>/school/terms</code> ว่าตั้งเทอมปัจจุบันถูกต้อง และตรวจใน <code>/school/teaching</code> ว่าได้จับคู่ ครู + รายวิชา + ห้องเรียน เรียบร้อยแล้ว</p>
+          </div>
+        </div>
+
+        <div class="trouble-item">
+          <div class="trouble-q">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            10. เปลี่ยนค่า MAAKROP_MASTER_KEY ใน .env แล้วคีย์ที่เคยบันทึกหายหมด
+          </div>
+          <div class="trouble-a">
+            <p><strong>สาเหตุ:</strong> คีย์บริการเสริมและ License Key ในฐานข้อมูลถูกเข้ารหัสด้วย <code>MAAKROP_MASTER_KEY</code> เดิม เมื่อเปลี่ยนกุญแจแม่ ระบบจะไม่สามารถถอดรหัสข้อมูลเก่าได้</p>
+            <p><strong>วิธีแก้:</strong> นำค่า <code>MAAKROP_MASTER_KEY</code> เดิมจากไฟล์สำรองกลับมาใส่ หรือหากจำไม่ได้จริง ๆ ให้ใช้ค่าใหม่แล้วกลับไปกรอก License Key และ API Keys ใหม่ที่หน้า <code>/setup</code></p>
+          </div>
+        </div>
+
+        <!-- Support Contact Box -->
+        <div class="support-box" id="ch6-support">
+          <div>
+            <h3>ติดต่อฝ่ายสนับสนุน Maakrop</h3>
+            <p>
+              หากติดปัญหาการติดตั้ง การขอ/ต่ออายุ License Key การเปลี่ยนโดเมน หรือพบข้อผิดพลาดในระบบ สามารถติดต่อทีมงานได้โดยตรง
+              (แนะนำแนบชื่อโรงเรียน, เวอร์ชันที่แสดงในหน้า <code>/admin/system</code> และภาพหน้าจอหรือข้อความ Error เพื่อให้ตรวจสอบได้รวดเร็วที่สุด)
+            </p>
+          </div>
+          <a class="support-btn" href="mailto:support@maakrop.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            support@maakrop.com
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // 1. Tab switcher (Server vs Vercel)
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add("active");
+      });
+    });
+
+    // 2. Copy buttons on code snippets
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.closest(".code-wrap")?.querySelector("pre code")?.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text.trim());
+          const prev = btn.textContent;
+          btn.textContent = "คัดลอกแล้ว";
+          setTimeout(() => (btn.textContent = prev), 1500);
+        } catch {
+          btn.textContent = "คัดลอกไม่สำเร็จ";
+        }
+      });
+    });
+
+    // 3. Scroll-spy active highlight in sidebar
+    const navLinks = Array.from(document.querySelectorAll(".sidebar a[href^='#']"));
+    const targets = navLinks
+      .map((a) => {
+        const id = a.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        return el ? { a, el } : null;
+      })
+      .filter(Boolean);
+
+    const updateActive = () => {
+      let current = targets[0];
+      const scrollY = window.scrollY + 130;
+      for (const item of targets) {
+        if (item.el.offsetTop <= scrollY) current = item;
+      }
+      navLinks.forEach((a) => a.classList.remove("active"));
+      if (current) {
+        current.a.classList.add("active");
+        const group = current.a.closest(".nav-section");
+        const ch = group?.querySelector(".nav-chapter");
+        if (ch) ch.classList.add("active");
+      }
+    };
+    window.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
+  </script>
+</body>
+</html>

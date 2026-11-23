@@ -1,0 +1,3 @@
+{
+  "/api/school/exports/[jobId]/route": "app/api/school/exports/[jobId]/route.js"
+}

@@ -1,0 +1,3 @@
+{
+  "/(app)/terms/[termId]/random/page": "app/(app)/terms/[termId]/random/page.js"
+}

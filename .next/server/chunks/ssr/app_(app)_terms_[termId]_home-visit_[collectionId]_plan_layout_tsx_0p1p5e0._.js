@@ -1,0 +1,1 @@
+module.exports=[343910,a=>a.a(async(b,c)=>{try{var d=a.i(282364),e=b([d]);async function f({params:a}){let{termId:b,collectionId:c}=await a;return(0,d.homeVisitCollectionPageMetadata)(b,c,"วางแผนเยี่ยมบ้าน")}[d]=e.then?(await e)():e,a.s(["default",0,function({children:a}){return a},"generateMetadata",0,f]),c()}catch(a){c(a)}},!1),440084,function(a){a.n(a.i(343910))}];

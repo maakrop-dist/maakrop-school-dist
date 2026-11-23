@@ -1,0 +1,1 @@
+module.exports=[71258,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ภาพรวม");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},518133,function(a){a.n(a.i(71258))}];

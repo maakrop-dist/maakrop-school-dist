@@ -1,0 +1,3 @@
+{
+  "/api/certificates/export/route": "app/api/certificates/export/route.js"
+}

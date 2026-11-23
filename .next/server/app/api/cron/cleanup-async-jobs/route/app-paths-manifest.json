@@ -1,0 +1,3 @@
+{
+  "/api/cron/cleanup-async-jobs/route": "app/api/cron/cleanup-async-jobs/route.js"
+}

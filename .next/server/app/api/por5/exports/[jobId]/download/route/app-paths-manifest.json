@@ -1,0 +1,3 @@
+{
+  "/api/por5/exports/[jobId]/download/route": "app/api/por5/exports/[jobId]/download/route.js"
+}

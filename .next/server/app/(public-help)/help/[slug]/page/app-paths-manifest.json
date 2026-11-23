@@ -1,0 +1,3 @@
+{
+  "/(public-help)/help/[slug]/page": "app/(public-help)/help/[slug]/page.js"
+}

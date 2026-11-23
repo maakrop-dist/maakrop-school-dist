@@ -1,0 +1,3 @@
+{
+  "/.well-known/oauth-authorization-server/api/auth/route": "app/.well-known/oauth-authorization-server/api/auth/route.js"
+}

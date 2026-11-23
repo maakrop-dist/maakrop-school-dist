@@ -1,0 +1,3 @@
+{
+  "/api/ai/analyses/[snapshotId]/reports/export/route": "app/api/ai/analyses/[snapshotId]/reports/export/route.js"
+}

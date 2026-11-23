@@ -1,0 +1,1 @@
+module.exports=[517738,a=>{"use strict";var b=a.i(907997),c=a.i(234219);a.s(["default",0,function(){return(0,b.jsx)(c.TeacherFunHubSkeleton,{})}])},411013,function(a){a.n(a.i(517738))}];

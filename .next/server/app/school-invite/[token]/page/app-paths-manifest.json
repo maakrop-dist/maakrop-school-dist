@@ -1,0 +1,3 @@
+{
+  "/school-invite/[token]/page": "app/school-invite/[token]/page.js"
+}

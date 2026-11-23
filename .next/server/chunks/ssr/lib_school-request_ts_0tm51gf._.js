@@ -1,0 +1,1 @@
+module.exports=[675995,a=>a.a(async(b,c)=>{try{var d=a.i(800717),e=a.i(905246),f=a.i(328382),g=a.i(655709),h=b([f]);[f]=h.then?(await h)():h;let i=(0,d.cache)(async()=>(0,g.resolveRequestSchoolHost)(await (0,e.headers)(),f.resolveSchoolHost));a.s(["getSchoolRequestContext",0,i]),c()}catch(a){c(a)}},!1)];

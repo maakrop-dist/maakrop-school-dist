@@ -1,0 +1,3 @@
+{
+  "/(app)/certificates/[templateId]/page": "app/(app)/certificates/[templateId]/page.js"
+}

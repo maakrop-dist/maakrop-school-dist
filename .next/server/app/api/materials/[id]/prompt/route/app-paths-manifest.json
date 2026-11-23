@@ -1,0 +1,3 @@
+{
+  "/api/materials/[id]/prompt/route": "app/api/materials/[id]/prompt/route.js"
+}

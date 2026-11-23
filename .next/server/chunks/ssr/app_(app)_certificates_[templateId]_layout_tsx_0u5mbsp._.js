@@ -1,0 +1,1 @@
+module.exports=[404900,a=>a.a(async(b,c)=>{try{var d=a.i(112928),e=b([d]);async function f({params:a}){let{templateId:b}=await a;return(0,d.certificatePageMetadata)(b)}[d]=e.then?(await e)():e,a.s(["default",0,function({children:a}){return a},"generateMetadata",0,f]),c()}catch(a){c(a)}},!1),884925,function(a){a.n(a.i(404900))}];

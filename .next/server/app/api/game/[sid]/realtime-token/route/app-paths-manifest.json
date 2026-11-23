@@ -1,0 +1,3 @@
+{
+  "/api/game/[sid]/realtime-token/route": "app/api/game/[sid]/realtime-token/route.js"
+}

@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "functions": {
+    "/_middleware": {
+      "runtime": "nodejs",
+      "matchers": [
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?(?:\\/((?!_next\\/static|_next\\/image|favicon.ico|apple-icon.png|icon.png|opengraph-image.png|robots.txt|sitemap.xml|manifest.webmanifest|sw.js|icons\\/).*))(\\.json|\\.rsc|\\.segments\\/.+\\.segment\\.rsc)?[\\/#\\?]?$",
+          "originalSource": "/((?!_next/static|_next/image|favicon.ico|apple-icon.png|icon.png|opengraph-image.png|robots.txt|sitemap.xml|manifest.webmanifest|sw.js|icons/).*)"
+        }
+      ]
+    },
+    "/.well-known/openai-apps-challenge": {},
+    "/admin/exam-decor/theme-kit": {},
+    "/api/activities/[eventId]/document": {},
+    "/api/activities/[eventId]/export": {},
+    "/api/ai/analyses/[snapshotId]/display-bindings": {},
+    "/api/ai/analyses/[snapshotId]/reports/export": {},
+    "/api/ai/approvals/[approvalId]": {},
+    "/api/ai/assist/capabilities": {},
+    "/api/ai/assist/rewrite": {
+      "maxDuration": 60
+    },
+    "/api/ai/assist/transcribe": {
+      "maxDuration": 120
+    },
+    "/api/ai/attachments": {},
+    "/api/ai/attachments/[attachmentId]": {},
+    "/api/ai/attachments/[attachmentId]/preview": {},
+    "/api/ai/attachments/library": {},
+    "/api/ai/attachments/library/[assetId]": {},
+    "/api/ai/attachments/library/[assetId]/attach": {},
+    "/api/ai/attachments/library/browse": {},
+    "/api/ai/changes/[operationId]/revert": {},
+    "/api/ai/chat": {
+      "maxDuration": 300
+    },
+    "/api/ai/conversations": {},
+    "/api/ai/conversations/[conversationId]": {},
+    "/api/ai/conversations/[conversationId]/auto-title": {},
+    "/api/ai/conversations/[conversationId]/context": {},
+    "/api/ai/conversations/[conversationId]/export/[format]": {},
+    "/api/ai/documents/[documentId]/export/[format]": {},
+    "/api/ai/feedback": {},
+    "/api/ai/images/capabilities": {},
+    "/api/ai/preferences": {},
+    "/api/ai/runs/[runId]": {},
+    "/api/ai/runs/[runId]/cancel": {},
+    "/api/ai/runs/[runId]/events": {
+      "maxDuration": 300
+    },
+    "/api/ai/runs/[runId]/stream": {
+      "maxDuration": 300
+    },
+    "/api/ai/runs/[runId]/tasks": {},
+    "/api/ai/tier-options": {},
+    "/api/ai/usage": {},
+    "/api/certificates/bg": {},
+    "/api/certificates/export": {},
+    "/api/certificates/portal": {},
+    "/api/certificates/portal/bg": {},
+    "/api/certificates/reprint": {},
+    "/api/class-fund/[fundId]/export": {},
+    "/api/cron/cleanup-async-jobs": {
+      "maxDuration": 300
+    },
+    "/api/cron/demo-reset": {},
+    "/api/cron/expire-passes": {},
+    "/api/cron/gc-board-images": {},
+    "/api/cron/publish-scheduled-classwork": {},
+    "/api/cron/purge-classwork-files": {},
+    "/api/cron/purge-deleted-accounts": {},
+    "/api/cron/purge-mcp-previews": {},
+    "/api/cron/reap-omr-scans": {},
+    "/api/cron/reconcile-school-domains": {
+      "maxDuration": 300
+    },
+    "/api/cron/sync-ai-pricing": {
+      "maxDuration": 120
+    },
+    "/api/exam/[token]": {},
+    "/api/exam/[token]/attempt": {},
+    "/api/exam/[token]/integrity": {},
+    "/api/exam/[token]/local-unlock": {},
+    "/api/exam/[token]/media": {},
+    "/api/exam/[token]/prepare": {},
+    "/api/exam/[token]/reactions": {},
+    "/api/exam/[token]/receipt": {},
+    "/api/exam/[token]/recovery": {},
+    "/api/exam/[token]/resume": {},
+    "/api/exam/[token]/submit": {},
+    "/api/exam/class/[deliveryId]/attempt": {},
+    "/api/exam/class/[deliveryId]/integrity": {},
+    "/api/exam/class/[deliveryId]/local-unlock": {},
+    "/api/exam/class/[deliveryId]/media": {},
+    "/api/exam/class/[deliveryId]/prepare": {},
+    "/api/exam/class/[deliveryId]/reactions": {},
+    "/api/exam/class/[deliveryId]/receipt": {},
+    "/api/exam/class/[deliveryId]/recovery": {},
+    "/api/exam/class/[deliveryId]/submit": {},
+    "/api/exams/[examId]/check-cases/[caseId]": {},
+    "/api/exams/[examId]/grade/ai/runs": {
+      "maxDuration": 60
+    },
+    "/api/exams/[examId]/grade/ai/runs/[runId]": {},
+    "/api/exams/[examId]/grade/ai/runs/[runId]/cancel": {},
+    "/api/exams/[examId]/grade/ai/runs/[runId]/resume": {},
+    "/api/exams/[examId]/grade/ai/runs/[runId]/retry": {
+      "maxDuration": 60
+    },
+    "/api/exams/[examId]/print": {},
+    "/api/exams/[examId]/questions/[questionId]/check-cases": {},
+    "/api/exams/[examId]/questions/[questionId]/grading-design": {
+      "maxDuration": 150
+    },
+    "/api/exams/[examId]/questions/[questionId]/grading-trial": {
+      "maxDuration": 120
+    },
+    "/api/exams/[examId]/results/export": {},
+    "/api/export/[kind]": {},
+    "/api/export/por5-attendance": {},
+    "/api/export/por5-evaluations": {},
+    "/api/export/por5-scores": {},
+    "/api/exports/[id]/download": {},
+    "/api/game/[sid]/answer": {},
+    "/api/game/[sid]/board": {},
+    "/api/game/[sid]/host-token": {},
+    "/api/game/[sid]/leave": {},
+    "/api/game/[sid]/look": {},
+    "/api/game/[sid]/next": {},
+    "/api/game/[sid]/powerup": {},
+    "/api/game/[sid]/react": {},
+    "/api/game/[sid]/realtime-token": {},
+    "/api/game/[sid]/state": {},
+    "/api/game/[sid]/status": {},
+    "/api/game/[sid]/tray": {},
+    "/api/game/join": {},
+    "/api/game/pin/[pin]": {},
+    "/api/home-visit/export/[format]": {},
+    "/api/materials/[id]/content": {},
+    "/api/materials/[id]/cover": {},
+    "/api/materials/[id]/file": {},
+    "/api/materials/[id]/prompt": {},
+    "/api/mcp": {},
+    "/api/omr/[sheetId]/print": {},
+    "/api/pdf-annotate/font": {},
+    "/api/pdf-annotate/worker": {},
+    "/api/por5/export": {},
+    "/api/por5/exports": {},
+    "/api/por5/exports/[jobId]": {},
+    "/api/por5/exports/[jobId]/download": {},
+    "/api/public/portfolio/[slug]/assets/[assetId]/[kind]": {},
+    "/api/public/portfolio/[slug]/html/[assetId]": {},
+    "/api/queues/ai-turn": {
+      "maxDuration": 1800
+    },
+    "/api/savings/export/[kind]": {},
+    "/api/school/exports/[jobId]": {},
+    "/api/school/exports/[jobId]/download": {},
+    "/api/school/files/[kind]": {},
+    "/api/school/operations/[jobId]": {},
+    "/api/school/operations/[jobId]/credentials": {},
+    "/api/school/rosters": {},
+    "/api/school/teaching-plan-files/[fileId]": {},
+    "/api/school/teaching-plan-font": {},
+    "/api/school/teaching-plan-worker": {},
+    "/api/storage/local": {},
+    "/api/student-cards/asset": {},
+    "/api/student-cards/export": {
+      "maxDuration": 60
+    },
+    "/api/teacher-assets/[assetId]/html": {},
+    "/api/teacher-assets/[assetId]/original": {},
+    "/api/teacher-assets/[assetId]/preview": {},
+    "/api/teacher-assets/[assetId]/variants/[kind]": {},
+    "/api/webhooks/stripe": {},
+    "/community/avatar/[accountId]": {},
+    "/school/documents/por5": {},
+    "/school/documents/por5-supplement": {},
+    "/school/documents/por6": {},
+    "/school/export/[kind]": {},
+    "/school/scheduler": {
+      "maxDuration": 60
+    }
+  }
+}

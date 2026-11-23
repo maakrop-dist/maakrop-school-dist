@@ -1,0 +1,289 @@
+{
+  "sourceRepository": "https://github.com/alesha-pro/tools",
+  "sourcePath": "skills/hand-drawn-canvas-animation",
+  "sourceCommit": "dc0083c0d17581f04ebbca962771e36f82f31af8",
+  "sourceTreeSha": "9f05bf15760e0494a9a9b530722929a690eb17c2",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Alexey Fateev",
+  "importedAt": "2026-09-23",
+  "snapshotComplete": true,
+  "copiedFileCount": 68,
+  "copiedFiles": [
+    {
+      "path": "README.md",
+      "sha": "721ec23532f2cbb76faefc427ff8313592086f21"
+    },
+    {
+      "path": "SKILL.md",
+      "sha": "c43db5b1f2e2dce9dca889feb43cc8df28843819"
+    },
+    {
+      "path": "assets/cels.js",
+      "sha": "cd4906bb7e579cd0e822a9cc49b8b03e76a57d8d"
+    },
+    {
+      "path": "assets/core.js",
+      "sha": "ee7f9229dee1e0e6991f91806e93c8e67c1b69dd"
+    },
+    {
+      "path": "assets/film-template.html",
+      "sha": "89e67ff16b68f8ce7e65b38924be90802e0ba4ec"
+    },
+    {
+      "path": "assets/materials.js",
+      "sha": "11fab97356bb49e6d36c317917ce7dd88e762a43"
+    },
+    {
+      "path": "assets/paper3d.js",
+      "sha": "f4d19c832d4f8350c9de03baa353efea72ee155d"
+    },
+    {
+      "path": "assets/preview-becoming-phoenix.jpg",
+      "sha": "fab1f094c07d2b09c8faa5b7435a3de1ae5df27f"
+    },
+    {
+      "path": "assets/preview-fly-style.jpg",
+      "sha": "e7d19e0d1eee2c63f92fa5dcfe087f5b71c19fda"
+    },
+    {
+      "path": "assets/preview-four-looks.jpg",
+      "sha": "db1ab2f4658d480c77779a79852ebc625745768a"
+    },
+    {
+      "path": "assets/preview-held-once.jpg",
+      "sha": "6831888b26a6dae2a804b0d450f7d5c1b547e76b"
+    },
+    {
+      "path": "assets/preview-methods.jpg",
+      "sha": "eb4add3e0cc926cdf43311c65b36b7e0ac37a179"
+    },
+    {
+      "path": "assets/preview-night-shift.jpg",
+      "sha": "700224c4b457d45c06656fa5810800e621dac25b"
+    },
+    {
+      "path": "assets/preview-sketchbook-bird.png",
+      "sha": "e120294d2bb0f93eb5dad56c4470aa0712e05dba"
+    },
+    {
+      "path": "assets/preview-template.jpg",
+      "sha": "983eb9089770b6211a0779a32e6463be62b267bc"
+    },
+    {
+      "path": "assets/preview-weight-study.png",
+      "sha": "bff20971851f48c6a41e8a83dc0707ca50b3f84c"
+    },
+    {
+      "path": "assets/roto.js",
+      "sha": "a8c16cce507bfcb9e351aa9a94113a5acd8c8e67"
+    },
+    {
+      "path": "assets/sand.js",
+      "sha": "c0978a2ff4956cc040ea4a634acae1463902f65a"
+    },
+    {
+      "path": "assets/studio.js",
+      "sha": "d297a7f9b46480df40b8c9accf06914b007271bf"
+    },
+    {
+      "path": "examples/becoming-phoenix/README.md",
+      "sha": "fd5d345f447165a176b010941fdb56144f6ed394"
+    },
+    {
+      "path": "examples/becoming-phoenix/SOURCES.md",
+      "sha": "73ea3397dcbeef0869d3a8ff6679c2d378597da1"
+    },
+    {
+      "path": "examples/becoming-phoenix/art.js",
+      "sha": "d6715acd8ec5b540ff59b3bb52a7f40b6d050aac"
+    },
+    {
+      "path": "examples/becoming-phoenix/bird-drawings.js",
+      "sha": "862eb9c669dad2827d75e841f84f2be9bee400b6"
+    },
+    {
+      "path": "examples/becoming-phoenix/continuity.js",
+      "sha": "e8c57b48953cd76d20ba3c58efc49dd0af93d4c5"
+    },
+    {
+      "path": "examples/becoming-phoenix/media-scenes.js",
+      "sha": "45118821908942d81ff0a38967badf7453425bb9"
+    },
+    {
+      "path": "examples/becoming-phoenix/phoenix.html",
+      "sha": "1923f3959d91f8c1690864399c547e48c579afad"
+    },
+    {
+      "path": "examples/becoming-phoenix/photos.js",
+      "sha": "fc1367389f0d654cdb2aeb80ed05b65b89a81661"
+    },
+    {
+      "path": "examples/becoming-phoenix/scene-helpers.js",
+      "sha": "8b68ef5731e20fb74128c38cd5d080e81259ebea"
+    },
+    {
+      "path": "examples/becoming-phoenix/score.js",
+      "sha": "6ff41b0305aa00ebd0408112875d0264cce4e02c"
+    },
+    {
+      "path": "examples/becoming-phoenix/styles.js",
+      "sha": "5540d83d4161b7cd5c837b22a39adcaeda57e06c"
+    },
+    {
+      "path": "examples/fly-style.html",
+      "sha": "61695d709998e54846a1b103df69c6405cdc204b"
+    },
+    {
+      "path": "examples/four-looks.html",
+      "sha": "2937fb0a5280b6a1282bb1141d8dbe1047678935"
+    },
+    {
+      "path": "examples/gallop-clips.js",
+      "sha": "1aa7fbf77d5ef654ae8d6d4d2bb7c221ecf3ea1a"
+    },
+    {
+      "path": "examples/gallop.html",
+      "sha": "23b18bac5920226bb02dd8fbd73755a0dfd68e70"
+    },
+    {
+      "path": "examples/held-once-photos.js",
+      "sha": "1e4078b520d53a633f9c41c1b15d3f28babe94b0"
+    },
+    {
+      "path": "examples/held-once.html",
+      "sha": "600ef9e06a8291261b13e21bbf4029cdf93708c0"
+    },
+    {
+      "path": "examples/material-studies.html",
+      "sha": "9bb5d0e514fe705eb5246af22821a6c1c707ba89"
+    },
+    {
+      "path": "examples/moon-book.html",
+      "sha": "6997358d15003e919139ac2dd04f28f21bb07ca9"
+    },
+    {
+      "path": "examples/night-shift-photos.js",
+      "sha": "c351942267f368f67560586367e8b69da45b7f18"
+    },
+    {
+      "path": "examples/night-shift.html",
+      "sha": "0a40d3c9d0e6a2e7d6e4266c27e7681e6c0245b7"
+    },
+    {
+      "path": "examples/one-seed.html",
+      "sha": "e12de732fa60e2b62b90e5da2f92cd58a1cda2cd"
+    },
+    {
+      "path": "examples/one-year.html",
+      "sha": "ddd405da32b86e6ca5233457c5582fcbc10a8e1b"
+    },
+    {
+      "path": "examples/paper-horse.html",
+      "sha": "13690238db4d9c2b147812599657300dc445b26c"
+    },
+    {
+      "path": "examples/sketchbook-bird.html",
+      "sha": "ea5a929988069f5843793f5b6d4544ae7b36037c"
+    },
+    {
+      "path": "examples/weight-study.html",
+      "sha": "7bd6c9572250ba625e621b5d184aac4822236f0b"
+    },
+    {
+      "path": "examples/workshop-photos.js",
+      "sha": "1e4078b520d53a633f9c41c1b15d3f28babe94b0"
+    },
+    {
+      "path": "examples/workshop.html",
+      "sha": "da46e9dc2e76a9eaa73bf27db6286b446b62cd4a"
+    },
+    {
+      "path": "examples/workshop.js",
+      "sha": "da71ca4f48e9c3fde46406e820028363f948805f"
+    },
+    {
+      "path": "references/architecture.md",
+      "sha": "ff021e941fbc933c2b22a2a2ad8322495b8b9ccc"
+    },
+    {
+      "path": "references/brief-template.md",
+      "sha": "dab54bef77e7b686ba021b98fa3c7a8a96ef37b7"
+    },
+    {
+      "path": "references/doodle.md",
+      "sha": "1792477aaca38fb37f230d281f9c2e308006658c"
+    },
+    {
+      "path": "references/found-motion.md",
+      "sha": "77aa44559598ac92533698b5201c73646c80f7e7"
+    },
+    {
+      "path": "references/mixed-media.md",
+      "sha": "62d665f8fd9ca7d5e70d5daeb9fe05d7791aa79d"
+    },
+    {
+      "path": "references/motion.md",
+      "sha": "9b2982865099f926c756a4c9979ccb48d28f0901"
+    },
+    {
+      "path": "references/palettes.md",
+      "sha": "926c1862497f7c54d6b21b6cf87d30c461fe2baa"
+    },
+    {
+      "path": "references/paper3d.md",
+      "sha": "2c2032b407662bb3f34cc3af8ce8429abf4baefb"
+    },
+    {
+      "path": "references/redrawn-animation.md",
+      "sha": "0b2ea8eb50d23c944b61f44e80f0da8411929845"
+    },
+    {
+      "path": "references/reference-films.md",
+      "sha": "af9e36e3220358e562bd38720aec1d58e5a95a83"
+    },
+    {
+      "path": "references/sand.md",
+      "sha": "72fc96a062ef71175f4dc5386fa2b4b29f237fa7"
+    },
+    {
+      "path": "references/scenes.md",
+      "sha": "6babc1ac671c32d0590193ca83e3cfc73fda921e"
+    },
+    {
+      "path": "references/studio.md",
+      "sha": "395e644f14984bfc47e2776be0131c32a4eb6c30"
+    },
+    {
+      "path": "references/style.md",
+      "sha": "5350eb9a5c88e3fb56db87624b29a3d627f7403a"
+    },
+    {
+      "path": "scripts/package-lock.json",
+      "sha": "5733bc821e1d31247ae960c711920e62f1d4917e"
+    },
+    {
+      "path": "scripts/package.json",
+      "sha": "8716fedb8e7cf33b0cafaf81cfda05b3d98131cd"
+    },
+    {
+      "path": "scripts/photo.mjs",
+      "sha": "532040fa4622742ed33ea868343581557c923d11"
+    },
+    {
+      "path": "scripts/render.mjs",
+      "sha": "c19ec1f97bec54466f993c7d9e1a04679037342c"
+    },
+    {
+      "path": "scripts/roto.py",
+      "sha": "d288e7e73e4f19cd3a3147c3d50aba6fb8b11d49"
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "sha": "9c3a39f5dcf9582a9393bf6098cd2cc25d0258d8"
+    }
+  ],
+  "supplementalFiles": [
+    "LICENSE"
+  ],
+  "note": "copiedFiles is an exact byte-for-byte mirror of the pinned upstream skill tree. LICENSE is retained as supplemental attribution metadata; UPSTREAM.json is Maakrop provenance metadata."
+}

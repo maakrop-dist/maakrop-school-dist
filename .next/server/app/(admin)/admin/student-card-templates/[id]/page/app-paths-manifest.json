@@ -1,0 +1,3 @@
+{
+  "/(admin)/admin/student-card-templates/[id]/page": "app/(admin)/admin/student-card-templates/[id]/page.js"
+}

@@ -1,0 +1,1 @@
+module.exports=[406792,a=>{"use strict";var b=a.i(907997),c=a.i(820180);a.s(["default",0,function(){return(0,b.jsx)(c.RoutePageSkeleton,{variant:"feed"})}])},808041,function(a){a.n(a.i(406792))}];

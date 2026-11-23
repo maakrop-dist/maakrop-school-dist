@@ -1,0 +1,3 @@
+{
+  "/api/cron/purge-classwork-files/route": "app/api/cron/purge-classwork-files/route.js"
+}

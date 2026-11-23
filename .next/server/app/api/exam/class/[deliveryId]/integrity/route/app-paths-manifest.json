@@ -1,0 +1,3 @@
+{
+  "/api/exam/class/[deliveryId]/integrity/route": "app/api/exam/class/[deliveryId]/integrity/route.js"
+}

@@ -1,0 +1,1 @@
+module.exports=[939013,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ตรวจข้อสอบ");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},541584,function(a){a.n(a.i(939013))}];

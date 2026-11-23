@@ -1,0 +1,3 @@
+{
+  "/api/cron/reap-omr-scans/route": "app/api/cron/reap-omr-scans/route.js"
+}

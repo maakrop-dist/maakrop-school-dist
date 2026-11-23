@@ -1,0 +1,3 @@
+{
+  "/(admin)/admin/exam-decor/themes/[releaseId]/page": "app/(admin)/admin/exam-decor/themes/[releaseId]/page.js"
+}

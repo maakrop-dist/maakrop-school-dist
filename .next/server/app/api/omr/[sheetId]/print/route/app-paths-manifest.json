@@ -1,0 +1,3 @@
+{
+  "/api/omr/[sheetId]/print/route": "app/api/omr/[sheetId]/print/route.js"
+}

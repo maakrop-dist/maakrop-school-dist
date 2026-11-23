@@ -1,0 +1,38 @@
+{
+  "node": {
+    "40c7d4bcab1f17575680d3f964f612499042e3ba96": {
+      "workers": {
+        "app/community/c/[slug]/page": {
+          "moduleId": 70806,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setDisplayTimeZone",
+      "filename": "i18n/actions.ts"
+    },
+    "4050cf676161cfab129403048a36bf845fb382a58c": {
+      "workers": {
+        "app/community/c/[slug]/page": {
+          "moduleId": 70806,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setLocale",
+      "filename": "i18n/actions.ts"
+    },
+    "7fedbaea5ebe6a061fcf8cae667b27eef3d38ce6b9": {
+      "workers": {
+        "app/community/c/[slug]/page": {
+          "moduleId": 70806,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "toggleReaction",
+      "filename": "app/community/actions.ts"
+    }
+  },
+  "edge": {}
+}

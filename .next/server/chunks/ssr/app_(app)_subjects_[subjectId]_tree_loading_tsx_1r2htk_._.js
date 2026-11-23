@@ -1,0 +1,1 @@
+module.exports=[814045,a=>{"use strict";var b=a.i(907997),c=a.i(234219);a.s(["default",0,function(){return(0,b.jsx)(c.TeacherTreeManageSkeleton,{})}])},159496,function(a){a.n(a.i(814045))}];

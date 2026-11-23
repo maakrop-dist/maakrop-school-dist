@@ -1,0 +1,27 @@
+{
+  "node": {
+    "40c7d4bcab1f17575680d3f964f612499042e3ba96": {
+      "workers": {
+        "app/legal/signup-review/page": {
+          "moduleId": 71204,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setDisplayTimeZone",
+      "filename": "i18n/actions.ts"
+    },
+    "40fbd4be1d6bc5463da024202b045393a3908b24a7": {
+      "workers": {
+        "app/legal/signup-review/page": {
+          "moduleId": 71204,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitSignupLegalReviewAction",
+      "filename": "app/legal/signup-review/actions.ts"
+    }
+  },
+  "edge": {}
+}

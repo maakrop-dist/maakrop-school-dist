@@ -1,0 +1,3 @@
+{
+  "/api/auth/oauth2/consent/route": "app/api/auth/oauth2/consent/route.js"
+}

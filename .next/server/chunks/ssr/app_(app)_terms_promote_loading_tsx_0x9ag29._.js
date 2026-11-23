@@ -1,0 +1,1 @@
+module.exports=[826669,a=>{"use strict";var b=a.i(907997),c=a.i(918350);a.s(["default",0,function(){return(0,b.jsx)(c.TeacherPromoteTermSkeleton,{})}])},518316,function(a){a.n(a.i(826669))}];

@@ -1,0 +1,3 @@
+{
+  "/api/cron/expire-passes/route": "app/api/cron/expire-passes/route.js"
+}

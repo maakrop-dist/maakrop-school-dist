@@ -1,0 +1,3 @@
+{
+  "/api/school/teaching-plan-files/[fileId]/route": "app/api/school/teaching-plan-files/[fileId]/route.js"
+}

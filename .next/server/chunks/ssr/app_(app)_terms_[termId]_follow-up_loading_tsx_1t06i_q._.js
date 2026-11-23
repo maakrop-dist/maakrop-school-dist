@@ -1,0 +1,1 @@
+module.exports=[623271,a=>{"use strict";var b=a.i(907997),c=a.i(918350);a.s(["default",0,function(){return(0,b.jsx)(c.TeacherAttendanceStatsSkeleton,{})}])},261647,function(a){a.n(a.i(623271))}];

@@ -1,0 +1,1 @@
+module.exports=[628461,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("คอลเลกชันแฟ้มสะสมงาน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},241683,function(a){a.n(a.i(628461))}];

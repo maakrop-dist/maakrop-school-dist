@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,548463,e=>{"use strict";var t=e.i(271645);e.s(["MarkSeenOnMount",0,function({action:e}){let u=(0,t.useRef)(!1);return(0,t.useEffect)(()=>{u.current||(u.current=!0,e())},[e]),null}])}]);

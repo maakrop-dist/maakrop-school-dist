@@ -1,0 +1,3 @@
+{
+  "/api/cron/gc-board-images/route": "app/api/cron/gc-board-images/route.js"
+}

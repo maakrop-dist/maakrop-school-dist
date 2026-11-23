@@ -1,0 +1,3 @@
+{
+  "/api/ai/changes/[operationId]/revert/route": "app/api/ai/changes/[operationId]/revert/route.js"
+}

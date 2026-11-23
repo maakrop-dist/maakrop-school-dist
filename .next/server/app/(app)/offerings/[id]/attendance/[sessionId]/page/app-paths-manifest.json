@@ -1,0 +1,3 @@
+{
+  "/(app)/offerings/[id]/attendance/[sessionId]/page": "app/(app)/offerings/[id]/attendance/[sessionId]/page.js"
+}

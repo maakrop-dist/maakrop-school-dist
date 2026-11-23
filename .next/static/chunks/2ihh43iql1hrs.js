@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,890741,r=>{"use strict";var i=r.i(989970),g=r.i(883495),l=r.i(918202);i.gsap.registerPlugin(g.ScrollTrigger,l.DrawSVGPlugin),r.s([],779760),r.i(779760),r.s(["DrawSVGPlugin",()=>l.DrawSVGPlugin,"ScrollTrigger",()=>g.ScrollTrigger,"gsap",()=>i.gsap],890741)}]);

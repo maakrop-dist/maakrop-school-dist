@@ -1,0 +1,1 @@
+module.exports=[517244,a=>{a.v(b=>Promise.all(["server/chunks/ssr/lib_thai-geo_thai-geo_json_[json]_cjs_0wfpe-h._.js"].map(b=>a.l(b))).then(()=>b(784449)))}];

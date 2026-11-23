@@ -1,0 +1,11 @@
+var R=require("../../chunks/[turbopack]_runtime.js")("server/app/opengraph-image.png/route.js")
+R.c("server/chunks/[root-of-the-server]__0qie1_1._.js")
+R.c("server/chunks/node_modules_next_1lo724y._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@opentelemetry_api_index_1flpc8x.js")
+R.c("server/chunks/node_modules_next_dist_0htv03c._.js")
+R.c("server/chunks/node_modules_next_dist_0asya_d._.js")
+R.c("server/chunks/[root-of-the-server]__12uj088._.js")
+R.c("server/chunks/_0aeb4-d._.js")
+R.c("server/chunks/_next-internal_server_app_opengraph-image_png_route_actions_1qqahy8.js")
+R.m(18455)
+module.exports=R.m(18455).exports

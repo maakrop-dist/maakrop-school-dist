@@ -1,0 +1,1 @@
+module.exports=[660404,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("พิมพ์ ปพ.5 การเข้าเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},624338,function(a){a.n(a.i(660404))}];

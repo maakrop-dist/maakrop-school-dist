@@ -1,0 +1,3 @@
+{
+  "/(admin)/admin/communications/templates/[id]/page": "app/(admin)/admin/communications/templates/[id]/page.js"
+}

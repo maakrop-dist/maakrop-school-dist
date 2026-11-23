@@ -1,0 +1,1 @@
+module.exports=[938148,a=>a.a(async(b,c)=>{try{var d=a.i(6551),e=b([d]);[d]=e.then?(await e)():e,a.s(["readAiEconomicsSettings",()=>d.readAiEconomicsSettings]),c()}catch(a){c(a)}},!1)];

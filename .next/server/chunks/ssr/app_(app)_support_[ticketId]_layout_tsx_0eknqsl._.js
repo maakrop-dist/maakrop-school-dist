@@ -1,0 +1,1 @@
+module.exports=[95107,a=>a.a(async(b,c)=>{try{var d=a.i(112928),e=b([d]);async function f({params:a}){let{ticketId:b}=await a;return(0,d.supportTicketPageMetadata)(b)}[d]=e.then?(await e)():e,a.s(["default",0,function({children:a}){return a},"generateMetadata",0,f]),c()}catch(a){c(a)}},!1),73210,function(a){a.n(a.i(95107))}];

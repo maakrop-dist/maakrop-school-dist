@@ -1,0 +1,1 @@
+module.exports=[692141,a=>a.a(async(b,c)=>{try{var d=a.i(465728),e=b([d]);async function f({params:a}){let{termId:b,subjectId:c,roomId:e,kind:g}=await a;return(0,d.evaluationRoomPageMetadata)(b,c,e,g)}[d]=e.then?(await e)():e,a.s(["default",0,function({children:a}){return a},"generateMetadata",0,f]),c()}catch(a){c(a)}},!1),857029,function(a){a.n(a.i(692141))}];

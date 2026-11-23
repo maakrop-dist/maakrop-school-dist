@@ -1,0 +1,3 @@
+{
+  "/(app)/exams/[examId]/deliveries/[deliveryId]/omr/[sheetId]/scan/page": "app/(app)/exams/[examId]/deliveries/[deliveryId]/omr/[sheetId]/scan/page.js"
+}

@@ -1,0 +1,13 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/.well-known/workflow/v1/flow/route.js")
+R.c("server/chunks/[root-of-the-server]__1dr-mnl._.js")
+R.c("server/chunks/node_modules_next_dist_compiled_@opentelemetry_api_index_1flpc8x.js")
+R.c("server/chunks/[root-of-the-server]__12uj088._.js")
+R.c("server/chunks/[root-of-the-server]__19g9cxt._.js")
+R.c("server/chunks/node_modules_@workflow_world_dist_index_1_hos5a.js")
+R.c("server/chunks/_1v9v53u._.js")
+R.c("server/chunks/node_modules_1xak1b0._.js")
+R.c("server/chunks/node_modules_0uzd_0i._.js")
+R.c("server/chunks/node_modules_0bvsgdv._.js")
+R.c("server/chunks/_next-internal_server_app__well-known_workflow_v1_flow_route_actions_1a_r-5j.js")
+R.m(472223)
+module.exports=R.m(472223).exports

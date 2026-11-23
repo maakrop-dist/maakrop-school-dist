@@ -1,0 +1,3 @@
+{
+  "/api/exam/[token]/reactions/route": "app/api/exam/[token]/reactions/route.js"
+}

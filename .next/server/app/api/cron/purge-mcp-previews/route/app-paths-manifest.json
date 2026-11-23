@@ -1,0 +1,3 @@
+{
+  "/api/cron/purge-mcp-previews/route": "app/api/cron/purge-mcp-previews/route.js"
+}
