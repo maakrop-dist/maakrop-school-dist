@@ -1,5 +1,5 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/exam/[token]/opengraph-image/route.js")
-R.c("server/chunks/[root-of-the-server]__0aa_phe._.js")
+R.c("server/chunks/[root-of-the-server]__1lb17lo._.js")
 R.c("server/chunks/_1gd-5ua._.js")
 R.c("server/chunks/lib_1kegrr_._.js")
 R.c("server/chunks/lib_exams_0h-l7gl._.js")

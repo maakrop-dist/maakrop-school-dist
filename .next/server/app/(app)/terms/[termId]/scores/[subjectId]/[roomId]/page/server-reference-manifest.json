@@ -1,6 +1,6 @@
 {
   "node": {
-    "400666b16fa04bdd07408601f6bffcf8e6b5fa4519": {
+    "409ed81998088dcb9e2a28411ce5169b15531db0bf": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "40772ac3ecd295ba0ac2549c7c794f7277163eadc3": {
+    "40440ffbf6592feabf25601c6559743a9b511f1e36": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "4082c4e4e29afe354a969913d489b649d12a53221e": {
+    "4036aad478d98b1e84866a429e51843e6c306d2892": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "00dd2e0fdb3cc27dec092353e51d846efcb5b8a4c5": {
+    "008b5d2b1d1e58bd407029d955470c223d14b79749": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "009483624e7b840953887c87ebf3cd04f95d88e2ef": {
+    "0095a73c716d8b37376b5706c6a622aa81f19a1aff": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "406576eafd4d4c380867569b690a5d13233f080243": {
+    "40c4441b874b44b63a567267b9114bf2b494d69fcd": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "404e4f25cd8324ea6407a18640b01c57940ca5da45": {
+    "4050f2e71990f6763422a469c62084c6836c737f7a": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "401afa9b59d266ce6e34ac1277b9f1c4a1aa11f1ec": {
+    "400bbcdb821764a6beedcce29452c4381929ed7d36": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "406c6b355c5bf85cde7fd1490a97ce779b95effbe7": {
+    "40ded30a8af5a8419688dfefa36f9d4a41a44cb410": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40ba432c03b790193e5a73026e9728f0402e950b2e": {
+    "40d26b332668fd554068856f2d30ed1692eb3f304f": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4073625844c22cfef7fa4ae87e12339eb020423c6e": {
+    "40860ca16dceedfb96d49dec2b1d4dd3a39f4e196c": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "404d081a91d52864cb552ab2e531440899157f40d4": {
+    "40684b2d49985aeef35754eeb4c4bc56b61c00d10a": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4005e50009ddffa3d0664d7e19911e7a67fffec770": {
+    "40916e7258870e116b060588a4a986517db13f899e": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40974f014ea7345565020861f029872d27c39501c0": {
+    "40f11555a5fe6e3e54f40a53566a7004f342228155": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "60fa8a607a3a8f51c4f8ed0300bd87c6f377e06abc": {
+    "60c43c8311bd0c5e892981bd099445c589789a2b34": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40277fc08c6684fa6e53fb9c0a52f3dca61653be7e": {
+    "40be53b157979c465a2258a5b861743ba55edfdcec": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "408f3b8bc5d1d5f131300d697d639293e542b1ab0c": {
+    "40108d4d3d137cb017c4feea08fe8670e1d5c19026": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "408cdd65c44b4134bd4bb4002cd75fd14c5207b941": {
+    "401bbf81bab82ccb22b6dc5b444b915c9654b74411": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "402e28f12bf902a025bc92aef62bb8b242c15474f3": {
+    "40f22612a60125ffa08934fa4e9ffe90dd66ef9143": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "403a7bd74fac5140ddfd6d8f97d2a008b7b45fea6d": {
+    "4050863a36162e3787a00c5aad65c332f5149d141f": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "606fe3d9eac20ac2907b936de22d62ad894df9de9e": {
+    "60e66d1c590094890e86c28e73515b99a0634b0dac": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -231,7 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "6017833df11378a53874b0e785494155f149eb5784": {
+    "60d5d2b95dce6f9f20dc862804855aef9d642dba8e": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -242,7 +242,7 @@
       "exportedName": "previewFinalize",
       "filename": "app/(app)/terms/[termId]/scores/finalize-actions.ts"
     },
-    "60c3c51cfa26ac087e6d6a95b524664acd8baba086": {
+    "60f32194313e3473ba02b35b0ec6323ffb9ed2132d": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -253,7 +253,7 @@
       "exportedName": "finalizeRound1",
       "filename": "app/(app)/terms/[termId]/scores/finalize-actions.ts"
     },
-    "609e5674670b02b43f540727d8ebf4886dc9def4d9": {
+    "60daa2ce723fb9a07b4d3da411c4788b42e783a61f": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -264,7 +264,7 @@
       "exportedName": "finalizeRound2",
       "filename": "app/(app)/terms/[termId]/scores/finalize-actions.ts"
     },
-    "78f18c5bc6fe5981ce4218020476adb1e137baca1d": {
+    "788b2656705a067827bf054b400976802c7b9ada46": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -275,7 +275,7 @@
       "exportedName": "setRemediationWaiver",
       "filename": "app/(app)/terms/[termId]/scores/finalize-actions.ts"
     },
-    "70e72047b277c6f05ae7afa9ddde40db53634b2087": {
+    "70e7436a447b2767169166e967c16fcc5d06c29a4c": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -286,7 +286,7 @@
       "exportedName": "setFreeMode",
       "filename": "app/(app)/terms/[termId]/scores/finalize-actions.ts"
     },
-    "60a81d92608600b491b8eccd8b361fb501ea31f2e3": {
+    "60edcaa69ef7109b3ea1e3ab4d9923128c54fe4c59": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -297,7 +297,7 @@
       "exportedName": "cancelFinalization",
       "filename": "app/(app)/terms/[termId]/scores/finalize-actions.ts"
     },
-    "70b0de5f0cb0f07db987d5bd8fff8e620ff44af610": {
+    "70d1826a0dde3c332eded257a457e641ac4cca99da": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -308,7 +308,7 @@
       "exportedName": "createAssessment",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "78c3df419a48141eb59a281ea7797eb6006d06868a": {
+    "78012fa2e29f97fae11c87a45703f763f1f33d507a": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -319,7 +319,7 @@
       "exportedName": "updateAssessment",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "7f016d056eac2a3e8c5ec7a574cfa506053688f7f7": {
+    "7f7fbd0ddab7cdfd97634b889c44611bdd0a996dae": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -330,7 +330,7 @@
       "exportedName": "getAssessmentGroups",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "78dc15911b71c7e9d27ce3870f4a85e633d4956b51": {
+    "782643d367eef1cda883dbbb49307c17f9a559e0be": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -341,7 +341,7 @@
       "exportedName": "saveAssessmentGroups",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "70586ac3e4e3f58502d18e60cc3c5b92d249173238": {
+    "701cf979b3e3c03623cf2d063678e58140919daecb": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -352,7 +352,7 @@
       "exportedName": "upsertCutoff",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "60e63f9c0778dccc080ffcdf6775884c4eddcf03bc": {
+    "60e12e460041093818943cda2fc036f472889386c2": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -363,7 +363,7 @@
       "exportedName": "resolveScanStudent",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "70e5c16d85e1f849bfc73c8e4f240bab22913a2632": {
+    "70226ac9e1d4b28fd907f14ef5096ce553f0988524": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -374,7 +374,7 @@
       "exportedName": "upsertScore",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "70434fd50d1d2ef8352b6f725ced17328ee8535f23": {
+    "70ea5e1f384817f9d54788f51992bc26bb520687d2": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -385,7 +385,7 @@
       "exportedName": "saveGradingScheme",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "709a4c215cff3aafc0e35f1def6b4f166f822dcfd0": {
+    "707da4337916d139c341a6f012a3aaeb05a22c524e": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -396,7 +396,7 @@
       "exportedName": "saveScorePolicy",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "7f1af3dbab6ec0d6ce6939907e0dd34c0bb6f1f874": {
+    "7f2d6c9ae7c5647fb44b664f62d68aead712ffe7b9": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -407,7 +407,7 @@
       "exportedName": "listCopyTargets",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "70454dd63c68908133d6303c6cdc68dc365bd3399e": {
+    "7080bcaaa10f94258d8d34603aa414a61e494bbafd": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -418,7 +418,7 @@
       "exportedName": "copyToRooms",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "7fad0a7569d0ef9d4aac6eccf47e5939a893ddb1b9": {
+    "7f7c585759032ca8027d2c6fcf01d0be902728bb1b": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -429,7 +429,7 @@
       "exportedName": "listTemplates",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "601d30ff534db4cf474c3778012d3541260fb1ad7a": {
+    "60a80895147d444bd08fa9541e5a97d93fa3614f6a": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -440,7 +440,7 @@
       "exportedName": "saveAsTemplate",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "7f66db5c7815b33cbae675582a53313161323a639a": {
+    "7f5421c2f9edb99bf9415b44e888c34b008656f64e": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -451,7 +451,7 @@
       "exportedName": "listTemplateTargets",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "70230aa687e28ccc73707d185179cb9a5f3bd68e74": {
+    "70afc2ab474d4bbdb9a2102c9028c786552c014344": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -462,7 +462,7 @@
       "exportedName": "applyTemplateToRooms",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "40250fad2c2e38a2d95b7661d0a5f989cd42867d76": {
+    "4065f0bba42cdf628701d296fd14a3efbe70f16581": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -473,7 +473,7 @@
       "exportedName": "deleteTemplate",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "40820ac5b2c821fca346021062169e7aea288ba863": {
+    "40a22557c5138121494252c3006bc2562fa71de822": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -484,7 +484,7 @@
       "exportedName": "listSchoolTemplatesForApply",
       "filename": "app/(app)/terms/[termId]/scores/apply-school-template-action.ts"
     },
-    "4079018715012da1a7e4a10040661fdaee0ae2dbaf": {
+    "400918fcd78dcfc5a11ce8281f660b68d47976adb5": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -495,7 +495,7 @@
       "exportedName": "listSchoolTemplateTargets",
       "filename": "app/(app)/terms/[termId]/scores/apply-school-template-action.ts"
     },
-    "70808eda333513792494414da68424ea248fdb21c4": {
+    "706af99d6f7ce3b8695519d0b0721422ecd82c965e": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -506,7 +506,7 @@
       "exportedName": "applySchoolTemplateToRooms",
       "filename": "app/(app)/terms/[termId]/scores/apply-school-template-action.ts"
     },
-    "7fd9428eaef6392325088ef635740659ea7428fbcf": {
+    "7fc067e0e37e3b3ca80f92a7b926505fdf2d5d2e29": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -517,7 +517,7 @@
       "exportedName": "listImportTemplates",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "78119407ef60d7768e12377f4c63c5038b7a26564e": {
+    "7818292bbc889afb5286ba285cb907baf0cf264b9c": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -528,7 +528,7 @@
       "exportedName": "importTemplateIntoTerm",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "7f2bbae04170c16900e027b5902028aadb15d5d630": {
+    "7fd97a427dbcde4f8a65eacbf71fc6ae3abe5a8eea": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -539,7 +539,7 @@
       "exportedName": "importPersonalSources",
       "filename": "app/(app)/terms/[termId]/scores/import-actions.ts"
     },
-    "7fdc06bbf265fd66d17816f6c58d0217b0734c73f3": {
+    "7f83009d2cb9260a77447eff28f3ab396c04911dd3": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -550,7 +550,7 @@
       "exportedName": "importPreview",
       "filename": "app/(app)/terms/[termId]/scores/import-actions.ts"
     },
-    "7cdbad86a28f995b467870d7937a8ec8d5ae572562": {
+    "7cc08194b6a492e89c0b8b75e571f6f4e722861090": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -561,7 +561,7 @@
       "exportedName": "importCommit",
       "filename": "app/(app)/terms/[termId]/scores/import-actions.ts"
     },
-    "703ba7cdf81d39401074775631f0d520a954629347": {
+    "70b200a5b8fc3bf0615ce5f6c3f1c473e61924eb33": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -572,7 +572,7 @@
       "exportedName": "togglePublish",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "707915d90fb2544d79c92da7430d560a3dc8a3ff0e": {
+    "702f58708dbc2041ebffd85ee9b2fd266f9503be36": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -583,7 +583,7 @@
       "exportedName": "publishAll",
       "filename": "app/(app)/terms/[termId]/scores/actions.ts"
     },
-    "701000e477c0421adfdb04e867d8b795ed138c2670": {
+    "706188d9735b6a28735d7dff14b3ec506c15178ba8": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -594,7 +594,7 @@
       "exportedName": "deleteAssessment",
       "filename": "app/(app)/terms/[termId]/scores/delete-assessment-action.ts"
     },
-    "60efde9d4855fb1edff575efe6a26a6be4f3c0406e": {
+    "60c28f38b33f96bb7bf48c134e8658971c5a7de9a0": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -605,7 +605,7 @@
       "exportedName": "submitScoreToRegistrar",
       "filename": "app/(app)/terms/[termId]/submit-actions.ts"
     },
-    "60de75f6f51828c071eb6e6a9ff38e8a108f963e56": {
+    "60020271f538e741b33ae4c77d4112e747b561b9a2": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,
@@ -616,7 +616,7 @@
       "exportedName": "submitAttendanceToRegistrar",
       "filename": "app/(app)/terms/[termId]/submit-actions.ts"
     },
-    "60f70353294e90e25a793c7104a7b672c1fe0c4bb8": {
+    "602411f296c18c652a9d4e93fe471119d71824eb08": {
       "workers": {
         "app/(app)/terms/[termId]/scores/[subjectId]/[roomId]/page": {
           "moduleId": 321849,

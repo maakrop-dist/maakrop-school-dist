@@ -1,5 +1,5 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/classwork/[classworkId]/zip/route.js")
-R.c("server/chunks/[root-of-the-server]__0e2ggna._.js")
+R.c("server/chunks/[root-of-the-server]__0z9elj0._.js")
 R.c("server/chunks/_1gd-5ua._.js")
 R.c("server/chunks/lib_1kegrr_._.js")
 R.c("server/chunks/lib_03w0z4y._.js")

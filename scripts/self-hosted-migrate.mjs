@@ -188,8 +188,18 @@ try {
     await client.query(readFileSync(legacyFksPath, "utf8"));
   }
 
-  // Always reconcile runtime grants for maakrop_service & app_rls (functions, tables, sequences)
-  console.log("[migrate] Reconciling runtime grants for maakrop_service and app_rls...");
+  // Always reconcile enum/nullability parity + runtime grants (runs even when 0 new migrations)
+  console.log("[migrate] Reconciling schema parity & runtime grants for maakrop_service and app_rls...");
+  await client.query(`ALTER TYPE "public"."membership_status" ADD VALUE IF NOT EXISTS 'suspended'`);
+  await client.query(`ALTER TYPE "public"."enrollment_change_type" ADD VALUE IF NOT EXISTS 'promote'`);
+  await client.query(`
+    DO $$
+    BEGIN
+      IF to_regclass('public.combined_group') IS NOT NULL THEN
+        ALTER TABLE "public"."combined_group" ALTER COLUMN "workspace_id" DROP NOT NULL;
+      END IF;
+    END $$;
+  `);
   await client.query(`
     DO $$
     DECLARE r record;

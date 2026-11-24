@@ -392,3 +392,6 @@ ALTER TYPE "public"."subscription_plan" ADD VALUE IF NOT EXISTS 'school_annual';
 ALTER TYPE "public"."enrollment_change_type" ADD VALUE IF NOT EXISTS 'graduate';
 ALTER TYPE "public"."enrollment_change_type" ADD VALUE IF NOT EXISTS 'retain';
 ALTER TYPE "public"."enrollment_end_reason" ADD VALUE IF NOT EXISTS 'promoted';
+ALTER TYPE "public"."membership_status" ADD VALUE IF NOT EXISTS 'suspended';
+ALTER TYPE "public"."enrollment_change_type" ADD VALUE IF NOT EXISTS 'promote';
+ALTER TABLE "combined_group" ALTER COLUMN "workspace_id" DROP NOT NULL;

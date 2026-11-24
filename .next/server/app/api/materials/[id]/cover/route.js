@@ -1,7 +1,7 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/materials/[id]/cover/route.js")
 R.c("server/chunks/_1gd-5ua._.js")
 R.c("server/chunks/lib_1kegrr_._.js")
-R.c("server/chunks/[root-of-the-server]__1nqbfu_._.js")
+R.c("server/chunks/[root-of-the-server]__0wskdjs._.js")
 R.c("server/chunks/node_modules_0ncpbf8._.js")
 R.c("server/chunks/_0dcxzeu._.js")
 R.c("server/chunks/node_modules_next_dist_compiled_@opentelemetry_api_index_1flpc8x.js")

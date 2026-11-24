@@ -1,6 +1,6 @@
 {
   "node": {
-    "400666b16fa04bdd07408601f6bffcf8e6b5fa4519": {
+    "409ed81998088dcb9e2a28411ce5169b15531db0bf": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "40772ac3ecd295ba0ac2549c7c794f7277163eadc3": {
+    "40440ffbf6592feabf25601c6559743a9b511f1e36": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "406576eafd4d4c380867569b690a5d13233f080243": {
+    "40c4441b874b44b63a567267b9114bf2b494d69fcd": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -33,7 +33,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "404e4f25cd8324ea6407a18640b01c57940ca5da45": {
+    "4050f2e71990f6763422a469c62084c6836c737f7a": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -44,7 +44,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "401afa9b59d266ce6e34ac1277b9f1c4a1aa11f1ec": {
+    "400bbcdb821764a6beedcce29452c4381929ed7d36": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -55,7 +55,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "406c6b355c5bf85cde7fd1490a97ce779b95effbe7": {
+    "40ded30a8af5a8419688dfefa36f9d4a41a44cb410": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -66,7 +66,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40ba432c03b790193e5a73026e9728f0402e950b2e": {
+    "40d26b332668fd554068856f2d30ed1692eb3f304f": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -77,7 +77,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4073625844c22cfef7fa4ae87e12339eb020423c6e": {
+    "40860ca16dceedfb96d49dec2b1d4dd3a39f4e196c": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -88,7 +88,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "404d081a91d52864cb552ab2e531440899157f40d4": {
+    "40684b2d49985aeef35754eeb4c4bc56b61c00d10a": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -99,7 +99,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4005e50009ddffa3d0664d7e19911e7a67fffec770": {
+    "40916e7258870e116b060588a4a986517db13f899e": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -110,7 +110,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40974f014ea7345565020861f029872d27c39501c0": {
+    "40f11555a5fe6e3e54f40a53566a7004f342228155": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -121,7 +121,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "60fa8a607a3a8f51c4f8ed0300bd87c6f377e06abc": {
+    "60c43c8311bd0c5e892981bd099445c589789a2b34": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -132,7 +132,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40277fc08c6684fa6e53fb9c0a52f3dca61653be7e": {
+    "40be53b157979c465a2258a5b861743ba55edfdcec": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -143,7 +143,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "408f3b8bc5d1d5f131300d697d639293e542b1ab0c": {
+    "40108d4d3d137cb017c4feea08fe8670e1d5c19026": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -154,7 +154,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "408cdd65c44b4134bd4bb4002cd75fd14c5207b941": {
+    "401bbf81bab82ccb22b6dc5b444b915c9654b74411": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -165,7 +165,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "4073452698c4302410c2326922bace237d1aa8b0ae": {
+    "402eb3408aa1507d6407beec7221ef0e614f63e7e2": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -176,7 +176,7 @@
       "exportedName": "setSchoolTermContext",
       "filename": "app/(school)/school/term-context-actions.ts"
     },
-    "00dd2e0fdb3cc27dec092353e51d846efcb5b8a4c5": {
+    "008b5d2b1d1e58bd407029d955470c223d14b79749": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -187,7 +187,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "009483624e7b840953887c87ebf3cd04f95d88e2ef": {
+    "0095a73c716d8b37376b5706c6a622aa81f19a1aff": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -198,7 +198,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "402e28f12bf902a025bc92aef62bb8b242c15474f3": {
+    "40f22612a60125ffa08934fa4e9ffe90dd66ef9143": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "403a7bd74fac5140ddfd6d8f97d2a008b7b45fea6d": {
+    "4050863a36162e3787a00c5aad65c332f5149d141f": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "606fe3d9eac20ac2907b936de22d62ad894df9de9e": {
+    "60e66d1c590094890e86c28e73515b99a0634b0dac": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -231,7 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "40dedd2714dfb1f405e85453540429bca8b824131f": {
+    "402f7ec83d790753e91df5f61e25a098648030a5c7": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -242,7 +242,7 @@
       "exportedName": "connectSchoolDomain",
       "filename": "app/(school)/school/settings/domain-actions.ts"
     },
-    "405db4941f8d4a0edde246c7be6e3b40cb87ce356a": {
+    "402c8aa57941e7c58bb11dec85c15853831dfa196f": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -253,7 +253,7 @@
       "exportedName": "verifySchoolDomain",
       "filename": "app/(school)/school/settings/domain-actions.ts"
     },
-    "40c4fa4941d1f4ff495e90ce652fc1edc6fde0eeb6": {
+    "409496ee98f209cb07886f1264912850ff49183cf5": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -264,7 +264,7 @@
       "exportedName": "removeSchoolDomain",
       "filename": "app/(school)/school/settings/domain-actions.ts"
     },
-    "60875fb55838942db624283f356cd47cf880369a06": {
+    "60c756ae4fbd93a94f055028c179a10838866c8a50": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -275,7 +275,7 @@
       "exportedName": "enableSchoolDomain",
       "filename": "app/(school)/school/settings/domain-actions.ts"
     },
-    "404d4bc034ab61a87f274a3c66c2244ce436be17ed": {
+    "40d0f0ffc414d526b2f8c34d3cf33eb54cd2583393": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -286,7 +286,7 @@
       "exportedName": "setGradeReleasePolicy",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "60b10f33a56babc5eae976159f49f955c783326eb8": {
+    "6076ae4169b0aa5390e5462fb7e98160b47b45242e": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -297,7 +297,7 @@
       "exportedName": "announceTermGrades",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "40277abfc86b804344d77369efa1fa1d0cbae6c105": {
+    "40a9aeee99d451bea70f95dd6e53ef959fdd781525": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -308,7 +308,7 @@
       "exportedName": "setSchoolAiAssistant",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "409e409f8c27592b323c4e45f614540b2c82b13d67": {
+    "40ac34c83085dff5bd8a38cedbc0dd72d3f23b210b": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -319,7 +319,7 @@
       "exportedName": "setSchoolDefaultInstructionalWeeks",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "6041991a84832a13c7e88d542336d42c79ff497fcf": {
+    "605560b1a1636e2aa99f8a27dfab57ebe951498f68": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -330,7 +330,7 @@
       "exportedName": "setTermInstructionalWeeks",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "0023d3847ba04eef19dfbeeebfef74a7d1df1f2415": {
+    "0054863c9497e61402734011b0561f99279e2e3e46": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -341,7 +341,7 @@
       "exportedName": "removeSchoolProfileLogo",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "40bf8b6e9e3e8f9dd262ec50a77cf5f9b530b92761": {
+    "406d4f5818bd1789d83a4413438cad7f5663b78bfe": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -352,7 +352,7 @@
       "exportedName": "updateSchoolProfile",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "40a2c448931e752a3f55de30544fc83be1f71fa42f": {
+    "409d3f9131500d177a19c740828711177c67fe5628": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -363,7 +363,7 @@
       "exportedName": "uploadSchoolProfileLogo",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "603bf50fd05778745670f53dcb75b8dbfab95cfcf1": {
+    "60687ab442f2649bb372bfde65d794db8976daf876": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -374,7 +374,7 @@
       "exportedName": "updateSchoolProfileAction",
       "filename": "app/(admin)/admin/schools/actions.ts"
     },
-    "40f34ab5a691e371d05267abf0ac620ea4ba06108a": {
+    "40c61a7599ec8adac7aaccc30b5607aa8d86cd66a2": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,
@@ -385,7 +385,7 @@
       "exportedName": "setSchoolDefaultColor",
       "filename": "app/(school)/school/settings/actions.ts"
     },
-    "40681106f228ed78e899d78f730f555013fe64934c": {
+    "40f2f824e3558879545e5511f1fa77c817fa24821c": {
       "workers": {
         "app/(school)/school/settings/page": {
           "moduleId": 907811,

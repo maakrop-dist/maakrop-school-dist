@@ -1,5 +1,5 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/cron/purge-classwork-files/route.js")
-R.c("server/chunks/[root-of-the-server]__0lztgzd._.js")
+R.c("server/chunks/[root-of-the-server]__01692ps._.js")
 R.c("server/chunks/node_modules_next_dist_compiled_@opentelemetry_api_index_1flpc8x.js")
 R.c("server/chunks/_0dcxzeu._.js")
 R.c("server/chunks/_0ms8app._.js")
