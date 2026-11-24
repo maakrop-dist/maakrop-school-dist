@@ -59,15 +59,32 @@ try {
     )
   `);
 
-  // If public schema was reset (e.g. DROP SCHEMA public CASCADE) without dropping drizzle schema,
-  // clear stale migration history so all migrations replay cleanly from scratch.
+  // If public schema was partially wiped (core tables account, auth_user, school are ALL missing),
+  // clear stale migration history + orphaned empty enums/tables so 0000..0260 replay cleanly from scratch.
   const coreCheck = await client.query(
     `SELECT to_regclass('public.account') IS NOT NULL AS has_account,
-            to_regclass('public.auth_user') IS NOT NULL AS has_auth_user`,
+            to_regclass('public.auth_user') IS NOT NULL AS has_auth_user,
+            to_regclass('public.school') IS NOT NULL AS has_school`,
   );
-  if (!coreCheck.rows[0]?.has_account && !coreCheck.rows[0]?.has_auth_user) {
-    console.log("[migrate] Core tables missing — resetting stale drizzle.__drizzle_migrations history...");
+  if (!coreCheck.rows[0]?.has_account && !coreCheck.rows[0]?.has_auth_user && !coreCheck.rows[0]?.has_school) {
+    console.log("[migrate] Core tables missing — resetting stale migration history & orphaned empty types/tables...");
     await client.query(`TRUNCATE TABLE "drizzle"."__drizzle_migrations"`);
+    await client.query(`
+      DO $$
+      DECLARE r record;
+      BEGIN
+        FOR r IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
+          EXECUTE format('DROP TABLE IF EXISTS public.%I CASCADE', r.tablename);
+        END LOOP;
+        FOR r IN
+          SELECT t.typname
+          FROM pg_type t JOIN pg_namespace n ON n.oid = t.typnamespace
+          WHERE n.nspname = 'public' AND t.typtype = 'e'
+        LOOP
+          EXECUTE format('DROP TYPE IF EXISTS public.%I CASCADE', r.typname);
+        END LOOP;
+      END $$;
+    `);
   }
 
   const appliedRes = await client.query(`SELECT hash FROM "drizzle"."__drizzle_migrations"`);
