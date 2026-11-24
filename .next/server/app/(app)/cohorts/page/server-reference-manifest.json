@@ -1,6 +1,6 @@
 {
   "node": {
-    "409ed81998088dcb9e2a28411ce5169b15531db0bf": {
+    "4096deb9437541a64a97929fbfa36115adbddae2a1": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "40440ffbf6592feabf25601c6559743a9b511f1e36": {
+    "40712a0e7cba9db034f4b9f559a83c5ca75ac05845": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "4036aad478d98b1e84866a429e51843e6c306d2892": {
+    "403517087c7d35eefc13537d29125f0ffe62700498": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "008b5d2b1d1e58bd407029d955470c223d14b79749": {
+    "00d6897ac4d02284296abba09e927124f066a87aab": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "0095a73c716d8b37376b5706c6a622aa81f19a1aff": {
+    "00c01d5b73e273e7a61b21c18eea2f2d2a7af27883": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40c4441b874b44b63a567267b9114bf2b494d69fcd": {
+    "40fe6a14441ce7a9fcffa29861e4ba95ca93ca1819": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "4050f2e71990f6763422a469c62084c6836c737f7a": {
+    "404898e29e07ad8971a5d77fbbddf0865f9f1018f6": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "400bbcdb821764a6beedcce29452c4381929ed7d36": {
+    "404f42242e5817c6c5722b531f655d1ae1acbc44d6": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40ded30a8af5a8419688dfefa36f9d4a41a44cb410": {
+    "40d882ad71848b091feadf672e55c55b619cd6be15": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d26b332668fd554068856f2d30ed1692eb3f304f": {
+    "40ee567d99f30ce952f778fb6b4dee99d3b806d1ab": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40860ca16dceedfb96d49dec2b1d4dd3a39f4e196c": {
+    "4042359fa87fd44ff15b0c24391786b607219c4c06": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40684b2d49985aeef35754eeb4c4bc56b61c00d10a": {
+    "4004d7c226cc3f14b380a8d8d3d327675fcd5181a5": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40916e7258870e116b060588a4a986517db13f899e": {
+    "40c35b54edc6276e7853faf4656a44177874875047": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40f11555a5fe6e3e54f40a53566a7004f342228155": {
+    "40a5b31b9ef1034f94e8a641b3f09a457e95f48051": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "60c43c8311bd0c5e892981bd099445c589789a2b34": {
+    "602cdce712dd5283fd8249490149f65bcb2519373f": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40be53b157979c465a2258a5b861743ba55edfdcec": {
+    "401d40206e49e10c07371e65a93313092919c0a2ae": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40108d4d3d137cb017c4feea08fe8670e1d5c19026": {
+    "40ceeb781eac523d669c686fad93bb3009de106886": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "401bbf81bab82ccb22b6dc5b444b915c9654b74411": {
+    "4050265df52cdfae128dd3644dbf98c7cf82d9b442": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40f22612a60125ffa08934fa4e9ffe90dd66ef9143": {
+    "4037106d148702ba36a1642e2de0885c2232ffd613": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "4050863a36162e3787a00c5aad65c332f5149d141f": {
+    "406c98618abceeecde37eb501e15eba2133e495b4d": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "60e66d1c590094890e86c28e73515b99a0634b0dac": {
+    "6036debcdaa79cbb21de57733d759680505159a9ac": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -231,7 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "4039ab02d48f63e7e9d13286be48ca9ad3c7ecaa17": {
+    "406ff561cedcf65123ebd136a3ca74b279c45c6a91": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -242,7 +242,7 @@
       "exportedName": "createStudent",
       "filename": "app/(app)/students/actions.ts"
     },
-    "4023e826ef885595543c0dab8ca60426d3ed768da3": {
+    "40ab1495460c2daa857f80a16db1a04aafc6dcc0a4": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -253,7 +253,7 @@
       "exportedName": "updateStudent",
       "filename": "app/(app)/students/actions.ts"
     },
-    "40708387849a969d23856808f320e8ee948e6192fe": {
+    "400074181e6392f1b4c672cc3e2b0f6f7636a46f89": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -264,7 +264,7 @@
       "exportedName": "getStudentValues",
       "filename": "app/(app)/students/actions.ts"
     },
-    "603975d5f505a279e68794517af8acbfcc4a40cbb8": {
+    "60624c5c691a1a8470b162af82a29e3bb261fb2760": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -275,7 +275,7 @@
       "exportedName": "uploadStudentPhoto",
       "filename": "app/(app)/students/actions.ts"
     },
-    "406c3aad780e08fbe7f8832743abcb332cfa8fb3a9": {
+    "40501185398e5923bc3aa515d369e9f47e955536d2": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -286,7 +286,7 @@
       "exportedName": "removeStudentPhoto",
       "filename": "app/(app)/students/actions.ts"
     },
-    "7fc938f78c31445bb70f7cb951f1ca8bdc283ec901": {
+    "7f9baebc3fb53e5dfdb638ce34c15592ea10bf078c": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -297,7 +297,7 @@
       "exportedName": "createCohort",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "7f2f4fa6a1208b0f8a23db89f799a67f26366dd9bb": {
+    "7feb233ac6d52063a8db5cda75ad7bdbd6a37bf4a5": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -308,7 +308,7 @@
       "exportedName": "updateCohort",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "7f8fedac74bc812cb96816f71a5ec1a6ac755e8566": {
+    "7f610e7186769a6f95fc576d4c3703621541fbebbd": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -319,7 +319,7 @@
       "exportedName": "setCohortStatus",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "7f8bad99ba7779c99ceb50dc004eb362c403680723": {
+    "7f38bd0a4d159284b74ed7632b00345959a4f2ab7c": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -330,7 +330,7 @@
       "exportedName": "deleteCohort",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "7f433dd14d9ac96f645ac83f9b2d49164402280135": {
+    "7fc651e2c91a673aab1e9e3f4de2fa905238d4cc7a": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -341,7 +341,7 @@
       "exportedName": "generateCohortsFromTerm",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "7f91ad8d9feeacaf99a6e06397a6e35fa0a6f80282": {
+    "7f560c2c003405d0c42ca5e232eb735e5a9b473930": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -352,7 +352,7 @@
       "exportedName": "listCohortsForImport",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "7f92485b5f5469031a3445cd97c5d8ffafa79af421": {
+    "7f4e1b7b454db97ba2d1a8d2c017b04046fa962af9": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -363,7 +363,7 @@
       "exportedName": "importCohortsToTerm",
       "filename": "app/(app)/cohorts/actions.ts"
     },
-    "605d3a57477e50d1c98872ba85ccdf335292aec30a": {
+    "60635728c89140ba42d1602f7b641e5e8f688d5eaa": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -374,7 +374,7 @@
       "exportedName": "addCohortMembers",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "4065cf1b9473bacfe0a5bd54d64ad75e5bf9fc6311": {
+    "409714a0d64631252f3880b32126b5e830fc110b47": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -385,7 +385,7 @@
       "exportedName": "autoNumberMembers",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "403027aa49545b39f90443e02c0856d3542a5c7412": {
+    "40d01172f46bb65f55ac882f1b0fb6186b7dc5d26c": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -396,7 +396,7 @@
       "exportedName": "createStudentIntoCohort",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "402f153fa5dcca87a13b352d33e31d49228299ba7e": {
+    "400a46778a01cbf57936a6cdd59caac87c2c907f1d": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -407,7 +407,7 @@
       "exportedName": "markMemberLeft",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "4071c0cd89b735dfbefe31190a61859a4519811010": {
+    "40a2a3a992471ff599f64c6ca79c31cf9f3535f2cb": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -418,7 +418,7 @@
       "exportedName": "moveMember",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "40013dbaef8c57bc590cf8d29683a7e53eef6444ca": {
+    "40d16936d8b175bb9eb4e5ac5a686f75d31440e452": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -429,7 +429,7 @@
       "exportedName": "removeMember",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "40e4d49a3c2a274eee88cbca54a5a2893c6bf1443a": {
+    "4034b6fba00f9e8a649fffd21ef5223d3fdc9a4dc2": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -440,7 +440,7 @@
       "exportedName": "resumeMember",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "60590f444ff3b5539412806f64f7ca6cd36c80fad2": {
+    "602c08d93dd494be02dd55e03d835cdc812c4c9d83": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -451,7 +451,7 @@
       "exportedName": "setMemberNumber",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "701f943c9c305f592ff8559fb534d8648031a45cf4": {
+    "70da3e217a2e94a445063765afbc7b52d34e1364b4": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -462,7 +462,7 @@
       "exportedName": "setMemberNumberByStudent",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "4057924fb86e22eba6e007945f0808e96f4767a6b3": {
+    "40301b8156f448f60ca27a490da3d858e6bba12e89": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -473,7 +473,7 @@
       "exportedName": "suspendMember",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "4002c29ea76fcab0b1b78c49145b5ca97035e8e590": {
+    "401d4a370dbac9dc8c5fea867abf6ad8e3ad777925": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -484,7 +484,7 @@
       "exportedName": "undoMemberLeft",
       "filename": "app/(app)/cohorts/[id]/actions.ts"
     },
-    "6022f469070e177848235f69a92077acec60339117": {
+    "60418ba7472528ec41caa6dbf380556b31c129d643": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,
@@ -495,7 +495,7 @@
       "exportedName": "createCohortsBulk",
       "filename": "app/(app)/cohorts/bulk-create-actions.ts"
     },
-    "403436ee186cdd7db366228af6a98a42de534b6126": {
+    "405c6cf102b156f3f775bce5ed4809fedb91705535": {
       "workers": {
         "app/(app)/cohorts/page": {
           "moduleId": 918364,

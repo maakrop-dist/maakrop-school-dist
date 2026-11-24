@@ -1,7 +1,7 @@
 var R=require("../../../chunks/ssr/[turbopack]_runtime.js")("server/app/legal/history/page.js")
 R.c("server/chunks/ssr/lib_0vyzzfa._.js")
 R.c("server/chunks/ssr/lib_04g9w7o._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1oeapu8._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0s23ev3._.js")
 R.c("server/chunks/ssr/lib_self-hosted_0qg9h0p._.js")
 R.c("server/chunks/ssr/lib_0o_6duz._.js")
 R.c("server/chunks/ssr/_0x4mqgu._.js")

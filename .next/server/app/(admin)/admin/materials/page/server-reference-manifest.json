@@ -1,6 +1,6 @@
 {
   "node": {
-    "409ed81998088dcb9e2a28411ce5169b15531db0bf": {
+    "4096deb9437541a64a97929fbfa36115adbddae2a1": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "40440ffbf6592feabf25601c6559743a9b511f1e36": {
+    "40712a0e7cba9db034f4b9f559a83c5ca75ac05845": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "008b5d2b1d1e58bd407029d955470c223d14b79749": {
+    "00d6897ac4d02284296abba09e927124f066a87aab": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -33,7 +33,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "0095a73c716d8b37376b5706c6a622aa81f19a1aff": {
+    "00c01d5b73e273e7a61b21c18eea2f2d2a7af27883": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -44,7 +44,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40c4441b874b44b63a567267b9114bf2b494d69fcd": {
+    "40fe6a14441ce7a9fcffa29861e4ba95ca93ca1819": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -55,7 +55,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "4050f2e71990f6763422a469c62084c6836c737f7a": {
+    "404898e29e07ad8971a5d77fbbddf0865f9f1018f6": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -66,7 +66,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "400bbcdb821764a6beedcce29452c4381929ed7d36": {
+    "404f42242e5817c6c5722b531f655d1ae1acbc44d6": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -77,7 +77,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40ded30a8af5a8419688dfefa36f9d4a41a44cb410": {
+    "40d882ad71848b091feadf672e55c55b619cd6be15": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d26b332668fd554068856f2d30ed1692eb3f304f": {
+    "40ee567d99f30ce952f778fb6b4dee99d3b806d1ab": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -99,7 +99,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40860ca16dceedfb96d49dec2b1d4dd3a39f4e196c": {
+    "4042359fa87fd44ff15b0c24391786b607219c4c06": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -110,7 +110,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40684b2d49985aeef35754eeb4c4bc56b61c00d10a": {
+    "4004d7c226cc3f14b380a8d8d3d327675fcd5181a5": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -121,7 +121,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40916e7258870e116b060588a4a986517db13f899e": {
+    "40c35b54edc6276e7853faf4656a44177874875047": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -132,7 +132,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40f11555a5fe6e3e54f40a53566a7004f342228155": {
+    "40a5b31b9ef1034f94e8a641b3f09a457e95f48051": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -143,7 +143,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "60c43c8311bd0c5e892981bd099445c589789a2b34": {
+    "602cdce712dd5283fd8249490149f65bcb2519373f": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -154,7 +154,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40be53b157979c465a2258a5b861743ba55edfdcec": {
+    "401d40206e49e10c07371e65a93313092919c0a2ae": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -165,7 +165,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40108d4d3d137cb017c4feea08fe8670e1d5c19026": {
+    "40ceeb781eac523d669c686fad93bb3009de106886": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -176,7 +176,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "401bbf81bab82ccb22b6dc5b444b915c9654b74411": {
+    "4050265df52cdfae128dd3644dbf98c7cf82d9b442": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -187,7 +187,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40986ab52de48c788e7d62cdc4530ee91d80a87d6c": {
+    "40cb26a369ed9f325bab41ea63a06a6d9b9a50589b": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -198,7 +198,7 @@
       "exportedName": "createMaterialCategory",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "407b8c7b43e1b75220adb6de6719e1a8b89418bcca": {
+    "406b4db462d2543de716af3b52c1a4e9874f13ef8c": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -209,7 +209,7 @@
       "exportedName": "deleteMaterialCategory",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "408a46780ea1f10048cf56842d013bcfc6386ba269": {
+    "400b48b27a97ded601cd7bb27712b60f572432cf38": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -220,7 +220,7 @@
       "exportedName": "updateMaterialCategory",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "404d1952ccbf640df0d3e2ee9a2424a25e7167db3e": {
+    "4019f2d674e86ca47742dd88a7ef4f5da8cec9826f": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -231,7 +231,7 @@
       "exportedName": "createMaterial",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "408428ed0c7a25bc887ba7eaa6ae563795caa645e4": {
+    "40dd058e0d3dc1f27dbf70d5bb80d48ca021dc94a1": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -242,7 +242,7 @@
       "exportedName": "updateMaterial",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "405359a50347e00af77236c1552a13f252e877917c": {
+    "40cbfc04411fb102be04098c5bf23592f305302b40": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -253,7 +253,7 @@
       "exportedName": "requestMaterialUpload",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "7f5128d3ea01ab1387372bf82ea2d95fb7da2caa94": {
+    "7f7a97a60aa220cdec985c5c060a7978e79f449b8a": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -264,7 +264,7 @@
       "exportedName": "uploadCommunityImage",
       "filename": "app/community/actions.ts"
     },
-    "40161ab3b7ba84b418825b08274377167d3f3adba8": {
+    "40df150a2f18a56e54efb3c8451d31e55edf10d28e": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -275,7 +275,7 @@
       "exportedName": "uploadMaterialGuideImageAction",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "40c7d2d2e316ee38f2dd90dc321c141e33c0cffb2f": {
+    "40e29f121df659c94ec0c9b98dd1b62a17fe4e947d": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,
@@ -286,7 +286,7 @@
       "exportedName": "deleteMaterial",
       "filename": "app/(admin)/admin/materials/actions.ts"
     },
-    "60ff0792b5e7c9503797666a0b9e81c7a019698a64": {
+    "60ab180506e2573f3556de958a63883fd61212fff0": {
       "workers": {
         "app/(admin)/admin/materials/page": {
           "moduleId": 710612,

@@ -1,6 +1,6 @@
 {
   "node": {
-    "409ed81998088dcb9e2a28411ce5169b15531db0bf": {
+    "4096deb9437541a64a97929fbfa36115adbddae2a1": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "40440ffbf6592feabf25601c6559743a9b511f1e36": {
+    "40712a0e7cba9db034f4b9f559a83c5ca75ac05845": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "4036aad478d98b1e84866a429e51843e6c306d2892": {
+    "403517087c7d35eefc13537d29125f0ffe62700498": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "008b5d2b1d1e58bd407029d955470c223d14b79749": {
+    "00d6897ac4d02284296abba09e927124f066a87aab": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "0095a73c716d8b37376b5706c6a622aa81f19a1aff": {
+    "00c01d5b73e273e7a61b21c18eea2f2d2a7af27883": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "40c4441b874b44b63a567267b9114bf2b494d69fcd": {
+    "40fe6a14441ce7a9fcffa29861e4ba95ca93ca1819": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "4050f2e71990f6763422a469c62084c6836c737f7a": {
+    "404898e29e07ad8971a5d77fbbddf0865f9f1018f6": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "400bbcdb821764a6beedcce29452c4381929ed7d36": {
+    "404f42242e5817c6c5722b531f655d1ae1acbc44d6": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40ded30a8af5a8419688dfefa36f9d4a41a44cb410": {
+    "40d882ad71848b091feadf672e55c55b619cd6be15": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d26b332668fd554068856f2d30ed1692eb3f304f": {
+    "40ee567d99f30ce952f778fb6b4dee99d3b806d1ab": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40860ca16dceedfb96d49dec2b1d4dd3a39f4e196c": {
+    "4042359fa87fd44ff15b0c24391786b607219c4c06": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40684b2d49985aeef35754eeb4c4bc56b61c00d10a": {
+    "4004d7c226cc3f14b380a8d8d3d327675fcd5181a5": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40916e7258870e116b060588a4a986517db13f899e": {
+    "40c35b54edc6276e7853faf4656a44177874875047": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40f11555a5fe6e3e54f40a53566a7004f342228155": {
+    "40a5b31b9ef1034f94e8a641b3f09a457e95f48051": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "60c43c8311bd0c5e892981bd099445c589789a2b34": {
+    "602cdce712dd5283fd8249490149f65bcb2519373f": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40be53b157979c465a2258a5b861743ba55edfdcec": {
+    "401d40206e49e10c07371e65a93313092919c0a2ae": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40108d4d3d137cb017c4feea08fe8670e1d5c19026": {
+    "40ceeb781eac523d669c686fad93bb3009de106886": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "401bbf81bab82ccb22b6dc5b444b915c9654b74411": {
+    "4050265df52cdfae128dd3644dbf98c7cf82d9b442": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40f22612a60125ffa08934fa4e9ffe90dd66ef9143": {
+    "4037106d148702ba36a1642e2de0885c2232ffd613": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "4050863a36162e3787a00c5aad65c332f5149d141f": {
+    "406c98618abceeecde37eb501e15eba2133e495b4d": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "60e66d1c590094890e86c28e73515b99a0634b0dac": {
+    "6036debcdaa79cbb21de57733d759680505159a9ac": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -231,7 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "403989c560dea0cb8def20fb50d1eaf5c69908dd93": {
+    "409c3fb5ea779aa5e5f577bec538c5486760262ea4": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -242,7 +242,7 @@
       "exportedName": "markRecord",
       "filename": "app/(app)/attendance/block-guard-actions.ts"
     },
-    "4007b1c2f9388ebd30a5b757513d9ad181f2843938": {
+    "40b274dac2711d4981dd489e57933ec4c8121e4c35": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -253,7 +253,7 @@
       "exportedName": "fillAttendance",
       "filename": "app/(app)/attendance/block-guard-actions.ts"
     },
-    "401bf23fe3a7bbb04286295e27002db6e4f89fe34b": {
+    "401734dd9a0ad592c244375a846938f1aafcb5e867": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -264,7 +264,7 @@
       "exportedName": "bulkMark",
       "filename": "app/(app)/attendance/block-guard-actions.ts"
     },
-    "40ca5db0e5c8e5eded4f49c0176847b4e78cf56fb9": {
+    "40183c12150e9d650539f2b1798ca10cced6b5c5a9": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -275,7 +275,7 @@
       "exportedName": "markRecord",
       "filename": "app/(app)/attendance/block-actions.ts"
     },
-    "400f2953041f0488adfdc1a5085f3958f8a0b8bf50": {
+    "40f717a9d2665812b9da2806d95a208a6689d0e9c7": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -286,7 +286,7 @@
       "exportedName": "fillAttendance",
       "filename": "app/(app)/attendance/block-actions.ts"
     },
-    "4060751bca5b3104d4feddf1a359520b53baed28a2": {
+    "408ba3317a875e678b77efe838b4108a1c3bb52ac5": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -297,7 +297,7 @@
       "exportedName": "bulkMark",
       "filename": "app/(app)/attendance/block-actions.ts"
     },
-    "60a4429917063b0333463f103b5d0518041af67c74": {
+    "6080796c43baa534724139ff2042f42f086701ef40": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -308,7 +308,7 @@
       "exportedName": "setSessionMode",
       "filename": "app/(app)/attendance/block-actions.ts"
     },
-    "40d3c01e33cee3ef6bbaac0ceb12d87425d913bcf3": {
+    "401cbb1aabfc91ed7639ff46571a1a1160565ffbed": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -319,7 +319,7 @@
       "exportedName": "markByToken",
       "filename": "app/(app)/attendance/block-actions.ts"
     },
-    "40be8aedf8a342e1df0b640c011fe2b4d47f18a077": {
+    "40f23f1901e02706815dd83f1ecad98016bfa8fa16": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
@@ -330,7 +330,7 @@
       "exportedName": "deleteSession",
       "filename": "app/(app)/attendance/block-actions.ts"
     },
-    "706bf80ddb1942d725a5b81791cd0f38b45d0ef398": {
+    "70cb0f745bdfb0647ef0b7e334e25a17e60fea3c91": {
       "workers": {
         "app/(app)/terms/[termId]/attendance/[id]/page": {
           "moduleId": 111571,
