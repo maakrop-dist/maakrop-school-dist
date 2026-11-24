@@ -83,6 +83,13 @@ try {
         LOOP
           EXECUTE format('DROP TYPE IF EXISTS public.%I CASCADE', r.typname);
         END LOOP;
+        FOR r IN
+          SELECT p.oid::regprocedure::text AS fn
+          FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname = 'public' AND p.prokind = 'f' AND pg_get_userbyid(p.proowner) = current_user
+        LOOP
+          EXECUTE format('DROP FUNCTION IF EXISTS %s CASCADE', r.fn);
+        END LOOP;
       END $$;
     `);
   }
@@ -133,7 +140,9 @@ try {
     const tagHash = createHash("sha256").update(`tag:${entry.tag}`).digest("hex");
 
     console.log(`[migrate] Applying ${entry.tag}...`);
-    const cleanSql = sqlText.replaceAll("--> statement-breakpoint", "\n");
+    const cleanSql = sqlText
+      .replaceAll("--> statement-breakpoint", "\n")
+      .replace(/\bCREATE\s+FUNCTION\b/gi, "CREATE OR REPLACE FUNCTION");
     const needsNoTx = /\bCONCURRENTLY\b/i.test(cleanSql);
 
     try {
