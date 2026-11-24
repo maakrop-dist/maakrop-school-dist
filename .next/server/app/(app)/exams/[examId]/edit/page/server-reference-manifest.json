@@ -1,6 +1,6 @@
 {
   "node": {
-    "40a81f1cb1ea3fd101741d98f4d3d357b279e0448c": {
+    "400666b16fa04bdd07408601f6bffcf8e6b5fa4519": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "401ff063fbd888fdea02b1c1ce1bd7eadbb268f984": {
+    "40772ac3ecd295ba0ac2549c7c794f7277163eadc3": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "40de6bead3da36c96980ba02c4301c304e450217c0": {
+    "4082c4e4e29afe354a969913d489b649d12a53221e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "00c2362494aa52b37649af98aa6faab623e3febaea": {
+    "00dd2e0fdb3cc27dec092353e51d846efcb5b8a4c5": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "009bf3d5f5186100923421ca013d164e37b0cbd0a8": {
+    "009483624e7b840953887c87ebf3cd04f95d88e2ef": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "402f8bb5002dfcb41fe80c00486120d9fa1326a924": {
+    "406576eafd4d4c380867569b690a5d13233f080243": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "40650bee791fb5e54638cc15d3f43c7af4516d5539": {
+    "404e4f25cd8324ea6407a18640b01c57940ca5da45": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d62496367f5f15708d54cae84016563c650ec08d": {
+    "401afa9b59d266ce6e34ac1277b9f1c4a1aa11f1ec": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d2e6f4accf12d8a646e886c699713dd4a45e850d": {
+    "406c6b355c5bf85cde7fd1490a97ce779b95effbe7": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "4077aefe12717fd27c7f30d3f2e9affc1325dcde0a": {
+    "40ba432c03b790193e5a73026e9728f0402e950b2e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "402c052ccf1877f3bae0f1f5f447f74d236d61266c": {
+    "4073625844c22cfef7fa4ae87e12339eb020423c6e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40ce25cfc3deaf3f799051558576f49c329cc4e290": {
+    "404d081a91d52864cb552ab2e531440899157f40d4": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40f1027a2652b1f56b550fe21dd972b227c458fa9a": {
+    "4005e50009ddffa3d0664d7e19911e7a67fffec770": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4026316ad0c383ae7590efd546458b71114f4e7158": {
+    "40974f014ea7345565020861f029872d27c39501c0": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "6024a853a02493ea443c26950bf9612d7f336276e2": {
+    "60fa8a607a3a8f51c4f8ed0300bd87c6f377e06abc": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40d3f7a65b9512669215cebe02f755db6f520e26bb": {
+    "40277fc08c6684fa6e53fb9c0a52f3dca61653be7e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40165d0c4216788359ad479c40be6b063d72f01b56": {
+    "408f3b8bc5d1d5f131300d697d639293e542b1ab0c": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4090b38ea6398ecc9a061df93ed76c43190d70e49b": {
+    "408cdd65c44b4134bd4bb4002cd75fd14c5207b941": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "407d3ab49571ac2be23f74e0db3f33d86c410f05be": {
+    "402e28f12bf902a025bc92aef62bb8b242c15474f3": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "404e1782cb4f63f380114b722c3a9ba5a2cce891e3": {
+    "403a7bd74fac5140ddfd6d8f97d2a008b7b45fea6d": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "60ccbefbbe74ab6c354a7e66f0f5cc393749525c89": {
+    "606fe3d9eac20ac2907b936de22d62ad894df9de9e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -231,7 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "402115fdbb844a11168cb81bb268b55d8f70586e19": {
+    "40d94869421bb434b7151bcd53b159e2b585c98fc1": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -242,7 +242,7 @@
       "exportedName": "duplicateExamDraftAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "605d409075cdc017d982ebaed5897cce8d0afdedd3": {
+    "60d026bba16427d5410e9ad62b916216af2e4acfea": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -253,7 +253,7 @@
       "exportedName": "renameExamAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "60e622ac127a4e7a0bf6f34cadf98d67b80954213c": {
+    "60b61bbabed68d9ae717030429a1d10c80837acb12": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -264,7 +264,7 @@
       "exportedName": "setExamArchivedAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "601f2560c6c5b4ef47e2687ab75aa77ab316e4e72f": {
+    "60b5a7012b9b597b719c9b0995d08a2e696bae05de": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -275,7 +275,7 @@
       "exportedName": "uploadExamImageAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "787ab0a0220fabc121a9692ad73bbe287b5ddfd01c": {
+    "7875af88cde5a2aff7aa983b74893a249f989b6cb1": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -286,7 +286,7 @@
       "exportedName": "changeExamQuestionKindAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "6024008c8cf8bf1e895e5af9a0e28268fb8318cf85": {
+    "60749fdeb96ff1e41d940d39d351a74c7adc80e12b": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -297,7 +297,7 @@
       "exportedName": "deleteExamQuestionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "600398428d25e454b9baba6bb3b777d347bdd74e41": {
+    "601e2f29b4779599f43514b4fe92da0d1c3e520593": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -308,7 +308,7 @@
       "exportedName": "duplicateExamQuestionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "6094a0d9352784f70389747ac506721b05fbee328e": {
+    "60f750a3d825ff5127ee475fe8987094ee6ed35e6e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -319,7 +319,7 @@
       "exportedName": "restoreExamDraftAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "70a2a10d0009ffefbc1981026ffc3ecf50f0c02291": {
+    "703e9201a98918d27c73dfbe11fd328ed497cfd992": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -330,7 +330,7 @@
       "exportedName": "saveExamQuestionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "70a83cfcd3e437489d12dd60d5b108ece9edb010a2": {
+    "70f540d31e9e0512584026eff522d2dfe3f127c6be": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -341,7 +341,7 @@
       "exportedName": "saveQuestionRecipeAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "602342aa4d9854cf66cd5977af197ce14e1716249a": {
+    "6036b7aec2e87269c71334ec457e903383ed7279df": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -352,7 +352,7 @@
       "exportedName": "deleteExamSectionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "6015437d2a06d122f917edc1ef7c6da97a123a21d2": {
+    "608486f58a63b0a9a5cb7410f55abeffe1cea6fcba": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -363,7 +363,7 @@
       "exportedName": "duplicateExamSectionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "70a93302997f38777665f08e57060faec816241763": {
+    "70c929896e86f136970dfbb94513b3aec4d3b86395": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -374,7 +374,7 @@
       "exportedName": "saveExamSectionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "607ae9fe05006537b933f77531d418707f513fac6a": {
+    "6066f6da50a8863f554f9a5dc5b3e8ec6f181e6888": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -385,7 +385,7 @@
       "exportedName": "saveExamLabelStyleAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "60611637111ba3d63fcc2ae8fb78636a588b00c1cd": {
+    "605ecbd02ae55ccfedfcb73f8ddbfe2483878ec990": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -396,7 +396,7 @@
       "exportedName": "saveExamPresentationAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "605d302832b05832e7577899af327f164c99cb01c9": {
+    "6063d324f7a3f8fb3682ad947c3b9c5a90ab19a31d": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -407,7 +407,7 @@
       "exportedName": "saveExamStrictnessAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "7f301fe84c40fc38e28bbc2c7c82cf523c246e960c": {
+    "7fef480167974a2f840ffbdfa3bd852e63b559154b": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -418,7 +418,7 @@
       "exportedName": "uploadCommunityImage",
       "filename": "app/community/actions.ts"
     },
-    "70e2a50da036078e1c0aeaf2d6cead3333654ff361": {
+    "7047963eed7e36ddc5a56244739ea9778a8707600e": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -429,7 +429,7 @@
       "exportedName": "reorderExamLayoutAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "7e2667c7c26bc6e050e0c2b254b9358d4191acb5c5": {
+    "7e8b7a715e914e01e281b191aaf218ba003a54a628": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -440,7 +440,7 @@
       "exportedName": "createExamQuestionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "60136bc42ff6ee41b8baac91e8351a903faa49788b": {
+    "60f821c25d05453810cf2a24a62c67d43cc4f612b0": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -451,7 +451,7 @@
       "exportedName": "createExamSectionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "783b8e6123c85e882959edc2d91456dc51018a134e": {
+    "786330ee4fdb90e6ce9611de7fa5370a7f293fdf29": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -462,7 +462,7 @@
       "exportedName": "removeInsertedExamSectionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "7c08cb8f97619b2b9b10335879a9eeb013b03ac19a": {
+    "7cecb31dc4736ee2293d163458b2b9a54f4b251ed0": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -473,7 +473,7 @@
       "exportedName": "splitExamSectionAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "70d7b8abfa9eb1a2ba6224a8825fdd6bf44db8df39": {
+    "70ed8e6e083b3a88dfc432f2c805f5e7a6064a56ac": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -484,7 +484,7 @@
       "exportedName": "bulkUpdateExamQuestionsAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "6058274dbb586308e355252f9281ac7dee04124120": {
+    "60b45dee0c8c683f0c089dcf5abf570fbcfa587093": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -495,7 +495,7 @@
       "exportedName": "deleteExamQuestionsAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "6015b362b27da33180b5835a5ac3640ae5596c45c8": {
+    "60255c77d327ef4dd56c3fb25603e06f5ef61b935a": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -506,7 +506,7 @@
       "exportedName": "duplicateExamQuestionsAction",
       "filename": "app/(app)/exams/actions.ts"
     },
-    "70d36e57f5d83bfe98c9587fe1e160a80c07982add": {
+    "7021c751eef1d02f87e67c318c5f81e8436df01649": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -517,7 +517,7 @@
       "exportedName": "analyzeExamAnswerDistributionAction",
       "filename": "app/(app)/exams/answer-distribution-actions.ts"
     },
-    "7c34e43de86ce6e5c7e77bacebdda3cc776ae215ba": {
+    "7cfdce626096a90456bd38ef83935ec9a3913a27bd": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -528,7 +528,7 @@
       "exportedName": "previewExamAnswerDistributionAction",
       "filename": "app/(app)/exams/answer-distribution-actions.ts"
     },
-    "604466b86c67e22cb10f5ca484bf74179e4fa7aca2": {
+    "6036b67be7586353c30b0af6131edc073affbea519": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,
@@ -539,7 +539,7 @@
       "exportedName": "applyExamAnswerDistributionAction",
       "filename": "app/(app)/exams/answer-distribution-actions.ts"
     },
-    "604665fd7f1c742f0b6f1e0be6246f475a2d98ca7b": {
+    "6098bac990f93bb271750fc213083feedeeadd8eb6": {
       "workers": {
         "app/(app)/exams/[examId]/edit/page": {
           "moduleId": 844059,

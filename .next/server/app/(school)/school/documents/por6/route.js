@@ -33,5 +33,5 @@ R.c("server/chunks/lib_187ufgx._.js")
 R.c("server/chunks/node_modules_088g5u0._.js")
 R.c("server/chunks/lib_0y_62_h._.js")
 R.c("server/chunks/_next-internal_server_app_(school)_school_documents_por6_route_actions_1cu3a5i.js")
-R.m(471456)
-module.exports=R.m(471456).exports
+R.m(869164)
+module.exports=R.m(869164).exports

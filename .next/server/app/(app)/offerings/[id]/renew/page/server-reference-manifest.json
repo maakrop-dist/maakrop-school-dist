@@ -1,6 +1,6 @@
 {
   "node": {
-    "40a81f1cb1ea3fd101741d98f4d3d357b279e0448c": {
+    "400666b16fa04bdd07408601f6bffcf8e6b5fa4519": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "401ff063fbd888fdea02b1c1ce1bd7eadbb268f984": {
+    "40772ac3ecd295ba0ac2549c7c794f7277163eadc3": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "40de6bead3da36c96980ba02c4301c304e450217c0": {
+    "4082c4e4e29afe354a969913d489b649d12a53221e": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -33,7 +33,7 @@
       "exportedName": "setTeacherScope",
       "filename": "app/(app)/scope-actions.ts"
     },
-    "00c2362494aa52b37649af98aa6faab623e3febaea": {
+    "00dd2e0fdb3cc27dec092353e51d846efcb5b8a4c5": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -44,7 +44,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "009bf3d5f5186100923421ca013d164e37b0cbd0a8": {
+    "009483624e7b840953887c87ebf3cd04f95d88e2ef": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -55,7 +55,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "402f8bb5002dfcb41fe80c00486120d9fa1326a924": {
+    "406576eafd4d4c380867569b690a5d13233f080243": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -66,7 +66,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "40650bee791fb5e54638cc15d3f43c7af4516d5539": {
+    "404e4f25cd8324ea6407a18640b01c57940ca5da45": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -77,7 +77,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d62496367f5f15708d54cae84016563c650ec08d": {
+    "401afa9b59d266ce6e34ac1277b9f1c4a1aa11f1ec": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d2e6f4accf12d8a646e886c699713dd4a45e850d": {
+    "406c6b355c5bf85cde7fd1490a97ce779b95effbe7": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -99,7 +99,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "4077aefe12717fd27c7f30d3f2e9affc1325dcde0a": {
+    "40ba432c03b790193e5a73026e9728f0402e950b2e": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -110,7 +110,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "402c052ccf1877f3bae0f1f5f447f74d236d61266c": {
+    "4073625844c22cfef7fa4ae87e12339eb020423c6e": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -121,7 +121,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40ce25cfc3deaf3f799051558576f49c329cc4e290": {
+    "404d081a91d52864cb552ab2e531440899157f40d4": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -132,7 +132,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40f1027a2652b1f56b550fe21dd972b227c458fa9a": {
+    "4005e50009ddffa3d0664d7e19911e7a67fffec770": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -143,7 +143,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4026316ad0c383ae7590efd546458b71114f4e7158": {
+    "40974f014ea7345565020861f029872d27c39501c0": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -154,7 +154,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "6024a853a02493ea443c26950bf9612d7f336276e2": {
+    "60fa8a607a3a8f51c4f8ed0300bd87c6f377e06abc": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -165,7 +165,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40d3f7a65b9512669215cebe02f755db6f520e26bb": {
+    "40277fc08c6684fa6e53fb9c0a52f3dca61653be7e": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -176,7 +176,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40165d0c4216788359ad479c40be6b063d72f01b56": {
+    "408f3b8bc5d1d5f131300d697d639293e542b1ab0c": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -187,7 +187,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4090b38ea6398ecc9a061df93ed76c43190d70e49b": {
+    "408cdd65c44b4134bd4bb4002cd75fd14c5207b941": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -198,7 +198,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "407d3ab49571ac2be23f74e0db3f33d86c410f05be": {
+    "402e28f12bf902a025bc92aef62bb8b242c15474f3": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -209,7 +209,7 @@
       "exportedName": "submitLegalReviewAction",
       "filename": "app/legal/review/actions.ts"
     },
-    "404e1782cb4f63f380114b722c3a9ba5a2cce891e3": {
+    "403a7bd74fac5140ddfd6d8f97d2a008b7b45fea6d": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -220,7 +220,7 @@
       "exportedName": "dismissPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "60ccbefbbe74ab6c354a7e66f0f5cc393749525c89": {
+    "606fe3d9eac20ac2907b936de22d62ad894df9de9e": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -231,194 +231,7 @@
       "exportedName": "trackPlatformModalAction",
       "filename": "app/actions/platform-communications.ts"
     },
-    "4026a00467c4af601b3cd0d6a90f83e5704e319b4e": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "teacherStartReview",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "402ed9f30db2d1ec675d1c57ce1cf3db48265dc8ac": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "markOfferingRecordAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4045525fadc55a299d52bdec3be1e4f4a2625f5c20": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "respondTeacherInvite",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4050b34ee4ac91a53399167de69ca0c5f9fb1d7dd3": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "setOfferingSessionStatusAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "405a3984eea0a4750e8c42384446c622eff3c6416f": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "submitTeacherProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "405e3a8e4e371f33b929f42353dcfa77400eeb2d68": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "recallTeacherProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4076df5cc89d9bd0f1e4dbbdfbb0101159dc0b3ac6": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "teacherDecideProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "407e0373697099363cd75fa7b9800ebef3f514acdb": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "finalizeAttachmentAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "4080996f413fc0fad46002dcda625241a677ff8c35": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "openOfferingSessionAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40811c2b2059b36ef4e703d3f5b57f727099520cd7": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "createAttachmentUploadAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "408e6df4eb9d2a7438682b55294646a04e3b2e3ab5": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "startRenewalAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40996c80e6f64464a2d34bc392fbc5f6fe8cbf969e": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "saveTeacherProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40ac0809f79ce32d3e4a5d34fb080320e53461eaa6": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "submitOfferingAttendanceAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40b83053bd04ff3696e9182500518bcda0b9ab8af1": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "teacherCommentProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40c26445e41d1bd3a75664ff3b477683cb37377972": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "startTeacherProposal",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40c87846b3291d55514584ba509f2617b1d9addc49": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "fillOfferingSessionAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40d16952898eab3112dfdc7dfb7547160c267dce6c": {
-      "workers": {
-        "app/(app)/offerings/[id]/renew/page": {
-          "moduleId": 610890,
-          "async": true,
-          "codeHash": null
-        }
-      },
-      "exportedName": "removeAttachmentAction",
-      "filename": "app/(app)/offerings/actions.ts"
-    },
-    "40e01fc760668e411d0bb0094187e3f0d79d509b0e": {
+    "400d942468e7bad4a48fbd8173ce3d582c9b334de4": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -429,7 +242,84 @@
       "exportedName": "teacherApproveProposal",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "40fff6a54f3d104e0d02d52613aaddeca390565914": {
+    "401224c1ed120f948a9ff4cbbdf14f32a89693ebc0": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "startTeacherProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "4017e7e40d5fef6a4b661ea2e4ddd5e1ef91d392fb": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "openOfferingSessionAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "401fe0003bdc000836be051fc2d4a028fb79e32cb4": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "setOfferingSessionStatusAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "402efa145503cfcba3bcb33b8962fa761f2921a687": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "finalizeAttachmentAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "4032f7741ca3d7315f433117533a69ceeea93094a0": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "createAttachmentUploadAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40486d3898997f8f7ab685f777e0479fb5c69237a3": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "recallTeacherProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "4061a7c9dfcd77d91823eef4e4a1365ceb2ce2f15e": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "markOfferingRecordAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "4068bf1bb1afd0e046faa6adca957a7697c985538a": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,
@@ -440,7 +330,117 @@
       "exportedName": "attachmentDownloadAction",
       "filename": "app/(app)/offerings/actions.ts"
     },
-    "60feb1fcba7e448743dc587a4a957a6800a62c8157": {
+    "406c8ffd33efe8751e1aae0ef090fb5c9eb12f1c9a": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitOfferingAttendanceAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "406f9f520052a387ccf932565f3519459e8f684eeb": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "startRenewalAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "407affba0818d329735f35ede732fa82547691e461": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "fillOfferingSessionAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40955cf55166d99b8251e37a438413a281f17bba84": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitTeacherProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "409a4de85b648adea84204052fa344b02de7ede224": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "respondTeacherInvite",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40bc883b7d4b81c06247dbadaa28d26f2e42c10bd5": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "teacherCommentProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40bcb1ab4c67de9227d0202f0f2278294bc17cec0a": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "teacherDecideProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40ccb6eef6a7e44d0a616bd251eb94e726437204e4": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "removeAttachmentAction",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40df55cf13846941f8045f3207c639bd08635ffec2": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "saveTeacherProposal",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "40f3bfddb53fbf27f4629e597644f9c2ab14582932": {
+      "workers": {
+        "app/(app)/offerings/[id]/renew/page": {
+          "moduleId": 610890,
+          "async": true,
+          "codeHash": null
+        }
+      },
+      "exportedName": "teacherStartReview",
+      "filename": "app/(app)/offerings/actions.ts"
+    },
+    "608afef3d4b1c36e3d5d9eacdc392a5861df9da172": {
       "workers": {
         "app/(app)/offerings/[id]/renew/page": {
           "moduleId": 610890,

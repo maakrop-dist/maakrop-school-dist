@@ -59,6 +59,17 @@ try {
     )
   `);
 
+  // If public schema was reset (e.g. DROP SCHEMA public CASCADE) without dropping drizzle schema,
+  // clear stale migration history so all migrations replay cleanly from scratch.
+  const coreCheck = await client.query(
+    `SELECT to_regclass('public.account') IS NOT NULL AS has_account,
+            to_regclass('public.auth_user') IS NOT NULL AS has_auth_user`,
+  );
+  if (!coreCheck.rows[0]?.has_account && !coreCheck.rows[0]?.has_auth_user) {
+    console.log("[migrate] Core tables missing — resetting stale drizzle.__drizzle_migrations history...");
+    await client.query(`TRUNCATE TABLE "drizzle"."__drizzle_migrations"`);
+  }
+
   const appliedRes = await client.query(`SELECT hash FROM "drizzle"."__drizzle_migrations"`);
   const appliedHashes = new Set(appliedRes.rows.map((r) => String(r.hash)));
 
@@ -72,14 +83,15 @@ try {
   });
 
   // 1. Ensure pre-journal legacy enums exist idempotently before 0000..0263
-  const legacyEnumsPath = join(drizzleDir, "self-hosted-legacy-enums.sql");
+  const selfHostedSqlDir = join(drizzleDir, "self-hosted");
+  const legacyEnumsPath = join(selfHostedSqlDir, "legacy-enums.sql");
   if (pendingEntries.length > 0 && existsSync(legacyEnumsPath)) {
     console.log("[migrate] Applying idempotent legacy enums...");
     await client.query(readFileSync(legacyEnumsPath, "utf8"));
   }
 
-  const legacyTablesPath = join(drizzleDir, "self-hosted-legacy-tables.sql");
-  const rlsPoliciesPath = join(drizzleDir, "self-hosted-rls-policies.sql");
+  const legacyTablesPath = join(selfHostedSqlDir, "legacy-tables.sql");
+  const rlsPoliciesPath = join(selfHostedSqlDir, "rls-policies.sql");
   let legacyTablesApplied = false;
   let rlsPoliciesApplied = false;
 
@@ -144,7 +156,7 @@ try {
   }
 
   // Apply idempotent legacy foreign keys & indexes after all tables exist
-  const legacyFksPath = join(drizzleDir, "self-hosted-legacy-fks.sql");
+  const legacyFksPath = join(selfHostedSqlDir, "legacy-fks.sql");
   if (appliedCount > 0 && existsSync(legacyFksPath)) {
     console.log("[migrate] Applying idempotent legacy foreign keys & indexes...");
     await client.query(readFileSync(legacyFksPath, "utf8"));

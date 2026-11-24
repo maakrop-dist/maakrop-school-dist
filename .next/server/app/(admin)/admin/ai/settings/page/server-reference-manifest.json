@@ -1,6 +1,6 @@
 {
   "node": {
-    "40a81f1cb1ea3fd101741d98f4d3d357b279e0448c": {
+    "400666b16fa04bdd07408601f6bffcf8e6b5fa4519": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -11,7 +11,7 @@
       "exportedName": "setDisplayTimeZone",
       "filename": "i18n/actions.ts"
     },
-    "401ff063fbd888fdea02b1c1ce1bd7eadbb268f984": {
+    "40772ac3ecd295ba0ac2549c7c794f7277163eadc3": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -22,7 +22,7 @@
       "exportedName": "setLocale",
       "filename": "i18n/actions.ts"
     },
-    "00c2362494aa52b37649af98aa6faab623e3febaea": {
+    "00dd2e0fdb3cc27dec092353e51d846efcb5b8a4c5": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -33,7 +33,7 @@
       "exportedName": "completeGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "009bf3d5f5186100923421ca013d164e37b0cbd0a8": {
+    "009483624e7b840953887c87ebf3cd04f95d88e2ef": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -44,7 +44,7 @@
       "exportedName": "dismissGettingStarted",
       "filename": "lib/help/actions.ts"
     },
-    "402f8bb5002dfcb41fe80c00486120d9fa1326a924": {
+    "406576eafd4d4c380867569b690a5d13233f080243": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -55,7 +55,7 @@
       "exportedName": "markTourSeen",
       "filename": "lib/help/actions.ts"
     },
-    "40650bee791fb5e54638cc15d3f43c7af4516d5539": {
+    "404e4f25cd8324ea6407a18640b01c57940ca5da45": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -66,7 +66,7 @@
       "exportedName": "clearEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d62496367f5f15708d54cae84016563c650ec08d": {
+    "401afa9b59d266ce6e34ac1277b9f1c4a1aa11f1ec": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -77,7 +77,7 @@
       "exportedName": "saveEvaluationRatingsAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "40d2e6f4accf12d8a646e886c699713dd4a45e850d": {
+    "406c6b355c5bf85cde7fd1490a97ce779b95effbe7": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -88,7 +88,7 @@
       "exportedName": "saveEvaluationSummaryOverrideAction",
       "filename": "app/(app)/terms/[termId]/evaluations/actions.ts"
     },
-    "4077aefe12717fd27c7f30d3f2e9affc1325dcde0a": {
+    "40ba432c03b790193e5a73026e9728f0402e950b2e": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -99,7 +99,7 @@
       "exportedName": "removeTeachingLogAssetAction",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "402c052ccf1877f3bae0f1f5f447f74d236d61266c": {
+    "4073625844c22cfef7fa4ae87e12339eb020423c6e": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -110,7 +110,7 @@
       "exportedName": "saveManualTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40ce25cfc3deaf3f799051558576f49c329cc4e290": {
+    "404d081a91d52864cb552ab2e531440899157f40d4": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -121,7 +121,7 @@
       "exportedName": "saveScheduledTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40f1027a2652b1f56b550fe21dd972b227c458fa9a": {
+    "4005e50009ddffa3d0664d7e19911e7a67fffec770": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -132,7 +132,7 @@
       "exportedName": "updateTeachingLogContent",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4026316ad0c383ae7590efd546458b71114f4e7158": {
+    "40974f014ea7345565020861f029872d27c39501c0": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -143,7 +143,7 @@
       "exportedName": "createAssetUploadIntent",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "6024a853a02493ea443c26950bf9612d7f336276e2": {
+    "60fa8a607a3a8f51c4f8ed0300bd87c6f377e06abc": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -154,7 +154,7 @@
       "exportedName": "finalizeAssetUpload",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "40d3f7a65b9512669215cebe02f755db6f520e26bb": {
+    "40277fc08c6684fa6e53fb9c0a52f3dca61653be7e": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -165,7 +165,7 @@
       "exportedName": "resolveCaptureLesson",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "40165d0c4216788359ad479c40be6b063d72f01b56": {
+    "408f3b8bc5d1d5f131300d697d639293e542b1ab0c": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -176,7 +176,7 @@
       "exportedName": "deleteTeachingLog",
       "filename": "app/(app)/teaching-log-actions.ts"
     },
-    "4090b38ea6398ecc9a061df93ed76c43190d70e49b": {
+    "408cdd65c44b4134bd4bb4002cd75fd14c5207b941": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -187,7 +187,7 @@
       "exportedName": "createPortfolioWork",
       "filename": "app/(app)/portfolio/actions.ts"
     },
-    "4037fd6a4c5066bdf0beba1af90d38c5b1159621e8": {
+    "40722351ae09c813e6f7ee631b49f9e4a1c957f2c2": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -198,7 +198,7 @@
       "exportedName": "saveAiEconomics",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "407ff607c51a8317822c8e86b892b0105697e4ca96": {
+    "4095646b5b97794126b6cc9f05de2c6cfcfd2acfc8": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -209,7 +209,7 @@
       "exportedName": "setAiKillSwitch",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "406b7e68ff27503979572c76afc5eb25f91925d45a": {
+    "405521627f43bdbaca262feca4e4613eb73032977a": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -220,7 +220,7 @@
       "exportedName": "saveAiExecutionRouting",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40faf6d2f7c855e39841527ae05cb327beb768b9f0": {
+    "40b5fb7635c29c19e653c28de13deed5af81a1f38a": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -231,7 +231,7 @@
       "exportedName": "saveAiStatefulRuntimeSwitches",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40b9e3f170df16d950b1fe7d9e0845d4d13834efc5": {
+    "401dce78595ab72919b573d1c32a847c047c27b9ed": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -242,7 +242,7 @@
       "exportedName": "setAiInlineUiEnabled",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "4075384bc96a5bd45f833ddc3fab9c16d7f28c7535": {
+    "40590aa8ffcdf840cb075306531524dcbc213c2b2b": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -253,7 +253,7 @@
       "exportedName": "saveAiExecutionBudgetPolicy",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "408d3fa7c0537eeb00aeebcbcef2aaa8561a4d7263": {
+    "40aaa7541d16f6508607d430103b6a7bd938771890": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -264,7 +264,7 @@
       "exportedName": "setAiProviderEnabled",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "407fdbad20f88dea507c243b1dbef3d27a9e74c793": {
+    "403c65b8fb6190bf2ebe798419884014a3abc65ae2": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -275,7 +275,7 @@
       "exportedName": "saveAiVoiceSettings",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40150af28b0dcea4dada638541418fcda5539a87cd": {
+    "406f05d228a891d85bd87f5208387b9c6509be0c08": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -286,7 +286,7 @@
       "exportedName": "grantAdminCreditsAction",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "40776efdbb06f8909b0e416ec6c27dffd09e5fae8b": {
+    "40a6fa438978ed2d056d1e62630b0c2aa94aacfacc": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,
@@ -297,7 +297,7 @@
       "exportedName": "saveAiCreditOfferAction",
       "filename": "app/(admin)/admin/ai/actions.ts"
     },
-    "402795365a8f02486ca0901acfa148fd72b070c796": {
+    "40bd7d37fe5f7a7c4ef0faed6019f935068f62c57f": {
       "workers": {
         "app/(admin)/admin/ai/settings/page": {
           "moduleId": 891068,

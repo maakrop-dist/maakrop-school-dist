@@ -181,6 +181,9 @@
     "/school/export/[kind]": {},
     "/school/scheduler": {
       "maxDuration": 60
+    },
+    "/setup": {
+      "maxDuration": 300
     }
   }
 }
