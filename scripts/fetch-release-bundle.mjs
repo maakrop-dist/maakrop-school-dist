@@ -183,6 +183,8 @@ export function linkTurbopackExternals(rootDir, turbopackExternals) {
     const srcDir = join(rootDir, "node_modules", ...basePkg.split("/"));
     if (!existsSync(srcDir)) continue;
 
+    // Remove any dangling symlink left over from tar extraction on a different build path
+    rmSync(destDir, { recursive: true, force: true });
     mkdirSync(dirname(destDir), { recursive: true });
     try {
       const linkType = process.platform === "win32" ? "junction" : "dir";
