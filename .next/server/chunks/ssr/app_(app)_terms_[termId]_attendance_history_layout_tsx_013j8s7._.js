@@ -1,1 +1,0 @@
-module.exports=[28070,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ประวัติเช็กชื่อ");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},581506,function(a){a.n(a.i(28070))}];

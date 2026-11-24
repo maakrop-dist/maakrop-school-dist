@@ -1,1 +1,0 @@
-module.exports=[691849,a=>a.a(async(b,c)=>{try{var d=a.i(597135),e=b([d]);async function f({params:a}){let{termId:b,subjectId:c,roomId:e}=await a;return(0,d.scoreRoomPageMetadata)(b,c,e,"กรอกคะแนนรวม")}[d]=e.then?(await e)():e,a.s(["default",0,function({children:a}){return a},"generateMetadata",0,f]),c()}catch(a){c(a)}},!1),830033,function(a){a.n(a.i(691849))}];

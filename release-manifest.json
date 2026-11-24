@@ -1,8 +1,26 @@
 {
   "product": "maakrop-self-hosted-school",
   "version": "1.109.0",
-  "builtAt": "2026-11-24T12:24:13.694Z",
+  "builtAt": "2026-11-24T15:45:28.767Z",
   "nodeMinVersion": "20.0.0",
   "serverEntrySha256": "fa38261970d24836c5df509418dfefe4d5c67ab97c2b01fa2dbe9e59b718a4d0",
-  "signature": "4dq6fdEu2CHU-rB97xzHx-QCvyGQ_Xzbd7wKNy5S0a107HYQpg2lp0ZB3xbYlpQHYqL4nVMWw8NUb44FMKhHDA"
+  "bundle": {
+    "filename": "maakrop-bundle-v1.109.0-a2e9515.tar.gz",
+    "url": "https://pub-de2fe83b96564bb1909b0f1097936b90.r2.dev/self-hosted/maakrop-bundle-v1.109.0-a2e9515.tar.gz",
+    "sha256": "a1f8613f99058bfe27801918ad043200b3f812507b342bdd877e63ab5886d991",
+    "sizeBytes": 50842753
+  },
+  "turbopackExternals": [
+    "@aws-sdk/client-s3-ecbef8e33fd0b8f0",
+    "@better-auth/oauth-provider-d6456ced7e8cf916",
+    "@foliojs-fork/fontkit-51470a37d42364d8",
+    "@mathjax/src-5e040f02166affd2",
+    "better-auth-7619253b5b4ed814",
+    "ffmpeg-static-10162aab81a6ffb5",
+    "pdfmake-e50fddc6ea19a656",
+    "pg-587764f78a6c7a9c",
+    "postcss-9745a0d11e3197ae",
+    "sharp-20c6a5da84e2135f"
+  ],
+  "signature": "ckdbzuOrknGUv4aZ6Y1gB662gdVwpDOWNBRfBAtfI4yn1QK53mAUNxyqkBZz8kNxHNliLtUUhhbE_fcbQN2RAQ"
 }

@@ -1,1 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,859357,t=>{"use strict";t.s(["default",0,(t,e,r)=>{let s=r.create({trigger:t,start:"top 75%",once:!0,onEnter:()=>t.classList.add("is-playing")});return()=>s.kill()}])}]);

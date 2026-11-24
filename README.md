@@ -35,24 +35,28 @@
 
 ---
 
-## 2. วิธีติดตั้งแบบที่ 1 — โฮสต์บนเซิร์ฟเวอร์โรงเรียน (Windows / Linux · ไม่ต้องใช้ Docker)
+## 2. วิธีติดตั้งแบบที่ 1 — โฮสต์บนเซิร์ฟเวอร์โรงเรียน (Windows / Linux / macOS / ARM64 · ไม่ต้องใช้ Docker)
 
 **สิ่งที่ต้องมี:** Node.js 20+ และ PostgreSQL 15+ (หรือฐานข้อมูล PostgreSQL บน Cloud เช่น Neon / Supabase)
 
-1. แตกไฟล์ชุดติดตั้ง Maakrop Self-Hosted Release ลงในโฟลเดอร์ (เช่น `C:\maakrop` หรือ `/opt/maakrop`)
-2. (กรณีฐานข้อมูล Postgres ใหม่) รัน `scripts/init-self-hosted-db-roles.sql` เพื่อสร้าง role `app_rls` และ `maakrop_service`
-3. รันตัวช่วยตั้งค่าเริ่มต้น:
+1. Clone หรือดาวน์โหลด Repository ชุดติดตั้งลงในโฟลเดอร์ (เช่น `C:\maakrop` หรือ `/opt/maakrop`)
+2. ติดตั้งไลบรารี runtime ที่ตรงกับ OS/CPU ของเครื่องเซิร์ฟเวอร์ (เช่น Linux x64, ARM64, Windows Server, macOS):
    ```bash
-   node scripts/setup-server.mjs
+   npm install --omit=dev --ignore-scripts
+   ```
+3. (กรณีฐานข้อมูล Postgres ใหม่) รัน `scripts/init-self-hosted-db-roles.sql` เพื่อสร้าง role `app_rls` และ `maakrop_service`
+4. รันตัวช่วยตั้งค่าเริ่มต้น (ระบบจะดาวน์โหลดและตรวจสอบลายเซ็น Ed25519 + SHA-256 ของชุดรันไทม์จาก CDN อัตโนมัติ):
+   ```bash
+   npm run setup
    ```
    สคริปต์จะสร้างไฟล์ `.env`, สุ่ม `MAAKROP_MASTER_KEY` และ `MAAKROP_SETUP_TOKEN` และรัน Database Migration ให้โดยอัตโนมัติ
-4. เริ่มรันเซิร์ฟเวอร์:
+5. เริ่มรันเซิร์ฟเวอร์:
    ```bash
-   node server.js
+   npm start
    # หรือรันถาวรด้วย PM2:
    pm2 start server.js --name maakrop
    ```
-5. เปิดเบราว์เซอร์ไปที่หน้าเว็บโรงเรียน (`https://your-school-domain` หรือ `http://localhost:3000`) — **ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติทันที** → ยอมรับเงื่อนไข → วาง **License Key** ที่ได้รับจากทีมงาน → ตั้งค่าโรงเรียน หน้าแรก บัญชีแอดมินคนแรก และคีย์ที่ต้องการ (สามารถเลือก **Local Disk Storage** เพื่อเก็บไฟล์บนเครื่องโรงเรียนได้ทันทีโดยไม่ต้องสมัคร S3)
+6. เปิดเบราว์เซอร์ไปที่หน้าเว็บโรงเรียน (`https://your-school-domain` หรือ `http://localhost:3000`) — **ระบบจะพาเข้าสู่หน้าตั้งค่าเริ่มต้นให้อัตโนมัติทันที** → ยอมรับเงื่อนไข → วาง **License Key** ที่ได้รับจากทีมงาน → ตั้งค่าโรงเรียน หน้าแรก บัญชีแอดมินคนแรก และคีย์ที่ต้องการ (สามารถเลือก **Local Disk Storage** เพื่อเก็บไฟล์บนเครื่องโรงเรียนได้ทันทีโดยไม่ต้องสมัคร S3)
 
 ---
 
@@ -82,11 +86,13 @@
 ## 5. วิธีอัปเดตเวอร์ชันในอนาคตโดยไม่ต้องโฮสต์ใหม่
 
 - **บน Vercel (แนะนำแบบ Fork):** เปิดหน้า Private Fork ของโรงเรียนบน GitHub → กด **Sync fork → Update branch** → Vercel จะ Deploy เวอร์ชันใหม่ทับโดเมนเดิมอัตโนมัติ (ข้อมูลในฐานข้อมูลและไฟล์ใน R2/S3 อยู่ครบ 100%)
-- **บนเซิร์ฟเวอร์โรงเรียน (Node.js):** รันคำสั่ง:
+- **บนเซิร์ฟเวอร์โรงเรียน (Node.js):** ดึงโค้ดเวอร์ชันล่าสุดแล้วรันคำสั่งเดียว:
   ```bash
-  node scripts/update-self-hosted.mjs --from ./maakrop-release-vX.Y.Z
+  git pull
+  npm run update
   pm2 reload maakrop
   ```
+  *(หรือกรณีเซิร์ฟเวอร์ออฟไลน์ รัน `node scripts/update-self-hosted.mjs --from ./maakrop-release-vX.Y.Z`)*
   ไฟล์ `.env`, โฟลเดอร์ `storage/` และฐานข้อมูลเดิมจะถูกเก็บไว้ครบถ้วน 100%
 
 ---

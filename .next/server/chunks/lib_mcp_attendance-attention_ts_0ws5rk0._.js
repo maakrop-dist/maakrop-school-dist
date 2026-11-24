@@ -1,1 +1,0 @@
-module.exports=[301521,t=>t.a(async(e,n)=>{try{var a=t.i(835306),c=t.i(917493),i=e([a,c]);[a,c]=i.then?(await i)():i,t.s(["getAttendanceAttention",()=>a.getAttendanceAttention]),n()}catch(t){n(t)}},!1)];

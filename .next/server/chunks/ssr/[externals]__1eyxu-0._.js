@@ -1,1 +1,0 @@
-module.exports=[500874,(a,b,c)=>{b.exports=a.x("buffer",()=>require("buffer"))},427699,(a,b,c)=>{b.exports=a.x("events",()=>require("events"))},224361,(a,b,c)=>{b.exports=a.x("util",()=>require("util"))}];

@@ -1,1 +1,0 @@
-module.exports=[616831,a=>{"use strict";var b=a.i(572131),c=a.i(405050);let d=(0,c.createServerReference)("002dbd0466f4c346a56da2a908433ed7f01ddb9764",c.callServer,void 0,c.findSourceMapURL,"markAllRead");a.s(["MarkReadOnMount",0,function(){let a=(0,b.useRef)(!1);return(0,b.useEffect)(()=>{a.current||(a.current=!0,d())},[]),null}],616831)}];

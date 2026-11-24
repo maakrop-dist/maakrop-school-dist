@@ -1,1 +1,0 @@
-module.exports=[99693,a=>{"use strict";var b=a.i(907997),c=a.i(76585);a.s(["default",0,function(){return(0,b.jsx)(c.PortalTimetableNavSkeleton,{})}])},181730,function(a){a.n(a.i(99693))}];

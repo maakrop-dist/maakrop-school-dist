@@ -1,1 +1,0 @@
-module.exports=[921517,(e,r,t)=>{r.exports=e.x("http",()=>require("http"))},524836,(e,r,t)=>{r.exports=e.x("https",()=>require("https"))},504446,(e,r,t)=>{r.exports=e.x("net",()=>require("net"))},755004,(e,r,t)=>{r.exports=e.x("tls",()=>require("tls"))},792509,(e,r,t)=>{r.exports=e.x("url",()=>require("url"))},406461,(e,r,t)=>{r.exports=e.x("zlib",()=>require("zlib"))}];

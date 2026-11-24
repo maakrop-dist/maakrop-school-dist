@@ -1,1 +1,0 @@
-module.exports=[732635,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("แพ็กเกจและการเรียกเก็บเงิน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},678698,function(a){a.n(a.i(732635))}];

@@ -1,1 +1,0 @@
-module.exports=[334674,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("จับเวลา");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},349790,function(a){a.n(a.i(334674))}];

@@ -1,1 +1,0 @@
-module.exports=[504446,(a,b,c)=>{b.exports=a.x("net",()=>require("net"))},688947,(a,b,c)=>{b.exports=a.x("stream",()=>require("stream"))},755004,(a,b,c)=>{b.exports=a.x("tls",()=>require("tls"))},792509,(a,b,c)=>{b.exports=a.x("url",()=>require("url"))},406461,(a,b,c)=>{b.exports=a.x("zlib",()=>require("zlib"))}];

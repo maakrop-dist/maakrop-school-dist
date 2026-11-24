@@ -1,1 +1,0 @@
-module.exports=[549038,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ฟิลด์ข้อมูลนักเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},189214,function(a){a.n(a.i(549038))}];

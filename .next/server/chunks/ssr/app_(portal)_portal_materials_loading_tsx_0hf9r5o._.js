@@ -1,1 +1,0 @@
-module.exports=[874736,a=>{"use strict";var b=a.i(907997),c=a.i(76585);a.s(["default",0,function(){return(0,b.jsx)(c.PortalMaterialsNavSkeleton,{})}])},735182,function(a){a.n(a.i(874736))}];

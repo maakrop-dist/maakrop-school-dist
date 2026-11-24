@@ -1,3 +1,0 @@
-{
-  "/api/exams/[examId]/grade/ai/runs/[runId]/cancel/route": "app/api/exams/[examId]/grade/ai/runs/[runId]/cancel/route.js"
-}

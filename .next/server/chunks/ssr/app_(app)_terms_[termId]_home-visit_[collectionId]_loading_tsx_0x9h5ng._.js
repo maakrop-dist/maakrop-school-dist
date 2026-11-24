@@ -1,1 +1,0 @@
-module.exports=[269722,a=>{"use strict";var b=a.i(907997),c=a.i(234219);a.s(["default",0,function(){return(0,b.jsx)(c.TeacherHomeVisitBoardSkeleton,{})}])},47090,function(a){a.n(a.i(269722))}];

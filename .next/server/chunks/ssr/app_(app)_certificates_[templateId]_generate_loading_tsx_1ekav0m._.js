@@ -1,1 +1,0 @@
-module.exports=[290854,a=>{"use strict";var b=a.i(907997),c=a.i(529670);a.s(["default",0,function(){return(0,b.jsx)(c.CertificateGenerateSkeleton,{})}])},260270,function(a){a.n(a.i(290854))}];

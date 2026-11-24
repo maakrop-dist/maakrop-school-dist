@@ -1,3 +1,0 @@
-{
-  "/api/ai/conversations/[conversationId]/export/[format]/route": "app/api/ai/conversations/[conversationId]/export/[format]/route.js"
-}

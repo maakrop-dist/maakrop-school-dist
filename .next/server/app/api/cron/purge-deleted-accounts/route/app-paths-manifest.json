@@ -1,3 +1,0 @@
-{
-  "/api/cron/purge-deleted-accounts/route": "app/api/cron/purge-deleted-accounts/route.js"
-}

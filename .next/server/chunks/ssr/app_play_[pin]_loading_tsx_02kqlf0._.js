@@ -1,1 +1,0 @@
-module.exports=[400480,a=>{"use strict";var b=a.i(907997),c=a.i(763268);a.s(["default",0,function(){return(0,b.jsx)(c.GameLoadingPage,{})}])},953129,function(a){a.n(a.i(400480))}];

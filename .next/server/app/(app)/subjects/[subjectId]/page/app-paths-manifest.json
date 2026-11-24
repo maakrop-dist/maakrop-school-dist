@@ -1,3 +1,0 @@
-{
-  "/(app)/subjects/[subjectId]/page": "app/(app)/subjects/[subjectId]/page.js"
-}

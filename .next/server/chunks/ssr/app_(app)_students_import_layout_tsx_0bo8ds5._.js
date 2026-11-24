@@ -1,1 +1,0 @@
-module.exports=[111261,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("นำเข้านักเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},787615,function(a){a.n(a.i(111261))}];

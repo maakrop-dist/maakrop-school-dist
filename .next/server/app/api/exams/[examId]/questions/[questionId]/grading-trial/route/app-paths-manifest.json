@@ -1,3 +1,0 @@
-{
-  "/api/exams/[examId]/questions/[questionId]/grading-trial/route": "app/api/exams/[examId]/questions/[questionId]/grading-trial/route.js"
-}

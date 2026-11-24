@@ -1,1 +1,0 @@
-module.exports=[809090,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("เช็กชื่อรวม");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},47064,function(a){a.n(a.i(809090))}];

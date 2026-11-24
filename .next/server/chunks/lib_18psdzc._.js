@@ -1,1 +1,0 @@
-module.exports=[795723,e=>{e.v(s=>Promise.all(["server/chunks/[root-of-the-server]__0vtxh-a._.js"].map(s=>e.l(s))).then(()=>s(968487)))},896310,e=>{e.v(s=>Promise.all(["server/chunks/[externals]__10sl0_z._.js","server/chunks/lib_teacher-assets_0dw62po._.js"].map(s=>e.l(s))).then(()=>s(95467)))}];

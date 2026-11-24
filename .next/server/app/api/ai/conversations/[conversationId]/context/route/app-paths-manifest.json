@@ -1,3 +1,0 @@
-{
-  "/api/ai/conversations/[conversationId]/context/route": "app/api/ai/conversations/[conversationId]/context/route.js"
-}

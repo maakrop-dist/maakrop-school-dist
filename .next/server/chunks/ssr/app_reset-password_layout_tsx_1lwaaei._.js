@@ -1,1 +1,0 @@
-module.exports=[626409,a=>{"use strict";a.s(["default",0,function({children:a}){return a},"metadata",0,{title:"ตั้งรหัสผ่านใหม่",robots:{index:!1,follow:!1}}])},556024,function(a){a.n(a.i(626409))}];

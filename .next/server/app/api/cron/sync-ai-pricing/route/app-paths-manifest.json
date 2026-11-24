@@ -1,3 +1,0 @@
-{
-  "/api/cron/sync-ai-pricing/route": "app/api/cron/sync-ai-pricing/route.js"
-}

@@ -1,1 +1,0 @@
-module.exports=[632682,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("การประเมิน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},622501,function(a){a.n(a.i(632682))}];

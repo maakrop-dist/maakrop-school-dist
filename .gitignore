@@ -1,5 +1,16 @@
-# Maakrop Self-Hosted School Edition — Prebuilt Distribution Repository
-# Keep compiled .next/ and standalone node_modules/ tracked so schools can run `node server.js` directly.
+# Maakrop Self-Hosted School Edition — Thin Distribution Repository
+# Runtime dependencies are installed via `npm install --omit=dev --ignore-scripts`
+# Compiled runtime bundle is fetched & cryptographically verified from R2 CDN via `scripts/fetch-release-bundle.mjs`
+node_modules/
+.next/
+drizzle/
+public/
+assets/
+skills/
+server.js
+.vercel/
+.maakrop-bundle-state.json
+.maakrop-bundle-download-*.tar.gz
 .env
 .env.*
 !.env.example

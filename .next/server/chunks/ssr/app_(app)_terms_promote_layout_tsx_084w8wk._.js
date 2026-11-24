@@ -1,1 +1,0 @@
-module.exports=[587440,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("เลื่อนชั้นเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},679908,function(a){a.n(a.i(587440))}];

@@ -1,1 +1,0 @@
-module.exports=[40268,e=>e.a(async(r,c)=>{try{var a=e.i(486263),i=e.i(660412),t=r([a,i]);[a,i]=t.then?(await t)():t,e.s(["WEB_SEARCH_TOOL_KEY",()=>i.WEB_SEARCH_TOOL_KEY,"currentWebSearchPriceMicro",()=>i.currentWebSearchPriceMicro,"recordWebSearchUsage",()=>a.recordWebSearchUsage]),c()}catch(e){c(e)}},!1)];

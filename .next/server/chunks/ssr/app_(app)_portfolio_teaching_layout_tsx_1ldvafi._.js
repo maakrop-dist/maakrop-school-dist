@@ -1,1 +1,0 @@
-module.exports=[723352,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ผลงานการสอน · แฟ้มสะสมงาน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},470427,function(a){a.n(a.i(723352))}];

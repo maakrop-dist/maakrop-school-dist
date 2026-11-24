@@ -25,13 +25,67 @@ function arg(name) {
 }
 
 const sourceDir = arg("from");
+const baseDir = resolve(process.cwd(), arg("base") || ".");
+
+// Thin Repo mode: when called without `--from` inside a Thin Repo, refresh deps + verified R2 bundle + DB migrations in-place
 if (!sourceDir) {
-  console.error("Usage: node scripts/update-self-hosted.mjs --from <release-dir> [--base <install-dir>]");
-  process.exit(1);
+  const localManifestPath = join(baseDir, "release-manifest.json");
+  const fetchScript = join(baseDir, "scripts", "fetch-release-bundle.mjs");
+  if (!existsSync(localManifestPath) || !existsSync(fetchScript)) {
+    console.error("Usage: node scripts/update-self-hosted.mjs [--from <release-dir>] [--base <install-dir>]");
+    process.exit(1);
+  }
+
+  const localManifest = JSON.parse(readFileSync(localManifestPath, "utf8"));
+  if (!localManifest.bundle) {
+    console.error("Usage: node scripts/update-self-hosted.mjs --from <release-dir> [--base <install-dir>]");
+    process.exit(1);
+  }
+
+  console.log(`[updater] Updating Thin Repo installation to v${localManifest.version} in-place...`);
+
+  console.log("[updater] Step 1/3: Installing OS-native runtime dependencies...");
+  const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+  const installRes = spawnSync(npmCmd, ["install", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund"], {
+    cwd: baseDir,
+    stdio: "inherit",
+    shell: process.platform === "win32",
+  });
+  if ((installRes.status ?? 1) !== 0) {
+    console.error("[updater] npm install failed.");
+    process.exit(installRes.status ?? 1);
+  }
+
+  console.log("[updater] Step 2/3: Downloading & verifying signed runtime bundle...");
+  const fetchRes = spawnSync(process.execPath, [fetchScript, "--force"], {
+    cwd: baseDir,
+    stdio: "inherit",
+  });
+  if ((fetchRes.status ?? 1) !== 0) {
+    console.error("[updater] Bundle download/verification failed.");
+    process.exit(fetchRes.status ?? 1);
+  }
+
+  const migrateScript = join(baseDir, "scripts", "self-hosted-migrate.mjs");
+  if (existsSync(migrateScript) && (process.env.DATABASE_URL || process.env.DATABASE_URL_SERVICE)) {
+    console.log("[updater] Step 3/3: Running database migrations...");
+    const migRes = spawnSync(process.execPath, [migrateScript, "--optional"], {
+      cwd: baseDir,
+      stdio: "inherit",
+    });
+    if ((migRes.status ?? 1) !== 0) {
+      console.error("[updater] Migration failed.");
+      process.exit(migRes.status ?? 1);
+    }
+  }
+
+  console.log(`\n✓ Updated Maakrop Self-Hosted to v${localManifest.version} in-place!`);
+  console.log("  Your .env, storage/, and PostgreSQL database were preserved untouched.");
+  console.log("  Restart your Node.js process (e.g. `pm2 reload maakrop`) to activate the new version.\n");
+  process.exit(0);
 }
 
 const absSource = resolve(process.cwd(), sourceDir);
-const baseDir = resolve(process.cwd(), arg("base") || ".");
 const manifestPath = join(absSource, "release-manifest.json");
 
 if (!existsSync(manifestPath)) {

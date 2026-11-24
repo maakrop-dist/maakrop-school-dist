@@ -1,1 +1,0 @@
-module.exports=[32153,a=>{"use strict";let b=(0,a.i(554033).privatePageMetadata)("ลูกเล่นห้องเรียน");a.s(["default",0,function({children:a}){return a},"metadata",0,b])},451089,function(a){a.n(a.i(32153))}];

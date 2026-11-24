@@ -22,10 +22,25 @@ import { join, resolve } from "node:path";
 
 const rootDir = resolve(process.cwd());
 
+// 0. Fetch & verify compiled runtime bundle from R2/CDN when running from a Thin Repo
+const fetchBundleScript = join(rootDir, "scripts", "fetch-release-bundle.mjs");
+if (existsSync(fetchBundleScript)) {
+  console.log("[vercel-prebuilt] Step 1/3: Ensuring verified Maakrop runtime bundle is present...");
+  const fetchRes = spawnSync(process.execPath, [fetchBundleScript, "--if-missing"], {
+    cwd: rootDir,
+    stdio: "inherit",
+    env: process.env,
+  });
+  if ((fetchRes.status ?? 1) !== 0) {
+    console.error("[vercel-prebuilt] Failed to download or verify Maakrop runtime bundle.");
+    process.exit(fetchRes.status ?? 1);
+  }
+}
+
 // 1. Auto-run database migrations when DATABASE_URL* is configured in Vercel Env Vars
 const migrateScript = join(rootDir, "scripts", "self-hosted-migrate.mjs");
 if (existsSync(migrateScript)) {
-  console.log("[vercel-prebuilt] Step 1/2: Running automatic database migrations...");
+  console.log("[vercel-prebuilt] Step 2/3: Running automatic database migrations...");
   const migRes = spawnSync(process.execPath, [migrateScript, "--optional"], {
     cwd: rootDir,
     stdio: "inherit",
@@ -38,7 +53,7 @@ if (existsSync(migrateScript)) {
 }
 
 // 2. Assemble `.vercel/output` conforming to Vercel Build Output API v3
-console.log("[vercel-prebuilt] Step 2/2: Assembling .vercel/output (Build Output API v3)...");
+console.log("[vercel-prebuilt] Step 3/3: Assembling .vercel/output (Build Output API v3)...");
 
 const serverJsPath = join(rootDir, "server.js");
 if (!existsSync(serverJsPath)) {
@@ -85,8 +100,17 @@ function shouldIncludeNextFile(srcPath) {
 
 function shouldIncludeNodeModule(srcPath) {
   const normalized = srcPath.replace(/\\/g, "/");
-  // Vercel Lambda uses Amazon Linux (glibc x64), never Alpine musl
+  // Exclude build-time-only compilers, TypeScript declarations, and source maps so Lambda stays well under 250 MB
+  if (normalized.includes("/@next/swc-")) return false;
+  if (normalized.includes("/next/dist/compiled/webpack")) return false;
+  if (normalized.includes("/next/dist/compiled/babel")) return false;
+  if (normalized.includes("/next/dist/telemetry")) return false;
+  if (normalized.endsWith(".d.ts") || normalized.endsWith(".d.mts") || normalized.endsWith(".d.cts")) return false;
+  if (normalized.endsWith(".map")) return false;
+  // Vercel Lambda uses Amazon Linux (glibc x64), never Alpine musl or non-Linux native binaries
   if (normalized.includes("/@img/sharp-libvips-linuxmusl-")) return false;
+  if (normalized.includes("/@img/sharp-linuxmusl-")) return false;
+  if (normalized.includes("/@img/sharp-win32-") || normalized.includes("/@img/sharp-darwin-")) return false;
   // Server-side exam PDF rendering uses MathJax SVG only — exclude unused CHTML & browser UMD bundles
   if (normalized.includes("/@mathjax/mathjax-newcm-font/")) {
     const tail = normalized.split("/@mathjax/mathjax-newcm-font/")[1] ?? "";

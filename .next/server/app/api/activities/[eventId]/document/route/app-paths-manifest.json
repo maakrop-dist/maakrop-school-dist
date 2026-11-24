@@ -1,3 +1,0 @@
-{
-  "/api/activities/[eventId]/document/route": "app/api/activities/[eventId]/document/route.js"
-}

@@ -1,1 +1,0 @@
-module.exports=[737208,a=>{"use strict";var b=a.i(907997),c=a.i(234219);a.s(["default",0,function(){return(0,b.jsx)(c.TeacherClassToolsSkeleton,{})}])},31064,function(a){a.n(a.i(737208))}];

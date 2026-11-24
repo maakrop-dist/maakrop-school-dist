@@ -1,3 +1,0 @@
-{
-  "/api/public/portfolio/[slug]/assets/[assetId]/[kind]/route": "app/api/public/portfolio/[slug]/assets/[assetId]/[kind]/route.js"
-}

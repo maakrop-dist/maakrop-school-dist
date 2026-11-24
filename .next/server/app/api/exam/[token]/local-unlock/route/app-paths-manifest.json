@@ -1,3 +1,0 @@
-{
-  "/api/exam/[token]/local-unlock/route": "app/api/exam/[token]/local-unlock/route.js"
-}

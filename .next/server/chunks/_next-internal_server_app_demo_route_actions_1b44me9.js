@@ -1,1 +1,0 @@
-module.exports=[840639,(e,o,d)=>{}];
