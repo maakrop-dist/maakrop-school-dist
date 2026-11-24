@@ -5,39 +5,41 @@
  * Runs as `buildCommand` via `vercel.json` when a school deploys their private
  * Fork of `maakrop-school-dist` on Vercel (both Hobby Free and Pro plans).
  *
- * What this script does in ~3 seconds with ZERO source code required:
- * 1. Runs `scripts/self-hosted-migrate.mjs --optional` so every database table
+ * What this script does in ~15 seconds with ZERO source code and ZERO `npm install`:
+ * 1. Downloads & cryptographically verifies (Ed25519 + SHA-256) the `@vercel/nft`-traced
+ *    Next.js standalone bundle from Cloudflare R2 (`scripts/fetch-release-bundle.mjs`).
+ * 2. Runs `scripts/self-hosted-migrate.mjs --optional` so every database table
  *    and new migration is automatically created/updated during Vercel Deploy.
- * 2. Packages the prebuilt standalone `.next/` + `node_modules/` into a single
+ * 3. Packages the verified standalone `.next/` + traced `node_modules/` into a single
  *    Vercel Build Output API v3 directory (`.vercel/output/`):
  *    - `.vercel/output/static/`            → Edge CDN (`/_next/static/*` + `public/*`)
  *    - `.vercel/output/functions/__maakrop.func/` → 1 Node.js 22 Serverless Function
  *      (100% compatible with Vercel Hobby Free's 12-function limit, streaming-enabled,
- *      and pruned to stay well below AWS Lambda's 250 MB unzipped size cap).
+ *      and well below AWS Lambda's 250 MB unzipped size cap).
  *    - `.vercel/output/config.json`        → Build Output API v3 routing config.
  */
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 const rootDir = resolve(process.cwd());
 
-// 0. Fetch & verify compiled runtime bundle from R2/CDN when running from a Thin Repo
+// 1. Fetch & cryptographically verify `@vercel/nft`-traced standalone bundle from R2 CDN
 const fetchBundleScript = join(rootDir, "scripts", "fetch-release-bundle.mjs");
 if (existsSync(fetchBundleScript)) {
-  console.log("[vercel-prebuilt] Step 1/3: Ensuring verified Maakrop runtime bundle is present...");
+  console.log("[vercel-prebuilt] Step 1/3: Ensuring verified Maakrop standalone bundle is present...");
   const fetchRes = spawnSync(process.execPath, [fetchBundleScript, "--if-missing"], {
     cwd: rootDir,
     stdio: "inherit",
     env: process.env,
   });
   if ((fetchRes.status ?? 1) !== 0) {
-    console.error("[vercel-prebuilt] Failed to download or verify Maakrop runtime bundle.");
+    console.error("[vercel-prebuilt] Failed to download or verify Maakrop standalone bundle.");
     process.exit(fetchRes.status ?? 1);
   }
 }
 
-// 1. Auto-run database migrations when DATABASE_URL* is configured in Vercel Env Vars
+// 2. Auto-run database migrations when DATABASE_URL* is configured in Vercel Env Vars
 const migrateScript = join(rootDir, "scripts", "self-hosted-migrate.mjs");
 if (existsSync(migrateScript)) {
   console.log("[vercel-prebuilt] Step 2/3: Running automatic database migrations...");
@@ -52,7 +54,7 @@ if (existsSync(migrateScript)) {
   }
 }
 
-// 2. Assemble `.vercel/output` conforming to Vercel Build Output API v3
+// 3. Assemble `.vercel/output` conforming to Vercel Build Output API v3
 console.log("[vercel-prebuilt] Step 3/3: Assembling .vercel/output (Build Output API v3)...");
 
 const serverJsPath = join(rootDir, "server.js");
@@ -78,7 +80,7 @@ rmSync(outputDir, { recursive: true, force: true });
 mkdirSync(staticDir, { recursive: true });
 mkdirSync(funcDir, { recursive: true });
 
-// 2a. Edge CDN static files: `.next/static` -> `/_next/static` and `public` -> `/`
+// 3a. Edge CDN static files: `.next/static` -> `/_next/static` and `public` -> `/`
 const nextStaticSrc = join(rootDir, ".next", "static");
 if (existsSync(nextStaticSrc)) {
   cpSync(nextStaticSrc, join(staticDir, "_next", "static"), { recursive: true, dereference: true });
@@ -88,97 +90,23 @@ if (existsSync(publicSrc)) {
   cpSync(publicSrc, staticDir, { recursive: true, dereference: true });
 }
 
-// 2b. Runtime files for the single Node.js serverless function (`__maakrop.func`)
-// Skip files not needed on Vercel Amazon Linux x64 Lambda so unzipped size stays well below 250 MB.
+// 3b. Runtime files for the single Node.js serverless function (`__maakrop.func`)
+// Because `node_modules/` is already `@vercel/nft`-traced by Next.js standalone, we only exclude
+// Alpine musl binaries and unused MathJax CHTML browser fonts — zero fragile pruning of Next.js internals!
 function shouldIncludeNextFile(srcPath) {
   const normalized = srcPath.replace(/\\/g, "/");
   if (normalized.endsWith(".nft.json")) return false;
   if (normalized.includes("/.next/static/") || normalized.endsWith("/.next/static")) return false;
   if (normalized.includes("/.next/cache/") || normalized.endsWith("/.next/cache")) return false;
-  // Do NOT dereference/duplicate `.next/node_modules/*` — we re-link them via relative symlinks to `funcDir/node_modules` below!
-  if (normalized.includes("/.next/node_modules/") || normalized.endsWith("/.next/node_modules")) return false;
   return true;
 }
 
-const NEXT_EXCLUDED_SEGMENTS = [
-  "/next/dist/esm/",
-  "/next/dist/build/",
-  "/next/dist/docs/",
-  "/next/dist/bundle-analyzer/",
-  "/next/dist/next-devtools/",
-  "/next/dist/cli/",
-  "/next/dist/export/",
-  "/next/dist/trace/",
-  "/next/dist/telemetry/",
-  "/next/dist/compiled/webpack",
-  "/next/dist/compiled/babel",
-  "/next/dist/compiled/next-devtools",
-  "/next/dist/compiled/react-dom-experimental",
-  "/next/dist/compiled/react-server-dom-webpack-experimental",
-  "/next/dist/compiled/react-server-dom-turbopack-experimental",
-  "/next/dist/compiled/terser",
-];
-
-const DRIZZLE_EXCLUDED_DIALECTS = [
-  "/drizzle-orm/mysql-core",
-  "/drizzle-orm/mysql2",
-  "/drizzle-orm/sqlite-core",
-  "/drizzle-orm/singlestore-core",
-  "/drizzle-orm/gel-core",
-  "/drizzle-orm/libsql",
-  "/drizzle-orm/better-sqlite3",
-  "/drizzle-orm/bun-sqlite",
-  "/drizzle-orm/d1",
-  "/drizzle-orm/pglite",
-  "/drizzle-orm/planetscale-serverless",
-  "/drizzle-orm/tidb-serverless",
-  "/drizzle-orm/expo-sqlite",
-  "/drizzle-orm/sql-js",
-  "/drizzle-orm/turso",
-  "/drizzle-orm/xata",
-  "/drizzle-orm/aws-data-api",
-  "/drizzle-orm/op-sqlite",
-  "/drizzle-orm/sqlite-proxy",
-  "/drizzle-orm/sqlite-cloud",
-];
-
 function shouldIncludeNodeModule(srcPath) {
   const normalized = srcPath.replace(/\\/g, "/");
-  // Exclude build-time-only compilers, TypeScript declarations, and source maps so Lambda stays well under 250 MB
-  if (normalized.includes("/@next/swc-")) return false;
-  if (normalized.endsWith(".d.ts") || normalized.endsWith(".d.mts") || normalized.endsWith(".d.cts")) return false;
-  if (normalized.endsWith(".map")) return false;
-
-  // Exclude Next.js dev/build/ESM-only bundles (production standalone runs CJS `*.runtime.prod.js`)
-  for (const seg of NEXT_EXCLUDED_SEGMENTS) {
-    if (normalized.includes(seg) || normalized.endsWith(seg.slice(0, -1))) return false;
-  }
-  if (normalized.includes("/next/dist/compiled/next-server/")) {
-    if (normalized.endsWith(".runtime.dev.js") || normalized.includes("-experimental.runtime.")) return false;
-  }
-
-  // Vercel Lambda uses Amazon Linux (glibc x64), never Alpine musl or non-Linux native binaries
+  // Vercel Lambda uses Amazon Linux (glibc x64), never Alpine musl
   if (normalized.includes("/@img/sharp-libvips-linuxmusl-")) return false;
   if (normalized.includes("/@img/sharp-linuxmusl-")) return false;
-  if (normalized.includes("/@img/sharp-win32-") || normalized.includes("/@img/sharp-darwin-")) return false;
-
-  // Server-side exam PDF rendering uses MathJax CJS SVG only — exclude browser UMD/ESM/TS & speech-rule-engine
-  if (normalized.includes("/speech-rule-engine/") || normalized.endsWith("/speech-rule-engine")) return false;
-  if (normalized.includes("/@mathjax/src/")) {
-    const tail = normalized.split("/@mathjax/src/")[1] ?? "";
-    if (
-      tail === "bundle" ||
-      tail.startsWith("bundle/") ||
-      tail === "mjs" ||
-      tail.startsWith("mjs/") ||
-      tail === "ts" ||
-      tail.startsWith("ts/") ||
-      tail === "components" ||
-      tail.startsWith("components/")
-    ) {
-      return false;
-    }
-  }
+  // Server-side exam PDF rendering uses MathJax SVG only — exclude unused CHTML & browser UMD bundles
   if (normalized.includes("/@mathjax/mathjax-newcm-font/")) {
     const tail = normalized.split("/@mathjax/mathjax-newcm-font/")[1] ?? "";
     if (
@@ -199,22 +127,6 @@ function shouldIncludeNodeModule(srcPath) {
       return false;
     }
   }
-
-  // Server-side pdfmake uses `pdfmake/js/` (CJS), not browser `build/vfs_fonts.js` or `src/`
-  if (normalized.includes("/pdfmake/build") || normalized.includes("/pdfmake/src") || normalized.includes("/pdfmake/examples")) {
-    return false;
-  }
-
-  // Exclude unused non-Postgres drizzle-orm dialects and duplicate OTEL ESM trees
-  for (const seg of DRIZZLE_EXCLUDED_DIALECTS) {
-    if (normalized.includes(seg)) return false;
-  }
-  if (
-    normalized.includes("/@opentelemetry/semantic-conventions/build/esm") ||
-    normalized.includes("/@opentelemetry/semantic-conventions/build/esnext")
-  ) {
-    return false;
-  }
   return true;
 }
 
@@ -228,27 +140,6 @@ cpSync(join(rootDir, "node_modules"), join(funcDir, "node_modules"), {
   dereference: true,
   filter: shouldIncludeNodeModule,
 });
-
-// Link Turbopack hashed externals inside `funcDir/.next/node_modules` -> `funcDir/node_modules` using relative symlinks (0 extra MB!)
-const manifestPath = join(rootDir, "release-manifest.json");
-if (existsSync(manifestPath)) {
-  try {
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    const externals = Array.isArray(manifest.turbopackExternals) ? manifest.turbopackExternals : [];
-    for (const hashedRel of externals) {
-      if (typeof hashedRel !== "string" || !hashedRel.trim()) continue;
-      const basePkg = hashedRel.replace(/-[0-9a-f]{16}$/i, "");
-      const targetDir = join(funcDir, "node_modules", ...basePkg.split("/"));
-      if (!existsSync(targetDir)) continue;
-      const linkPath = join(funcDir, ".next", "node_modules", ...hashedRel.split("/"));
-      mkdirSync(dirname(linkPath), { recursive: true });
-      const relTarget = relative(dirname(linkPath), targetDir);
-      symlinkSync(relTarget, linkPath, process.platform === "win32" ? "junction" : "dir");
-    }
-  } catch (err) {
-    console.warn("[vercel-prebuilt] Warning: could not link turbopackExternals:", err);
-  }
-}
 for (const dirName of ["assets", "drizzle", "skills"]) {
   const src = join(rootDir, dirName);
   if (existsSync(src)) {
@@ -269,7 +160,7 @@ writeFileSync(
   "utf8",
 );
 
-// 2c. Serverless function entry point (`index.cjs`) wrapping Next.js standalone requestHandler
+// 3c. Serverless function entry point (`index.cjs`) wrapping Next.js standalone requestHandler
 const handlerCode = `"use strict";
 process.env.MAAKROP_EDITION = "self_hosted";
 process.env.NODE_ENV = "production";
@@ -327,7 +218,7 @@ module.exports = async function maakropHandler(req, res) {
 `;
 writeFileSync(join(funcDir, "index.cjs"), handlerCode, "utf8");
 
-// 2d. `.vc-config.json` (Node.js 22 serverless function with response streaming enabled)
+// 3d. `.vc-config.json` (Node.js 22 serverless function with response streaming enabled)
 writeFileSync(
   join(funcDir, ".vc-config.json"),
   JSON.stringify(
@@ -345,7 +236,7 @@ writeFileSync(
   "utf8",
 );
 
-// 2e. `.vercel/output/config.json` (Build Output API v3 routes)
+// 3e. `.vercel/output/config.json` (Build Output API v3 routes)
 writeFileSync(
   join(outputDir, "config.json"),
   JSON.stringify(

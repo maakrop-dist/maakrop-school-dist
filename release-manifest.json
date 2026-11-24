@@ -1,14 +1,15 @@
 {
   "product": "maakrop-self-hosted-school",
   "version": "1.109.0",
-  "builtAt": "2026-11-24T15:45:28.767Z",
+  "builtAt": "2026-11-24T17:50:15.528Z",
   "nodeMinVersion": "20.0.0",
   "serverEntrySha256": "fa38261970d24836c5df509418dfefe4d5c67ab97c2b01fa2dbe9e59b718a4d0",
+  "sharpVersion": "0.35.3",
   "bundle": {
-    "filename": "maakrop-bundle-v1.109.0-a2e9515.tar.gz",
-    "url": "https://pub-de2fe83b96564bb1909b0f1097936b90.r2.dev/self-hosted/maakrop-bundle-v1.109.0-a2e9515.tar.gz",
-    "sha256": "a1f8613f99058bfe27801918ad043200b3f812507b342bdd877e63ab5886d991",
-    "sizeBytes": 50842753
+    "filename": "maakrop-standalone-v1.109.0-a17e952.tar.gz",
+    "url": "https://pub-de2fe83b96564bb1909b0f1097936b90.r2.dev/self-hosted/maakrop-standalone-v1.109.0-a17e952.tar.gz",
+    "sha256": "fde4875b032d5909dbc1967a972df0b90b6652ce6cbc2037fc8eb7ffba272658",
+    "sizeBytes": 88427197
   },
   "turbopackExternals": [
     "@aws-sdk/client-s3-ecbef8e33fd0b8f0",
@@ -22,5 +23,5 @@
     "postcss-9745a0d11e3197ae",
     "sharp-20c6a5da84e2135f"
   ],
-  "signature": "ckdbzuOrknGUv4aZ6Y1gB662gdVwpDOWNBRfBAtfI4yn1QK53mAUNxyqkBZz8kNxHNliLtUUhhbE_fcbQN2RAQ"
+  "signature": "p6uhTjE5sc9K09crtxZzhzByc3st7c3uqUWJWu0VMZjynJvuNWnNeu_2-KYoVqKaQii0A3HzPmfxdm5YClT9Bw"
 }

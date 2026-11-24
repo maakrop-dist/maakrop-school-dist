@@ -1,19 +1,24 @@
 #!/usr/bin/env node
 /**
- * Part 98 — Self-Hosted Thin Repo Release Bundle Fetcher & Verifier
+ * Part 98 — Self-Hosted Thin Repo Standalone Bundle Fetcher & Cross-OS Adapter
  * -----------------------------------------------------------------------------
  * Pure Node.js 20+ (ZERO external npm dependencies).
  *
- * Downloads the OS-independent compiled Maakrop bundle (`.next/`, `server.js`,
- * `drizzle/`, `public/`, `assets/`, `skills/`) from Cloudflare R2 / S3 CDN,
- * verifies BOTH:
- *   1. Ed25519 cryptographic signature of `release-manifest.json`
- *   2. SHA-256 digest of the downloaded `.tar.gz` archive
+ * Industry-standard prebuilt artifact distribution:
+ *   - Git repo stays ~300 KB (no `node_modules/`, no `.next/`).
+ *   - Cloudflare R2 hosts the exact `@vercel/nft`-traced Next.js `output: "standalone"`
+ *     tarball (`.next/`, minimal traced `node_modules/`, `server.js`, `drizzle/`,
+ *     `public/`, `assets/`, `skills/`).
  *
- * Then extracts the bundle and links Turbopack's hashed external package
- * aliases (`.next/node_modules/<pkg>-<16hex>`) to the locally installed
- * OS-native `node_modules/<pkg>` (so Linux x64, Linux ARM64, Windows, macOS,
- * Docker, and Vercel all use their own native binaries such as `sharp`).
+ * What this script does on ANY host (Vercel, Linux x64/ARM64, Docker, Windows, macOS):
+ *   1. Verifies Ed25519 cryptographic signature of `release-manifest.json`.
+ *   2. Downloads the standalone `.tar.gz` from R2 CDN (or uses `--file <path>` offline).
+ *   3. Verifies SHA-256 digest of the `.tar.gz` before extraction.
+ *   4. Extracts the standalone runtime (preserving `.env`, `storage/`, `.git/`).
+ *   5. Ensures `.next/node_modules/<pkg>-<16hex>` aliases resolve on Windows as well as POSIX.
+ *   6. Automatically installs matching `@img/sharp-*` native binary ONLY when running on
+ *      non-Linux-x64 hosts (Windows, macOS, Linux ARM64) — leaving Linux x64 (Vercel,
+ *      Ubuntu, Debian, Alpine Docker, Railway, Render) at zero `npm install` overhead!
  *
  * Usage:
  *   node scripts/fetch-release-bundle.mjs [--if-missing] [--force] [--file ./local-bundle.tar.gz]
@@ -26,12 +31,15 @@ import {
   createWriteStream,
   existsSync,
   mkdirSync,
+  mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { Readable } from "node:stream";
@@ -80,6 +88,86 @@ export async function sha256File(filePath) {
   return hash.digest("hex");
 }
 
+/**
+ * Determine if the current OS/CPU needs a platform-specific `@img/sharp-*` binary
+ * beyond the Linux x64 (glibc + musl) binaries already shipped in the standalone bundle.
+ */
+export function detectRequiredSharpPackages(
+  platform = process.platform,
+  arch = process.arch,
+  sharpVersion = "0.35.3",
+  isMusl = false,
+) {
+  // Standalone bundle already includes both `linux-x64` (glibc) and `linuxmusl-x64` (Alpine)
+  if (platform === "linux" && arch === "x64") return [];
+
+  if (platform === "win32" && (arch === "x64" || arch === "ia32" || arch === "arm64")) {
+    return [`@img/sharp-win32-${arch}@${sharpVersion}`];
+  }
+  if (platform === "darwin" && (arch === "arm64" || arch === "x64")) {
+    return [`@img/sharp-darwin-${arch}@${sharpVersion}`, `@img/sharp-libvips-darwin-${arch}`];
+  }
+  if (platform === "linux" && arch === "arm64") {
+    const libc = isMusl ? "linuxmusl" : "linux";
+    return [`@img/sharp-${libc}-arm64@${sharpVersion}`, `@img/sharp-libvips-${libc}-arm64`];
+  }
+  return [];
+}
+
+function detectLinuxMusl() {
+  if (process.platform !== "linux") return false;
+  try {
+    const report = process.report?.getReport?.();
+    if (report && typeof report === "object" && "header" in report) {
+      const glibc = report.header?.glibcVersionRuntime;
+      if (glibc) return false;
+      return true;
+    }
+  } catch {
+    // ignore
+  }
+  return existsSync("/etc/alpine-release");
+}
+
+function ensurePlatformSharpBinary(rootDir, sharpVersion) {
+  const pkgs = detectRequiredSharpPackages(process.platform, process.arch, sharpVersion || "0.35.3", detectLinuxMusl());
+  if (pkgs.length === 0) return;
+
+  const primaryName = pkgs[0].replace(/@[^@]+$/, "");
+  if (existsSync(join(rootDir, "node_modules", ...primaryName.split("/")))) {
+    return;
+  }
+
+  console.log(`[bundle] Adapting native image binary for ${process.platform}-${process.arch} (${pkgs.join(", ")})...`);
+  const stage = mkdtempSync(join(tmpdir(), "maakrop-sharp-"));
+  try {
+    writeFileSync(join(stage, "package.json"), JSON.stringify({ name: "sharp-adapter", private: true }) + "\n", "utf8");
+    const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
+    const res = spawnSync(
+      npmCmd,
+      ["install", "--no-save", "--no-audit", "--no-fund", "--force", ...pkgs],
+      { cwd: stage, stdio: "inherit", shell: process.platform === "win32" },
+    );
+    if ((res.status ?? 1) !== 0) {
+      console.warn(
+        `[bundle] Warning: could not auto-install ${pkgs.join(", ")} (image processing may be limited on this host).`,
+      );
+      return;
+    }
+    const imgSrc = join(stage, "node_modules", "@img");
+    if (existsSync(imgSrc)) {
+      const imgDest = join(rootDir, "node_modules", "@img");
+      mkdirSync(imgDest, { recursive: true });
+      for (const entry of readdirSync(imgSrc)) {
+        cpSync(join(imgSrc, entry), join(imgDest, entry), { recursive: true });
+      }
+      console.log(`[bundle] ✓ Installed native sharp binary for ${process.platform}-${process.arch}.`);
+    }
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}
+
 export function linkTurbopackExternals(rootDir, turbopackExternals) {
   if (!Array.isArray(turbopackExternals) || turbopackExternals.length === 0) return 0;
 
@@ -88,17 +176,14 @@ export function linkTurbopackExternals(rootDir, turbopackExternals) {
     if (typeof hashedRel !== "string" || !hashedRel.trim()) continue;
     const parts = hashedRel.split("/").filter(Boolean);
     const destDir = join(rootDir, ".next", "node_modules", ...parts);
+    // If tar already extracted a valid symlink/folder on Linux/macOS, keep it untouched
+    if (existsSync(destDir)) continue;
+
     const basePkg = hashedRel.replace(/-[0-9a-f]{16}$/i, "");
     const srcDir = join(rootDir, "node_modules", ...basePkg.split("/"));
+    if (!existsSync(srcDir)) continue;
 
-    if (!existsSync(srcDir)) {
-      console.warn(`[bundle] Warning: external package '${basePkg}' not found in node_modules (run npm install first).`);
-      continue;
-    }
-
-    rmSync(destDir, { recursive: true, force: true });
     mkdirSync(dirname(destDir), { recursive: true });
-
     try {
       const linkType = process.platform === "win32" ? "junction" : "dir";
       symlinkSync(srcDir, destDir, linkType);
@@ -113,7 +198,9 @@ export function linkTurbopackExternals(rootDir, turbopackExternals) {
 function isBundleExtractedAndCurrent(rootDir, expectedSha256) {
   const statePath = join(rootDir, STATE_FILE);
   if (!existsSync(statePath)) return false;
-  if (!existsSync(join(rootDir, "server.js")) || !existsSync(join(rootDir, ".next"))) return false;
+  if (!existsSync(join(rootDir, "server.js")) || !existsSync(join(rootDir, ".next")) || !existsSync(join(rootDir, "node_modules", "next"))) {
+    return false;
+  }
   try {
     const state = JSON.parse(readFileSync(statePath, "utf8"));
     return Boolean(expectedSha256 && state.sha256 === expectedSha256);
@@ -123,7 +210,7 @@ function isBundleExtractedAndCurrent(rootDir, expectedSha256) {
 }
 
 async function downloadToFile(url, destPath) {
-  const headers = { "user-agent": "maakrop-self-hosted-fetcher/1.0" };
+  const headers = { "user-agent": "maakrop-self-hosted-fetcher/2.0" };
   if (process.env.MAAKROP_RELEASE_AUTH_HEADER?.trim()) {
     headers.authorization = process.env.MAAKROP_RELEASE_AUTH_HEADER.trim();
   }
@@ -152,11 +239,10 @@ async function main() {
 
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 
-  // Legacy full-repo compatibility: if manifest has no `bundle` section and server.js exists, nothing to fetch.
+  // Legacy full-repo compatibility
   if (!manifest.bundle) {
     if (existsSync(join(rootDir, "server.js")) && existsSync(join(rootDir, ".next"))) {
-      const linked = linkTurbopackExternals(rootDir, manifest.turbopackExternals);
-      if (linked > 0) console.log(`[bundle] Linked ${linked} Turbopack external package(s).`);
+      linkTurbopackExternals(rootDir, manifest.turbopackExternals);
       return;
     }
     console.error("[bundle] release-manifest.json has no `bundle` metadata and server.js is missing.");
@@ -184,14 +270,13 @@ async function main() {
 
   // 2. Skip download if already extracted and matching SHA-256
   if (!force && ifMissing && isBundleExtractedAndCurrent(rootDir, expectedSha)) {
-    const linked = linkTurbopackExternals(rootDir, manifest.turbopackExternals);
-    console.log(
-      `[bundle] ✓ Bundle v${manifest.version} (${expectedSha.slice(0, 12)}) already present — skipped download${linked ? ` (linked ${linked} externals)` : ""}.`,
-    );
+    linkTurbopackExternals(rootDir, manifest.turbopackExternals);
+    ensurePlatformSharpBinary(rootDir, manifest.sharpVersion);
+    console.log(`[bundle] ✓ Standalone bundle v${manifest.version} (${expectedSha.slice(0, 12)}) already present — skipped download.`);
     return;
   }
 
-  // 3. Acquire bundle archive (local --file override OR download from R2/CDN URL)
+  // 3. Acquire standalone bundle archive (local --file override OR download from R2/CDN URL)
   const tmpArchive = join(rootDir, `.maakrop-bundle-download-${process.pid}.tar.gz`);
   const bundleUrl = process.env.MAAKROP_RELEASE_BUNDLE_URL?.trim() || manifest.bundle.url;
   let archiveToExtract = localFileArg;
@@ -208,7 +293,7 @@ async function main() {
         console.error("[bundle] No bundle URL configured in release-manifest.json or MAAKROP_RELEASE_BUNDLE_URL.");
         process.exit(1);
       }
-      console.log(`[bundle] Downloading Maakrop v${manifest.version} bundle from ${bundleUrl}...`);
+      console.log(`[bundle] Downloading Maakrop v${manifest.version} standalone bundle from ${bundleUrl}...`);
       const t0 = Date.now();
       await downloadToFile(bundleUrl, tmpArchive);
       const sizeMb = (statSync(tmpArchive).size / 1048576).toFixed(1);
@@ -227,22 +312,27 @@ async function main() {
     }
     console.log(`[bundle] ✓ Verified SHA-256 (${actualSha.slice(0, 16)}...)`);
 
-    // 5. Clean previous extracted runtime directories (never touches .env, storage/, node_modules/, .git/)
-    for (const rel of [".next", "drizzle", "public", "assets", "skills", "server.js"]) {
+    // 5. Clean previous extracted runtime directories (never touches .env, storage/, .git/)
+    for (const rel of [".next", "node_modules", "drizzle", "public", "assets", "skills", "server.js"]) {
       rmSync(join(rootDir, rel), { recursive: true, force: true });
     }
 
     // 6. Extract archive using system `tar` (built into Linux, macOS, and Windows 10/11)
-    console.log("[bundle] Extracting compiled runtime bundle...");
+    console.log("[bundle] Extracting verified Next.js standalone bundle...");
     const tarRes = spawnSync("tar", ["-xzf", archiveToExtract, "-C", rootDir], { stdio: "inherit" });
-    if ((tarRes.status ?? 1) !== 0) {
+    // Note: on Windows, `tar.exe` may exit non-zero only because it skips POSIX symlinks in `.next/node_modules`;
+    // verify `server.js` and `node_modules/next` exist before failing.
+    if ((tarRes.status ?? 1) !== 0 && (!existsSync(join(rootDir, "server.js")) || !existsSync(join(rootDir, "node_modules", "next")))) {
       console.error(`[bundle] tar extraction failed with exit code ${tarRes.status ?? 1}.`);
       process.exit(tarRes.status ?? 1);
     }
 
-    // 7. Link Turbopack hashed externals to locally installed OS-native node_modules
+    // 7. Materialize any Windows-skipped Turbopack symlinks + adapt `sharp` on non-Linux-x64 hosts
     const linked = linkTurbopackExternals(rootDir, manifest.turbopackExternals);
-    console.log(`[bundle] ✓ Linked ${linked} OS-native Turbopack external package(s).`);
+    if (linked > 0) {
+      console.log(`[bundle] ✓ Linked ${linked} Windows-compatible Turbopack external package(s).`);
+    }
+    ensurePlatformSharpBinary(rootDir, manifest.sharpVersion);
 
     // 8. Record extracted state for fast subsequent startups/deploys
     writeFileSync(
@@ -251,6 +341,7 @@ async function main() {
         {
           version: manifest.version,
           sha256: expectedSha,
+          platform: `${process.platform}-${process.arch}`,
           extractedAt: new Date().toISOString(),
         },
         null,
@@ -258,7 +349,7 @@ async function main() {
       ) + "\n",
       "utf8",
     );
-    console.log(`[bundle] ✓ Maakrop v${manifest.version} runtime ready.`);
+    console.log(`[bundle] ✓ Maakrop v${manifest.version} standalone runtime ready.`);
   } finally {
     if (existsSync(tmpArchive)) {
       rmSync(tmpArchive, { force: true });

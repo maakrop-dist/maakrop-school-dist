@@ -44,23 +44,7 @@ if (!sourceDir) {
 
   console.log(`[updater] Updating Thin Repo installation to v${localManifest.version} in-place...`);
 
-  console.log("[updater] Step 1/3: Installing OS-native runtime dependencies...");
-  const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-  const installRes = spawnSync(
-    npmCmd,
-    ["install", "--omit=dev", "--ignore-scripts", "--legacy-peer-deps", "--no-audit", "--no-fund"],
-    {
-      cwd: baseDir,
-      stdio: "inherit",
-      shell: process.platform === "win32",
-    },
-  );
-  if ((installRes.status ?? 1) !== 0) {
-    console.error("[updater] npm install failed.");
-    process.exit(installRes.status ?? 1);
-  }
-
-  console.log("[updater] Step 2/3: Downloading & verifying signed runtime bundle...");
+  console.log("[updater] Step 1/2: Downloading & verifying signed standalone bundle...");
   const fetchRes = spawnSync(process.execPath, [fetchScript, "--force"], {
     cwd: baseDir,
     stdio: "inherit",
@@ -72,7 +56,7 @@ if (!sourceDir) {
 
   const migrateScript = join(baseDir, "scripts", "self-hosted-migrate.mjs");
   if (existsSync(migrateScript) && (process.env.DATABASE_URL || process.env.DATABASE_URL_SERVICE)) {
-    console.log("[updater] Step 3/3: Running database migrations...");
+    console.log("[updater] Step 2/2: Running database migrations...");
     const migRes = spawnSync(process.execPath, [migrateScript, "--optional"], {
       cwd: baseDir,
       stdio: "inherit",
