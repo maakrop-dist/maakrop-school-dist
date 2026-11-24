@@ -42,7 +42,7 @@
 1. Clone หรือดาวน์โหลด Repository ชุดติดตั้งลงในโฟลเดอร์ (เช่น `C:\maakrop` หรือ `/opt/maakrop`)
 2. ติดตั้งไลบรารี runtime ที่ตรงกับ OS/CPU ของเครื่องเซิร์ฟเวอร์ (เช่น Linux x64, ARM64, Windows Server, macOS):
    ```bash
-   npm install --omit=dev --ignore-scripts
+   npm install --omit=dev --ignore-scripts --legacy-peer-deps
    ```
 3. (กรณีฐานข้อมูล Postgres ใหม่) รัน `scripts/init-self-hosted-db-roles.sql` เพื่อสร้าง role `app_rls` และ `maakrop_service`
 4. รันตัวช่วยตั้งค่าเริ่มต้น (ระบบจะดาวน์โหลดและตรวจสอบลายเซ็น Ed25519 + SHA-256 ของชุดรันไทม์จาก CDN อัตโนมัติ):

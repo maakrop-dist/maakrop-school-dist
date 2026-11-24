@@ -46,11 +46,15 @@ if (!sourceDir) {
 
   console.log("[updater] Step 1/3: Installing OS-native runtime dependencies...");
   const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-  const installRes = spawnSync(npmCmd, ["install", "--omit=dev", "--ignore-scripts", "--no-audit", "--no-fund"], {
-    cwd: baseDir,
-    stdio: "inherit",
-    shell: process.platform === "win32",
-  });
+  const installRes = spawnSync(
+    npmCmd,
+    ["install", "--omit=dev", "--ignore-scripts", "--legacy-peer-deps", "--no-audit", "--no-fund"],
+    {
+      cwd: baseDir,
+      stdio: "inherit",
+      shell: process.platform === "win32",
+    },
+  );
   if ((installRes.status ?? 1) !== 0) {
     console.error("[updater] npm install failed.");
     process.exit(installRes.status ?? 1);
