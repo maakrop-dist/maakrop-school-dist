@@ -11,7 +11,7 @@
  * 6. Prints startup commands (`node server.js` / PM2) and `/setup` URL
  */
 import { randomBytes } from "node:crypto";
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { spawnSync } from "node:child_process";
@@ -22,12 +22,34 @@ if (!Number.isInteger(nodeMajor) || nodeMajor < 20) {
   process.exit(1);
 }
 
+let isTeacherEdition = false;
+const manifestPath = resolve(process.cwd(), "release-manifest.json");
+if (existsSync(manifestPath)) {
+  try {
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    isTeacherEdition =
+      manifest.edition === "self_hosted_teacher" || manifest.product === "maakrop-self-hosted-teacher";
+  } catch {
+    // default to school edition
+  }
+}
+
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 
 try {
-  console.log("\n=== Maakrop Self-Hosted School Edition — Server Setup (No Docker) ===\n");
+  console.log(
+    isTeacherEdition
+      ? "\n=== Maakrop Self-Hosted Teacher Edition — Quick Setup ===\n"
+      : "\n=== Maakrop Self-Hosted School Edition — Server Setup (No Docker) ===\n",
+  );
 
-  const appUrlInput = (await rl.question("School Website URL [http://localhost:3000]: ")).trim();
+  const appUrlInput = (
+    await rl.question(
+      isTeacherEdition
+        ? "Your Website URL [http://localhost:3000]: "
+        : "School Website URL [http://localhost:3000]: ",
+    )
+  ).trim();
   const appUrl = (appUrlInput || "http://localhost:3000").replace(/\/+$/, "");
 
   const dbUrl = (await rl.question("PostgreSQL DATABASE_URL (app_rls or database user): ")).trim();
@@ -42,7 +64,8 @@ try {
   const dbServiceUrl = dbServiceInput || dbUrl;
 
   const masterKey = randomBytes(32).toString("hex");
-  const setupToken = randomBytes(16).toString("hex");
+  const authSecret = randomBytes(32).toString("hex");
+  const setupToken = isTeacherEdition ? null : randomBytes(16).toString("hex");
   const envPath = resolve(process.cwd(), ".env");
 
   if (existsSync(envPath)) {
@@ -53,23 +76,26 @@ try {
     }
   }
 
-  const envContent = [
-    "# Maakrop Self-Hosted School Edition — Bootstrap Configuration",
+  const envLines = [
+    `# Maakrop Self-Hosted ${isTeacherEdition ? "Teacher" : "School"} Edition — Bootstrap Configuration`,
     "DATABASE_DRIVER=pg",
     `NEXT_PUBLIC_APP_URL=${appUrl}`,
     `BETTER_AUTH_URL=${appUrl}`,
     `DATABASE_URL=${dbUrl}`,
     `DATABASE_URL_SERVICE=${dbServiceUrl}`,
+    `BETTER_AUTH_SECRET=${authSecret}`,
     `MAAKROP_MASTER_KEY=${masterKey}`,
-    `MAAKROP_SETUP_TOKEN=${setupToken}`,
+    ...(setupToken ? [`MAAKROP_SETUP_TOKEN=${setupToken}`] : []),
     "MAAKROP_LOCAL_STORAGE_DIR=./storage",
     "",
-  ].join("\n");
+  ];
 
-  writeFileSync(envPath, envContent, { encoding: "utf8", mode: 0o600 });
+  writeFileSync(envPath, envLines.join("\n"), { encoding: "utf8", mode: 0o600 });
   console.log(`\n✓ Wrote bootstrap configuration to ${envPath}`);
-  console.log(`✓ Generated MAAKROP_MASTER_KEY (64 hex chars)`);
-  console.log(`✓ Setup Token (enter on Step 1 of /setup): ${setupToken}\n`);
+  console.log("✓ Generated BETTER_AUTH_SECRET & MAAKROP_MASTER_KEY");
+  if (setupToken) {
+    console.log(`✓ Setup Token (enter on Step 1 of /setup): ${setupToken}\n`);
+  }
 
   const runMig = (await rl.question("Run database migrations now? (Y/n): ")).trim().toLowerCase();
   if (runMig !== "n" && runMig !== "no") {
@@ -86,8 +112,12 @@ try {
   console.log("\n=== Ready to Start ===");
   console.log("1) Start server:   node server.js   (or: pm2 start server.js --name maakrop)");
   console.log(`2) Open browser:   ${appUrl}/setup`);
-  console.log(`3) Enter Setup Token: ${setupToken}`);
-  console.log("4) Accept license terms, enter your School License Key (MKSH1...), and complete setup!\n");
+  if (setupToken) {
+    console.log(`3) Enter Setup Token: ${setupToken}`);
+    console.log("4) Accept license terms, enter your School License Key (MKSH1...), and complete setup!\n");
+  } else {
+    console.log("3) Paste your Teacher License Key (MKTH1...), create your teacher account, and start teaching!\n");
+  }
 } finally {
   rl.close();
 }

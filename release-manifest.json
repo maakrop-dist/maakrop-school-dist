@@ -1,15 +1,16 @@
 {
   "product": "maakrop-self-hosted-school",
-  "version": "1.109.0",
-  "builtAt": "2026-11-24T17:50:15.528Z",
+  "edition": "self_hosted",
+  "version": "1.113.0",
+  "builtAt": "2026-12-14T14:18:27.409Z",
   "nodeMinVersion": "20.0.0",
-  "serverEntrySha256": "fa38261970d24836c5df509418dfefe4d5c67ab97c2b01fa2dbe9e59b718a4d0",
+  "serverEntrySha256": "f08c6d8b4d852594283f3cd660a8d9bb8cbdca5ed4910eec0d2255c3abbaf886",
   "sharpVersion": "0.35.3",
   "bundle": {
-    "filename": "maakrop-standalone-v1.109.0-a17e952.tar.gz",
-    "url": "https://pub-de2fe83b96564bb1909b0f1097936b90.r2.dev/self-hosted/maakrop-standalone-v1.109.0-a17e952.tar.gz",
-    "sha256": "fde4875b032d5909dbc1967a972df0b90b6652ce6cbc2037fc8eb7ffba272658",
-    "sizeBytes": 88427197
+    "filename": "maakrop-standalone-v1.113.0-50d2e3e.tar.gz",
+    "url": "https://releases.maakrop.com/self-hosted/maakrop-standalone-v1.113.0-50d2e3e.tar.gz",
+    "sha256": "488a3606030faa7ddfb6ec246aeea83b25ebeee9042724e928f7f612374034e1",
+    "sizeBytes": 93110687
   },
   "turbopackExternals": [
     "@aws-sdk/client-s3-ecbef8e33fd0b8f0",
@@ -23,5 +24,5 @@
     "postcss-9745a0d11e3197ae",
     "sharp-20c6a5da84e2135f"
   ],
-  "signature": "p6uhTjE5sc9K09crtxZzhzByc3st7c3uqUWJWu0VMZjynJvuNWnNeu_2-KYoVqKaQii0A3HzPmfxdm5YClT9Bw"
+  "signature": "Fc9dbavTuYCCWrqY3QNyhLDRvqX1VA6HxSqobO84sR3Z_ygBTp9c2nxa8vmXD10hPUXvQnhaV_OavoZovYZoAA"
 }

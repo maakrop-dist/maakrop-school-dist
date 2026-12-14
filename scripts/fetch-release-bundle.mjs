@@ -49,10 +49,19 @@ export const EMBEDDED_RELEASE_PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAvjzoZAD1zLs9nuT/MXRaF02aMwM845WTXDh61Gwc8Ts=
 -----END PUBLIC KEY-----`;
 
+export const EMBEDDED_TEACHER_RELEASE_PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEANsikSCznEckkw686ApPaastzzg5FkUu8wYZiIgxzMuc=
+-----END PUBLIC KEY-----`;
+
 const STATE_FILE = ".maakrop-bundle-state.json";
 
-export function resolveReleasePublicKeyPem(override) {
-  const raw = (override || process.env.MAAKROP_LICENSE_PUBLIC_KEY || EMBEDDED_RELEASE_PUBLIC_KEY_PEM).trim();
+export function resolveReleasePublicKeyPem(override, product) {
+  const isTeacher = product === "maakrop-self-hosted-teacher";
+  const envKey = isTeacher
+    ? process.env.MAAKROP_TEACHER_LICENSE_PUBLIC_KEY || process.env.MAAKROP_LICENSE_PUBLIC_KEY
+    : process.env.MAAKROP_LICENSE_PUBLIC_KEY;
+  const fallback = isTeacher ? EMBEDDED_TEACHER_RELEASE_PUBLIC_KEY_PEM : EMBEDDED_RELEASE_PUBLIC_KEY_PEM;
+  const raw = (override || envKey || fallback).trim();
   return raw.replace(/\\n/g, "\n");
 }
 
@@ -68,7 +77,7 @@ export function verifyManifestSignature(manifest, publicKeyPem) {
     const ok = verify(
       null,
       Buffer.from(JSON.stringify(unsigned), "utf8"),
-      createPublicKey(resolveReleasePublicKeyPem(publicKeyPem)),
+      createPublicKey(resolveReleasePublicKeyPem(publicKeyPem, manifest.product)),
       Buffer.from(signature, "base64url"),
     );
     return ok ? { ok: true } : { ok: false, reason: "Ed25519 signature mismatch — manifest may be tampered." };

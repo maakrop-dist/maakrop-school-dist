@@ -160,9 +160,23 @@ writeFileSync(
   "utf8",
 );
 
+// Detect target edition from release-manifest.json so School & Teacher editions stay isolated
+let targetEdition = "self_hosted";
+const manifestPath = join(rootDir, "release-manifest.json");
+if (existsSync(manifestPath)) {
+  try {
+    const m = JSON.parse(readFileSync(manifestPath, "utf8"));
+    if (m.edition === "self_hosted_teacher" || m.product === "maakrop-self-hosted-teacher") {
+      targetEdition = "self_hosted_teacher";
+    }
+  } catch {
+    // fallback to school edition
+  }
+}
+
 // 3c. Serverless function entry point (`index.cjs`) wrapping Next.js standalone requestHandler
 const handlerCode = `"use strict";
-process.env.MAAKROP_EDITION = "self_hosted";
+process.env.MAAKROP_EDITION = ${JSON.stringify(targetEdition)};
 process.env.NODE_ENV = "production";
 
 const fs = require("node:fs");
@@ -218,7 +232,8 @@ module.exports = async function maakropHandler(req, res) {
 `;
 writeFileSync(join(funcDir, "index.cjs"), handlerCode, "utf8");
 
-// 3d. `.vc-config.json` (Node.js 22 serverless function with response streaming enabled)
+// 3d. `.vc-config.json` (Node.js 22 serverless function with response streaming enabled + single region for Hobby compatibility)
+const vercelRegion = (process.env.MAAKROP_VERCEL_REGION || "sin1").trim() || "sin1";
 writeFileSync(
   join(funcDir, ".vc-config.json"),
   JSON.stringify(
@@ -229,6 +244,7 @@ writeFileSync(
       shouldAddHelpers: false,
       supportsResponseStreaming: true,
       maxDuration: 60,
+      regions: [vercelRegion],
     },
     null,
     2,

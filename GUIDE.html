@@ -1308,7 +1308,7 @@ ORDER BY rolname;</code></pre>
             <div class="step-num">5</div>
             <div>
               <h4>ศูนย์รวมสร้างค่าติดตั้ง <code>.env</code> อัตโนมัติ (วางลิงก์ Neon ครั้งเดียว → คัดลอกหรือโหลดครบทุกคีย์ในที่เดียว!)</h4>
-              <p>ไม่ต้องประกอบ Connection String เองและไม่ต้องไล่คัดลอกทีละตัวแปร — เพียงวาง <strong>Connection String ของ <code>neondb_owner</code></strong> ที่คัดลอกมาจากปุ่ม Connect บน Neon ลงในช่องด้านล่าง ระบบจะแปลงเป็น <code>DATABASE_URL</code> (<code>app_rls</code>), <code>DATABASE_URL_SERVICE</code> (<code>maakrop_service</code>) และ <code>DATABASE_URL_UNPOOLED</code> ให้อัตโนมัติ พร้อมรวมกุญแจลับทั้งหมดให้กด <strong>คัดลอกครั้งเดียว</strong> หรือ <strong>ดาวน์โหลดไฟล์ <code>.env</code> เก็บไว้</strong> ได้เลยครับ:</p>
+              <p>ไม่ต้องประกอบ Connection String เองและไม่ต้องไล่คัดลอกทีละตัวแปร — เพียงวาง <strong>Connection String ของ <code>neondb_owner</code></strong> ที่คัดลอกมาจากปุ่ม Connect บน Neon ลงในช่องด้านล่าง ระบบจะแปลงเป็น <code>DATABASE_URL</code> (<code>app_rls</code>), <code>DATABASE_URL_SERVICE</code> (<code>maakrop_service</code>) และ <code>DATABASE_URL_UNPOOLED</code> โดยคงบัญชี <code>neondb_owner</code> และเปลี่ยนเป็นโฮสต์ Direct (ไม่มี <code>-pooler</code>) ให้อัตโนมัติ พร้อมรวมกุญแจลับทั้งหมดให้กด <strong>คัดลอกครั้งเดียว</strong> หรือ <strong>ดาวน์โหลดไฟล์ <code>.env</code> เก็บไว้</strong> ได้เลยครับ:</p>
 
               <div class="gen-box" id="all-in-one-env-builder">
                 <div class="gen-head">
